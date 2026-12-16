@@ -1,0 +1,7 @@
+model,stage,phase,episode,warmup_ticks,score
+A,1,blind,1,0,1
+A,2,blind,1,0,9
+B,1,blind,1,0,4
+B,2,blind,1,0,4
+C,1,blind,1,0,2
+C,2,blind,1,0,10

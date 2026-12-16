@@ -5,6 +5,30 @@ RankLineage compares pinned leaderboard snapshots offline. It keeps raw run
 auditing separate from rank comparisons, uses exact rational stage means,
 and reports ties rather than breaking them by name.
 
+## Try it offline
+
+From a fresh checkout, use Python 3.10+ (standard library only; on Windows,
+replace `python3` with `py -3`). No downloads or model calls are needed.
+
+```sh
+python3 -B rankdiff.py examples/old.csv examples/new.csv
+```
+
+In this **synthetic** example, [A scores 1 and 9, B scores 4 and 4](examples/old.csv).
+The [second file](examples/new.csv) adds C with 2 and 10. Check `rows`: you
+should see `unchanged: 4`, `added: 2`, `score_changes: 0`. Under `counterfactuals`:
+
+| Rule on the new file | Same entrants (`matched_winners`) | All entrants (`full_winners`) |
+| --- | --- | --- |
+| `new_harmonic` | B | B |
+| `new_arithmetic` | A | C |
+
+Changing the formula alone moves A ahead of B. C takes the lead only
+under arithmetic scoring. No original run got better. With one start per
+stage, there is no leave-one-out check (`matched_omissions: null`).
+
+## How to read the comparison
+
 - Hold the roster fixed to shared models, then run a 2×2 comparison of
   old/new rows and harmonic/arithmetic aggregation.
 - Add or remove models only after inspecting fixed-roster results. Formula
@@ -15,13 +39,14 @@ and reports ties rather than breaking them by name.
 - For small grids, check all common leave-one-start-per-stage subsets.
   These counts are sensitivity to start selection, not confidence intervals.
 
-## Run locally
+## Compare your own snapshots
 
-Python 3.10+, standard library only:
+Copy the two examples, replace their rows with your runs, and pass the
+actual filenames in older, newer order. Higher scores must be better.
 
 ```sh
-python3 -B -m unittest -v
 python3 -B rankdiff.py OLD.csv NEW.csv --phase blind
+python3 -B -m unittest -v
 ```
 
 CSV uses `model,stage,phase,episode,warmup_ticks,score` plus optional
