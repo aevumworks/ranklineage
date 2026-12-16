@@ -189,3 +189,10 @@ under fixed rows and fixed scoring, not from startup accounting or a
 formula/roster revision. The scope is historical README results, not
 benchmark instances or rerun predictions, and no input tables are vendored.
 These findings are not a general model comparison or legal advice.
+
+## Early stopping on a fixed panel
+
+The [historical τ²-Bench replay](studies/tau2-stopping/) checks when a
+pairwise winner is already determined even if some repetitions remain
+unobserved. It compares two reveal orders with the full answer and keeps
+close races and ties distinct.
