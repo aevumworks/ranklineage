@@ -64,3 +64,34 @@ Only binary exact-1 flags are used, from the public reward fields.
 The report contains only aggregate results and proof bounds; original
 task instructions, conversations, API payloads and trajectory files are not
 part of this package.
+
+## One roster winner, unique held-out reads
+
+The pair workloads above double-count a lookup when more than one pair uses
+it. The [roster protocol](TOP1-PROTOCOL.md) instead asks one strict top-1
+question across all three models. Certify a model only when its lower
+bound exceeds every other model's upper bound. The full panel agrees in
+all eight domain/held-out scopes, with no ties in these data. Synthetic
+controls check tied leaders (no certificate), a close race that consumes
+all eligible reads, and different pair and roster winners.
+
+| Scope | Direct filtered unique reads | Top-1, task-first | Top-1, largest-upper first | All pairs cached, task-first | All pairs cached, largest-upper first |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Airline, all four rotations | 243 | 239 | 147 | 243 | 213 |
+| Retail, all four rotations | 789 | 737 | 284 | 718 | 567 |
+| Both domains | 1,032 | 976 | 431 | 961 | 780 |
+| Retail, fourth repetition hidden | 199 | 183 | 70 | 179 | 146 |
+
+The last two columns answer **all three pair questions**, not merely top-1;
+they share a held-out result cache within each scope. Because they follow
+different schedules, even the broader cached-pair workload can use fewer
+reads in one order. These are replayed protocol totals, not estimates of
+optimal query complexity or financial/model costs. The lookup identity
+includes the domain, model, task and hidden repetition. The other three
+outcomes are assumed available, and the script still hashes and parses all
+six files ahead of the audit.
+
+From this study directory, using the same six source files:
+
+    python3 -B top1_replay.py PATH_TO_SIX_FILES | diff -u top1-observed.json -
+    python3 -B -m unittest -v

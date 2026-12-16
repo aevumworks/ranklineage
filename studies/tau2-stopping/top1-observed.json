@@ -1,0 +1,533 @@
+{
+  "domains": {
+    "airline": {
+      "direct_filtered_unique_reads": 243,
+      "orders": {
+        "largest_initial_upper_first": {
+          "all_pairs_cache_unique_reads": 213,
+          "all_pairs_uncached_logical_reads": 359,
+          "top1_unique_reads": 147
+        },
+        "task_interleave": {
+          "all_pairs_cache_unique_reads": 243,
+          "all_pairs_uncached_logical_reads": 478,
+          "top1_unique_reads": 239
+        }
+      },
+      "scopes": 4,
+      "unfiltered_unique_reads": 600
+    },
+    "retail": {
+      "direct_filtered_unique_reads": 789,
+      "orders": {
+        "largest_initial_upper_first": {
+          "all_pairs_cache_unique_reads": 567,
+          "all_pairs_uncached_logical_reads": 822,
+          "top1_unique_reads": 284
+        },
+        "task_interleave": {
+          "all_pairs_cache_unique_reads": 718,
+          "all_pairs_uncached_logical_reads": 1386,
+          "top1_unique_reads": 737
+        }
+      },
+      "scopes": 4,
+      "unfiltered_unique_reads": 1368
+    }
+  },
+  "rows": [
+    {
+      "direct_filtered_unique_reads": 62,
+      "domain": "airline",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 18,
+        "gpt-4.1-2025-04-14": 20,
+        "o4-mini-2025-04-16": 19
+      },
+      "full_winners": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "heldout_repetition_zero_based": 0,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 105,
+            "unique_reads": 62
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 0,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "status": "strict-certificate",
+            "unique_reads": 43,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 19,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 122,
+            "unique_reads": 62
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 18
+            },
+            "status": "strict-certificate",
+            "unique_reads": 61,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        }
+      },
+      "task_denominator": 50,
+      "unfiltered_unique_reads": 150
+    },
+    {
+      "direct_filtered_unique_reads": 58,
+      "domain": "airline",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 18,
+        "gpt-4.1-2025-04-14": 20,
+        "o4-mini-2025-04-16": 19
+      },
+      "full_winners": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "heldout_repetition_zero_based": 1,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 68,
+            "unique_reads": 40
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 0,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 8
+            },
+            "status": "strict-certificate",
+            "unique_reads": 29,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 114,
+            "unique_reads": 58
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 18
+            },
+            "status": "strict-certificate",
+            "unique_reads": 57,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        }
+      },
+      "task_denominator": 50,
+      "unfiltered_unique_reads": 150
+    },
+    {
+      "direct_filtered_unique_reads": 61,
+      "domain": "airline",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 18,
+        "gpt-4.1-2025-04-14": 20,
+        "o4-mini-2025-04-16": 19
+      },
+      "full_winners": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "heldout_repetition_zero_based": 2,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 85,
+            "unique_reads": 53
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 0,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 9
+            },
+            "status": "strict-certificate",
+            "unique_reads": 32,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 19,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 120,
+            "unique_reads": 61
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 18
+            },
+            "status": "strict-certificate",
+            "unique_reads": 60,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        }
+      },
+      "task_denominator": 50,
+      "unfiltered_unique_reads": 150
+    },
+    {
+      "direct_filtered_unique_reads": 62,
+      "domain": "airline",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 18,
+        "gpt-4.1-2025-04-14": 20,
+        "o4-mini-2025-04-16": 19
+      },
+      "full_winners": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "heldout_repetition_zero_based": 3,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 101,
+            "unique_reads": 58
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 0,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "status": "strict-certificate",
+            "unique_reads": 43,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 19,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 122,
+            "unique_reads": 62
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 18
+            },
+            "status": "strict-certificate",
+            "unique_reads": 61,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 18,
+              "gpt-4.1-2025-04-14": 20,
+              "o4-mini-2025-04-16": 19
+            },
+            "winner": "gpt-4.1-2025-04-14"
+          }
+        }
+      },
+      "task_denominator": 50,
+      "unfiltered_unique_reads": 150
+    },
+    {
+      "direct_filtered_unique_reads": 196,
+      "domain": "retail",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 68,
+        "gpt-4.1-2025-04-14": 60,
+        "o4-mini-2025-04-16": 52
+      },
+      "full_winners": [
+        "claude-3-7-sonnet-20250219"
+      ],
+      "heldout_repetition_zero_based": 0,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 196,
+            "unique_reads": 133
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 67,
+              "gpt-4.1-2025-04-14": 0,
+              "o4-mini-2025-04-16": 0
+            },
+            "status": "strict-certificate",
+            "unique_reads": 72,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 68,
+              "gpt-4.1-2025-04-14": 66,
+              "o4-mini-2025-04-16": 57
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 345,
+            "unique_reads": 180
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 63,
+              "gpt-4.1-2025-04-14": 58,
+              "o4-mini-2025-04-16": 51
+            },
+            "status": "strict-certificate",
+            "unique_reads": 185,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 68,
+              "gpt-4.1-2025-04-14": 62,
+              "o4-mini-2025-04-16": 53
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        }
+      },
+      "task_denominator": 114,
+      "unfiltered_unique_reads": 342
+    },
+    {
+      "direct_filtered_unique_reads": 198,
+      "domain": "retail",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 68,
+        "gpt-4.1-2025-04-14": 60,
+        "o4-mini-2025-04-16": 52
+      },
+      "full_winners": [
+        "claude-3-7-sonnet-20250219"
+      ],
+      "heldout_repetition_zero_based": 1,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 203,
+            "unique_reads": 139
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 68,
+              "gpt-4.1-2025-04-14": 0,
+              "o4-mini-2025-04-16": 0
+            },
+            "status": "strict-certificate",
+            "unique_reads": 73,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 68,
+              "gpt-4.1-2025-04-14": 67,
+              "o4-mini-2025-04-16": 58
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 350,
+            "unique_reads": 181
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 62,
+              "gpt-4.1-2025-04-14": 57,
+              "o4-mini-2025-04-16": 51
+            },
+            "status": "strict-certificate",
+            "unique_reads": 185,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 68,
+              "gpt-4.1-2025-04-14": 61,
+              "o4-mini-2025-04-16": 54
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        }
+      },
+      "task_denominator": 114,
+      "unfiltered_unique_reads": 342
+    },
+    {
+      "direct_filtered_unique_reads": 196,
+      "domain": "retail",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 68,
+        "gpt-4.1-2025-04-14": 60,
+        "o4-mini-2025-04-16": 52
+      },
+      "full_winners": [
+        "claude-3-7-sonnet-20250219"
+      ],
+      "heldout_repetition_zero_based": 2,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 213,
+            "unique_reads": 149
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 66,
+              "gpt-4.1-2025-04-14": 0,
+              "o4-mini-2025-04-16": 0
+            },
+            "status": "strict-certificate",
+            "unique_reads": 69,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 68,
+              "gpt-4.1-2025-04-14": 65,
+              "o4-mini-2025-04-16": 60
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 342,
+            "unique_reads": 178
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 61,
+              "gpt-4.1-2025-04-14": 57,
+              "o4-mini-2025-04-16": 50
+            },
+            "status": "strict-certificate",
+            "unique_reads": 184,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 68,
+              "gpt-4.1-2025-04-14": 60,
+              "o4-mini-2025-04-16": 52
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        }
+      },
+      "task_denominator": 114,
+      "unfiltered_unique_reads": 342
+    },
+    {
+      "direct_filtered_unique_reads": 199,
+      "domain": "retail",
+      "full_passes": {
+        "claude-3-7-sonnet-20250219": 68,
+        "gpt-4.1-2025-04-14": 60,
+        "o4-mini-2025-04-16": 52
+      },
+      "full_winners": [
+        "claude-3-7-sonnet-20250219"
+      ],
+      "heldout_repetition_zero_based": 3,
+      "policies": {
+        "largest_initial_upper_first": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 210,
+            "unique_reads": 146
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 66,
+              "gpt-4.1-2025-04-14": 0,
+              "o4-mini-2025-04-16": 0
+            },
+            "status": "strict-certificate",
+            "unique_reads": 70,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 69,
+              "gpt-4.1-2025-04-14": 65,
+              "o4-mini-2025-04-16": 61
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        },
+        "task_interleave": {
+          "all_pairs_shared_cache": {
+            "logical_reads_without_cache": 349,
+            "unique_reads": 179
+          },
+          "top1": {
+            "lower": {
+              "claude-3-7-sonnet-20250219": 62,
+              "gpt-4.1-2025-04-14": 57,
+              "o4-mini-2025-04-16": 51
+            },
+            "status": "strict-certificate",
+            "unique_reads": 183,
+            "upper": {
+              "claude-3-7-sonnet-20250219": 71,
+              "gpt-4.1-2025-04-14": 61,
+              "o4-mini-2025-04-16": 54
+            },
+            "winner": "claude-3-7-sonnet-20250219"
+          }
+        }
+      },
+      "task_denominator": 114,
+      "unfiltered_unique_reads": 342
+    }
+  ],
+  "source_commit": "ac0d50e8897c12788a52b16cf57cc1d148715637",
+  "strict_winners_confirmed_against_full": 8,
+  "top_ties_retained": 0,
+  "total": {
+    "direct_filtered_unique_reads": 1032,
+    "orders": {
+      "largest_initial_upper_first": {
+        "all_pairs_cache_unique_reads": 780,
+        "all_pairs_uncached_logical_reads": 1181,
+        "top1_unique_reads": 431
+      },
+      "task_interleave": {
+        "all_pairs_cache_unique_reads": 961,
+        "all_pairs_uncached_logical_reads": 1864,
+        "top1_unique_reads": 976
+      }
+    },
+    "scopes": 8,
+    "unfiltered_unique_reads": 1968
+  },
+  "unit": "Unique logical (domain, model, task, hidden repetition) reveal; other three rounds are known"
+}
