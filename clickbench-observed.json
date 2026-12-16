@@ -1,0 +1,383 @@
+{
+  "data_sha256_by_revision": {
+    "4c59db1af231d988da19bd57cc11f5cac8d5f0ea": "c71a520d86a1d842c75190553e399dc54a460eb7e58bccc65d2bb924f7372cae",
+    "d6d1d0d23f04c953ddf77d943abb484e22cada49": "eb0899bbc704f232eb2c035fda7b7dca9200f27395f760778174504f03ab8990"
+  },
+  "default_categories_control": {
+    "categories": [
+      "challenger",
+      "elite",
+      "production",
+      "retired"
+    ],
+    "new_data": {
+      "change_rule": {
+        "reversed": 31,
+        "strict_then_tied": 0,
+        "tied_both": 0,
+        "tied_then_strict": 0,
+        "unchanged_strict": 140
+      },
+      "new_rule_winners": [
+        "CedarDB"
+      ],
+      "old_rule_winners": [
+        "CedarDB"
+      ],
+      "systems": 19
+    },
+    "old_data": {
+      "change_rule": {
+        "reversed": 40,
+        "strict_then_tied": 0,
+        "tied_both": 0,
+        "tied_then_strict": 0,
+        "unchanged_strict": 131
+      },
+      "new_rule_winners": [
+        "pg_ducklake"
+      ],
+      "old_rule_winners": [
+        "CedarDB"
+      ],
+      "systems": 19
+    }
+  },
+  "disjoint_shared_pair_signatures": {
+    "cells": [
+      "old_data_old_formula",
+      "old_data_new_formula",
+      "new_data_old_formula",
+      "new_data_new_formula"
+    ],
+    "class_totals": {
+      "both_axes": 52,
+      "data_only": 11,
+      "formula_only": 80,
+      "unchanged": 322
+    },
+    "orientation": "compare exact products (lower is better); pair names are lexically oriented",
+    "signatures": {
+      "<<<<": 124,
+      "<<<>": 5,
+      "<<>>": 1,
+      "<><<": 19,
+      "<><>": 35,
+      "><><": 45,
+      "><>>": 19,
+      ">><<": 10,
+      ">><>": 2,
+      ">>><": 7,
+      ">>>>": 198
+    },
+    "total_pairs": 465
+  },
+  "full_new": {
+    "new_rule": {
+      "entrant_ranks": {
+        "pg_lamina": 2
+      },
+      "winners": [
+        "elosdb"
+      ]
+    },
+    "old_rule": {
+      "entrant_ranks": {
+        "pg_lamina": 8
+      },
+      "winners": [
+        "pgrust"
+      ]
+    }
+  },
+  "leave_one_query": {
+    "full_new_snapshot_new_rule": {
+      "full_query_winners": [
+        "elosdb"
+      ],
+      "omitted_queries": 43,
+      "winner_changes": {
+        "Q33": [
+          "pg_lamina"
+        ],
+        "Q34": [
+          "pg_lamina"
+        ]
+      },
+      "winner_counts": {
+        "elosdb": 41,
+        "pg_lamina": 2
+      }
+    },
+    "shared_new_snapshot_new_rule": {
+      "full_query_winners": [
+        "elosdb"
+      ],
+      "omitted_queries": 43,
+      "winner_changes": {},
+      "winner_counts": {
+        "elosdb": 43
+      }
+    },
+    "shared_new_snapshot_old_rule": {
+      "full_query_winners": [
+        "pgrust"
+      ],
+      "omitted_queries": 43,
+      "winner_changes": {},
+      "winner_counts": {
+        "pgrust": 43
+      }
+    },
+    "shared_old_snapshot_new_rule": {
+      "full_query_winners": [
+        "elosdb"
+      ],
+      "omitted_queries": 43,
+      "winner_changes": {},
+      "winner_counts": {
+        "elosdb": 43
+      }
+    },
+    "shared_old_snapshot_old_rule": {
+      "full_query_winners": [
+        "pgrust"
+      ],
+      "omitted_queries": 43,
+      "winner_changes": {},
+      "winner_counts": {
+        "pgrust": 43
+      }
+    }
+  },
+  "measured_applied_startup_control": {
+    "default_categories_control": {
+      "categories": [
+        "challenger",
+        "elite",
+        "production",
+        "retired"
+      ],
+      "new_data": {
+        "change_rule": {
+          "reversed": 14,
+          "strict_then_tied": 0,
+          "tied_both": 0,
+          "tied_then_strict": 0,
+          "unchanged_strict": 41
+        },
+        "new_rule_winners": [
+          "CedarDB"
+        ],
+        "old_rule_winners": [
+          "CedarDB"
+        ],
+        "systems": 11
+      },
+      "old_data": {
+        "change_rule": {
+          "reversed": 14,
+          "strict_then_tied": 0,
+          "tied_both": 0,
+          "tied_then_strict": 0,
+          "unchanged_strict": 41
+        },
+        "new_rule_winners": [
+          "CedarDB"
+        ],
+        "old_rule_winners": [
+          "CedarDB"
+        ],
+        "systems": 11
+      }
+    },
+    "full_new": {
+      "new_rule": {
+        "entrant_ranks": {},
+        "winners": [
+          "elosdb"
+        ]
+      },
+      "old_rule": {
+        "entrant_ranks": {},
+        "winners": [
+          "pgrust"
+        ]
+      }
+    },
+    "metric": "Cold Run, all categories (not the default or global board): complete PostgreSQL-compatible single-node c6a.4xlarge CPU untuned cohort without no-cold or in-memory",
+    "roster": {
+      "entered": [],
+      "exited": [],
+      "new": 20,
+      "old": 20,
+      "shared": 20
+    },
+    "shared_comparisons": {
+      "change_both": {
+        "reversed": 39,
+        "strict_then_tied": 0,
+        "tied_both": 0,
+        "tied_then_strict": 0,
+        "unchanged_strict": 151
+      },
+      "change_data_under_new_rule": {
+        "reversed": 5,
+        "strict_then_tied": 0,
+        "tied_both": 0,
+        "tied_then_strict": 0,
+        "unchanged_strict": 185
+      },
+      "change_data_under_old_rule": {
+        "reversed": 1,
+        "strict_then_tied": 0,
+        "tied_both": 0,
+        "tied_then_strict": 0,
+        "unchanged_strict": 189
+      },
+      "change_rule_on_new_data": {
+        "reversed": 40,
+        "strict_then_tied": 0,
+        "tied_both": 0,
+        "tied_then_strict": 0,
+        "unchanged_strict": 150
+      },
+      "change_rule_on_old_data": {
+        "reversed": 36,
+        "strict_then_tied": 0,
+        "tied_both": 0,
+        "tied_then_strict": 0,
+        "unchanged_strict": 154
+      }
+    },
+    "shared_inputs": {
+      "changed_cold": 84,
+      "changed_timings": 212,
+      "cold": 860,
+      "startup_adjustments_changed": [
+        "Umbra (Parquet)",
+        "Umbra (Parquet, partitioned)"
+      ],
+      "startup_missing": {
+        "new": [],
+        "old": []
+      },
+      "timings": 2580
+    },
+    "shared_pairs": 190,
+    "shared_winners": {
+      "new_data_new_rule": [
+        "elosdb"
+      ],
+      "new_data_old_rule": [
+        "pgrust"
+      ],
+      "old_data_new_rule": [
+        "elosdb"
+      ],
+      "old_data_old_rule": [
+        "pgrust"
+      ]
+    }
+  },
+  "metric": "Cold Run, all categories (not the default or global board): complete PostgreSQL-compatible single-node c6a.4xlarge CPU untuned cohort without no-cold or in-memory",
+  "roster": {
+    "entered": [
+      "pg_lamina"
+    ],
+    "exited": [],
+    "new": 32,
+    "old": 31,
+    "shared": 31
+  },
+  "shared_comparisons": {
+    "change_both": {
+      "reversed": 103,
+      "strict_then_tied": 0,
+      "tied_both": 0,
+      "tied_then_strict": 0,
+      "unchanged_strict": 362
+    },
+    "change_data_under_new_rule": {
+      "reversed": 61,
+      "strict_then_tied": 0,
+      "tied_both": 0,
+      "tied_then_strict": 0,
+      "unchanged_strict": 404
+    },
+    "change_data_under_old_rule": {
+      "reversed": 13,
+      "strict_then_tied": 0,
+      "tied_both": 0,
+      "tied_then_strict": 0,
+      "unchanged_strict": 452
+    },
+    "change_rule_on_new_data": {
+      "reversed": 94,
+      "strict_then_tied": 0,
+      "tied_both": 0,
+      "tied_then_strict": 0,
+      "unchanged_strict": 371
+    },
+    "change_rule_on_old_data": {
+      "reversed": 118,
+      "strict_then_tied": 0,
+      "tied_both": 0,
+      "tied_then_strict": 0,
+      "unchanged_strict": 347
+    }
+  },
+  "shared_inputs": {
+    "changed_cold": 212,
+    "changed_timings": 590,
+    "cold": 1333,
+    "startup_adjustments_changed": [
+      "Cloudberry",
+      "Umbra (Parquet)",
+      "Umbra (Parquet, partitioned)",
+      "WarehousePG",
+      "pg_ducklake"
+    ],
+    "startup_missing": {
+      "new": [
+        "Citus",
+        "Greengage",
+        "Greenplum",
+        "OpenGPDB",
+        "ParadeDB",
+        "PostgreSQL",
+        "TimescaleDB",
+        "openGauss (column store)"
+      ],
+      "old": [
+        "Citus",
+        "Cloudberry",
+        "Greengage",
+        "Greenplum",
+        "OpenGPDB",
+        "ParadeDB",
+        "PostgreSQL",
+        "TimescaleDB",
+        "WarehousePG",
+        "openGauss (column store)",
+        "pg_ducklake"
+      ]
+    },
+    "timings": 3999
+  },
+  "shared_pairs": 465,
+  "shared_winners": {
+    "new_data_new_rule": [
+      "elosdb"
+    ],
+    "new_data_old_rule": [
+      "pgrust"
+    ],
+    "old_data_new_rule": [
+      "elosdb"
+    ],
+    "old_data_old_rule": [
+      "pgrust"
+    ]
+  }
+}
