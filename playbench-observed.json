@@ -1,0 +1,165 @@
+{
+  "added_models": [
+    "gpt-6.3-astra"
+  ],
+  "contrasts": {
+    "formula_with_new_rows": {
+      "eligible_pairs": 36,
+      "reversals": [
+        [
+          "gemini-4-carbon",
+          "glm-5.4"
+        ],
+        [
+          "gemini-4-carbon",
+          "step-5"
+        ],
+        [
+          "glm-5.4",
+          "step-5"
+        ],
+        [
+          "minimax-m4",
+          "qwen4-max"
+        ]
+      ],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    "formula_with_old_rows": {
+      "eligible_pairs": 36,
+      "reversals": [
+        [
+          "gemini-4-carbon",
+          "glm-5.4"
+        ],
+        [
+          "gemini-4-carbon",
+          "step-5"
+        ],
+        [
+          "glm-5.4",
+          "step-5"
+        ],
+        [
+          "minimax-m4",
+          "qwen4-max"
+        ]
+      ],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    "rows_under_arithmetic": {
+      "eligible_pairs": 36,
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    "rows_under_harmonic": {
+      "eligible_pairs": 36,
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    }
+  },
+  "counterfactuals": {
+    "new_arithmetic": {
+      "full_winners": [
+        "gpt-6.3-astra"
+      ],
+      "matched_winners": [
+        "qwen4-max"
+      ]
+    },
+    "new_harmonic": {
+      "full_winners": [
+        "minimax-m4"
+      ],
+      "matched_winners": [
+        "minimax-m4"
+      ]
+    },
+    "old_arithmetic": {
+      "full_winners": [
+        "qwen4-max"
+      ],
+      "matched_winners": [
+        "qwen4-max"
+      ]
+    },
+    "old_harmonic": {
+      "full_winners": [
+        "minimax-m4"
+      ],
+      "matched_winners": [
+        "minimax-m4"
+      ]
+    }
+  },
+  "matched_omissions": {
+    "old_rows_formula_reversals": [
+      {
+        "pair": [
+          "gemini-4-carbon",
+          "glm-5.4"
+        ],
+        "reversed_subsets": 15,
+        "tied_subsets": 0
+      },
+      {
+        "pair": [
+          "gemini-4-carbon",
+          "step-5"
+        ],
+        "reversed_subsets": 3,
+        "tied_subsets": 0
+      },
+      {
+        "pair": [
+          "glm-5.4",
+          "step-5"
+        ],
+        "reversed_subsets": 13,
+        "tied_subsets": 0
+      },
+      {
+        "pair": [
+          "minimax-m4",
+          "qwen4-max"
+        ],
+        "reversed_subsets": 12,
+        "tied_subsets": 0
+      }
+    ],
+    "subsets": 27
+  },
+  "phase": "blind",
+  "removed_models": [],
+  "rows": {
+    "added": 36,
+    "changed": 0,
+    "new": 360,
+    "old": 324,
+    "removed": 0,
+    "score_changes": 0,
+    "shared": 324,
+    "start_changes": 0,
+    "unchanged": 324
+  },
+  "shared_roster": [
+    "claude-opus-5-5",
+    "deepseek-flash",
+    "gemini-4-carbon",
+    "glm-5.4",
+    "gpt-6.2-astra",
+    "kimi-k3.1-pro",
+    "minimax-m4",
+    "qwen4-max",
+    "step-5"
+  ],
+  "stages": [
+    "1-1",
+    "1-4",
+    "2-1"
+  ]
+}
