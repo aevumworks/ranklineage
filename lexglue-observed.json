@@ -1,0 +1,385 @@
+{
+  "changed_matched_cells_by_task": {
+    "CaseHOLD": 0,
+    "ECtHR A": 0,
+    "ECtHR B": 0,
+    "EUR-LEX": 7,
+    "LEDGAR": 0,
+    "SCOTUS": 7,
+    "UNFAIR-ToS": 0
+  },
+  "cohort": [
+    "BERT",
+    "BigBird",
+    "CaseLaw-BERT",
+    "DeBERTa",
+    "Legal-BERT",
+    "Longformer",
+    "RoBERTa"
+  ],
+  "every_model_task_score_multiset_unchanged": true,
+  "fixed_roster_aggregates": {
+    "arithmetic": {
+      "before_vs_corrected": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "corrected_vs_later": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "winners": {
+        "before": [
+          "Legal-BERT"
+        ],
+        "corrected": [
+          "Legal-BERT"
+        ],
+        "later": [
+          "Legal-BERT"
+        ]
+      }
+    },
+    "geometric": {
+      "before_vs_corrected": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "corrected_vs_later": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "winners": {
+        "before": [
+          "Legal-BERT"
+        ],
+        "corrected": [
+          "Legal-BERT"
+        ],
+        "later": [
+          "Legal-BERT"
+        ]
+      }
+    },
+    "harmonic": {
+      "before_vs_corrected": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "corrected_vs_later": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "winners": {
+        "before": [
+          "Legal-BERT"
+        ],
+        "corrected": [
+          "Legal-BERT"
+        ],
+        "later": [
+          "Legal-BERT"
+        ]
+      }
+    }
+  },
+  "later_control_cells": {
+    "added": 0,
+    "changed": 0,
+    "new": 49,
+    "old": 49,
+    "removed": 0,
+    "score_changes": 0,
+    "shared": 49,
+    "start_changes": 0,
+    "unchanged": 49
+  },
+  "matched_cells": {
+    "added": 0,
+    "changed": 14,
+    "new": 49,
+    "old": 49,
+    "removed": 0,
+    "score_changes": 14,
+    "shared": 49,
+    "start_changes": 0,
+    "unchanged": 35
+  },
+  "scope": "Medium-sized section; seven complete rows; first displayed F1 only",
+  "scoped_scotus_eurlex_columns_are_an_exact_value_swap": true,
+  "source_pins": {
+    "before": {
+      "commit": "9ee7b728f7eb0f7f9897ebee2b5163c831a606bc",
+      "normalized_csv_sha256": "25d8fb4dc0cc8b8014d29f7f8cbe090e87fe652ac7a889eca04a98578903c505",
+      "readme_git_blob": "bc4bf5de88fd820922c824daf1815779d2ad02ba",
+      "readme_sha256": "67e63fda304e7d03739ae695cd08efe45fb070999bcdfece63c69093e873222e"
+    },
+    "corrected": {
+      "commit": "974d725c647d3ac5c3e6fcf5eb674c979ae1f1ea",
+      "normalized_csv_sha256": "577b4d98d4f3932f6f6840da81cc7811f25b7d7ec2924ea2a7027ae2f7ff9e29",
+      "readme_git_blob": "9097bf5aff218d5641e9426b0e8c681377297007",
+      "readme_sha256": "e7304b236a98d6a338650ff7cce763ab6d15b389f65f3cca8f74de5d89e55632"
+    },
+    "later": {
+      "commit": "d640bfcf7bd11e1034b5aa85c03f3d6b7b17ef6c",
+      "normalized_csv_sha256": "577b4d98d4f3932f6f6840da81cc7811f25b7d7ec2924ea2a7027ae2f7ff9e29",
+      "readme_git_blob": "e91808b345d33cec9ca70ac70b714725dfc895cc",
+      "readme_sha256": "f885bfdedaf33840856ef95610915b5f792b1073cec5e84d9f4c2367e276e6af"
+    }
+  },
+  "two_task_recommendations": {
+    "EUR-LEX": {
+      "before_vs_corrected": {
+        "eligible_pairs": 21,
+        "reversals": [
+          [
+            "BERT",
+            "CaseLaw-BERT"
+          ],
+          [
+            "BigBird",
+            "CaseLaw-BERT"
+          ],
+          [
+            "BigBird",
+            "DeBERTa"
+          ],
+          [
+            "BigBird",
+            "RoBERTa"
+          ],
+          [
+            "CaseLaw-BERT",
+            "DeBERTa"
+          ],
+          [
+            "CaseLaw-BERT",
+            "Legal-BERT"
+          ],
+          [
+            "CaseLaw-BERT",
+            "Longformer"
+          ],
+          [
+            "CaseLaw-BERT",
+            "RoBERTa"
+          ],
+          [
+            "DeBERTa",
+            "Longformer"
+          ],
+          [
+            "DeBERTa",
+            "RoBERTa"
+          ],
+          [
+            "Longformer",
+            "RoBERTa"
+          ]
+        ],
+        "ties_broken": [],
+        "ties_formed": [
+          [
+            "DeBERTa",
+            "Legal-BERT"
+          ]
+        ]
+      },
+      "corrected_vs_later": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "eight_rows_with_task_score": {
+        "before": [
+          "CaseLaw-BERT"
+        ],
+        "corrected": [
+          "DeBERTa",
+          "Legal-BERT"
+        ],
+        "later": [
+          "DeBERTa",
+          "Legal-BERT"
+        ]
+      },
+      "seven_complete_rows": {
+        "before": [
+          "CaseLaw-BERT"
+        ],
+        "corrected": [
+          "DeBERTa",
+          "Legal-BERT"
+        ],
+        "later": [
+          "DeBERTa",
+          "Legal-BERT"
+        ]
+      }
+    },
+    "SCOTUS": {
+      "before_vs_corrected": {
+        "eligible_pairs": 21,
+        "reversals": [
+          [
+            "BERT",
+            "CaseLaw-BERT"
+          ],
+          [
+            "BigBird",
+            "CaseLaw-BERT"
+          ],
+          [
+            "BigBird",
+            "DeBERTa"
+          ],
+          [
+            "BigBird",
+            "RoBERTa"
+          ],
+          [
+            "CaseLaw-BERT",
+            "DeBERTa"
+          ],
+          [
+            "CaseLaw-BERT",
+            "Legal-BERT"
+          ],
+          [
+            "CaseLaw-BERT",
+            "Longformer"
+          ],
+          [
+            "CaseLaw-BERT",
+            "RoBERTa"
+          ],
+          [
+            "DeBERTa",
+            "Longformer"
+          ],
+          [
+            "DeBERTa",
+            "RoBERTa"
+          ],
+          [
+            "Longformer",
+            "RoBERTa"
+          ]
+        ],
+        "ties_broken": [
+          [
+            "DeBERTa",
+            "Legal-BERT"
+          ]
+        ],
+        "ties_formed": []
+      },
+      "corrected_vs_later": {
+        "eligible_pairs": 21,
+        "reversals": [],
+        "ties_broken": [],
+        "ties_formed": []
+      },
+      "eight_rows_with_task_score": {
+        "before": [
+          "TFIDF+SVM"
+        ],
+        "corrected": [
+          "TFIDF+SVM"
+        ],
+        "later": [
+          "TFIDF+SVM"
+        ]
+      },
+      "seven_complete_rows": {
+        "before": [
+          "DeBERTa",
+          "Legal-BERT"
+        ],
+        "corrected": [
+          "CaseLaw-BERT"
+        ],
+        "later": [
+          "CaseLaw-BERT"
+        ]
+      }
+    }
+  },
+  "weight_sensitivity": {
+    "rule": "arithmetic with all other task weights 1; SCOTUS weight 1+extra_weight",
+    "seven_complete_rows": {
+      "before": [
+        {
+          "after": [
+            "Legal-BERT"
+          ],
+          "at": [
+            "Legal-BERT"
+          ],
+          "extra_weight": "0",
+          "task_weight_vs_each_other": "1"
+        }
+      ],
+      "corrected": [
+        {
+          "after": [
+            "Legal-BERT"
+          ],
+          "at": [
+            "Legal-BERT"
+          ],
+          "extra_weight": "0",
+          "task_weight_vs_each_other": "1"
+        },
+        {
+          "after": [
+            "CaseLaw-BERT"
+          ],
+          "at": [
+            "CaseLaw-BERT",
+            "Legal-BERT"
+          ],
+          "extra_weight": "14",
+          "task_weight_vs_each_other": "15"
+        }
+      ],
+      "later": [
+        {
+          "after": [
+            "Legal-BERT"
+          ],
+          "at": [
+            "Legal-BERT"
+          ],
+          "extra_weight": "0",
+          "task_weight_vs_each_other": "1"
+        },
+        {
+          "after": [
+            "CaseLaw-BERT"
+          ],
+          "at": [
+            "CaseLaw-BERT",
+            "Legal-BERT"
+          ],
+          "extra_weight": "14",
+          "task_weight_vs_each_other": "15"
+        }
+      ]
+    },
+    "task": "SCOTUS"
+  }
+}

@@ -136,3 +136,56 @@ for each pair in the shared roster. Separate formula and data contrasts
 can overlap: a pair moving on both axes is one pair, not two. Both winners persist when restricting to the 20 systems with a positive startup adjustment in both inputs. The four
 replays establish counterfactual order **under these observed snapshots and
 formulas**, not a causal claim about how an operator chose them.
+
+## Reproduced public case: LexGLUE README correction
+
+The medium-model results table in the [upstream correction](https://github.com/coastalcph/lex-glue/commit/974d725c647d3ac5c3e6fcf5eb674c979ae1f1ea)
+swapped SCOTUS and EUR-LEX score cells for seven full-coverage models. This
+adapter extracts the **first displayed F1** value (micro-F1) in each cell;
+it uses the single reported CaseHOLD value. It compares the correction
+with its [parent](https://github.com/coastalcph/lex-glue/commit/9ee7b728f7eb0f7f9897ebee2b5163c831a606bc)
+and includes a [later unchanged-table control](https://github.com/coastalcph/lex-glue/commit/d640bfcf7bd11e1034b5aa85c03f3d6b7b17ef6c).
+
+    curl -fL https://raw.githubusercontent.com/coastalcph/lex-glue/9ee7b728f7eb0f7f9897ebee2b5163c831a606bc/README.md -o lexglue-before.md
+    curl -fL https://raw.githubusercontent.com/coastalcph/lex-glue/974d725c647d3ac5c3e6fcf5eb674c979ae1f1ea/README.md -o lexglue-corrected.md
+    curl -fL https://raw.githubusercontent.com/coastalcph/lex-glue/d640bfcf7bd11e1034b5aa85c03f3d6b7b17ef6c/README.md -o lexglue-later.md
+    python3 -B lexglue_report.py lexglue-before.md lexglue-corrected.md lexglue-later.md | diff -u lexglue-observed.json -
+
+The adapter checks both the README SHA-256 and Git blob ID. It recovers the
+six rows with missing opening HTML tags in the pinned correction and
+validates the whole scoped table. For direct inspection with RankLineage,
+add `--csv-dir PATH` (an existing directory). This writes one CSV per source;
+compare any pair using `python3 -B rankdiff.py OLD.csv NEW.csv --phase micro-f1`.
+The episode and warmup columns are interface placeholders, not run metadata.
+
+**14 of 49** matched cells changed; **0 of 49** changed in the later
+control. The swap preserves each model's multiset of task scores. With all
+seven task weights equal, arithmetic, harmonic and geometric each retain
+their original ranking, with **0 of 21** pair reversals and no tie changes
+for each method. Legal-BERT stays first in this matched cohort.
+
+| Task or choice | Before | Corrected and later |
+| --- | --- | --- |
+| SCOTUS, seven complete rows | DeBERTa and Legal-BERT (tie) | CaseLaw-BERT |
+| EUR-LEX, seven complete rows | CaseLaw-BERT | DeBERTa and Legal-BERT (tie) |
+
+Each task has **11 strict reversals out of 21** comparable pairs, plus
+one tie change (broken for SCOTUS, formed for EUR-LEX). Ties are based on
+the published one-decimal scores, not estimates of unrounded scores.
+The eighth row, TFIDF+SVM, has no CaseHOLD score and is excluded from the
+balanced aggregates. When included where it has data, it remains the
+SCOTUS leader at 78.2, and the EUR-LEX leaders are unchanged from the table
+above. The SCOTUS switch is therefore a **seven-model cohort** result, not
+a change in the best reported SCOTUS row.
+
+Under an exact weighted arithmetic replay, giving SCOTUS more weight
+while keeping each other task at weight 1 yields a stable Legal-BERT
+recommendation before the correction. Afterward, its lead ties
+CaseLaw-BERT at SCOTUS weight 15 and switches above 15. This is sensitivity
+to a chosen rule, not a recommended task weight.
+
+Unlike the ClickBench case, the effect here comes from task attribution
+under fixed rows and fixed scoring, not from startup accounting or a
+formula/roster revision. The scope is historical README results, not
+benchmark instances or rerun predictions, and no input tables are vendored.
+These findings are not a general model comparison or legal advice.
