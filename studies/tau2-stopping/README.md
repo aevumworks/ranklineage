@@ -52,7 +52,23 @@ or parse cost and does not rehost the trajectory contents.
 
 ## Reproduce
 
-Run from this study directory. Python 3.10+ and its standard library suffice. Download the listed raw inputs
+### Quick check: bundled reports only
+
+From the repository root, using Python 3.10+ (standard library only):
+
+    python3 -B studies/tau2-stopping/certificate_size.py
+
+This checks the bundled aggregate reports without downloading trajectories.
+In each of the eight strict top-1 scopes, both orders have the same minimum
+sufficient subset **within the observations that order acquired**. The minima
+sum to 356 for each order, although the two orders acquired 976 and 431 reads.
+Look for `size` and `unique_reads` under `totals` in the output. This does not
+verify the individual observations against the original inputs or establish
+a minimum for an adaptive strategy.
+
+### Full replay: pinned raw inputs
+
+Run from this study directory. Download the listed raw inputs
 once into a directory outside this release and keep their original names
 (about 95 MB total); the replay validates every source Git blob hash.
 
