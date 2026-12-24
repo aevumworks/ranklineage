@@ -315,3 +315,45 @@ The regression checks the calculation against exhaustive subset
 enumeration for 7,380 positive rational vector pairs of lengths 1–4,
 including ties and impossible reversals. Already-tied full leaders
 are reported separately.
+
+## Exact sensitivity to three-stage arithmetic weights
+
+A separate experiment holds the published newer run rows and model
+roster fixed. The three stage means are weighted by nonnegative weights
+summing to one. At equal weights, the usual arithmetic ordering is
+unchanged. For any pair of models, their score difference is affine in
+two weights, so exact rational half-plane clipping gives the region in
+which each stage-mean vector maximizes the weighted score.
+
+```sh
+python -B weight_regions.py NEW.csv --phase blind | diff -u playbench-weight-regions-observed.json -
+python -B -m unittest test_weight_regions -v
+```
+
+On the same pinned newer PlayBench snapshot (Git blob
+2ea2ce89508242465f4799db065a7da48eb03af5, above), the three
+positive-area regions sum exactly to one:
+
+| Model | Share of the three-weight simplex |
+| --- | ---: |
+| GPT-6.3 Astra | 46.10% |
+| Qwen4 Max | 32.12% |
+| MiniMax M4 | 21.78% |
+
+The equal-weight winner is GPT-6.3 Astra, as in the original arithmetic
+comparison. The other seven models never maximize this specific
+weighted sum on the fixed snapshot. Fractions and exact vertices
+(in stage order 1-1, 1-4, 2-1) appear in the JSON; identical mean
+vectors share a region, and boundary-only ties are distinguished from
+empty regions. A separate direct score/membership oracle agreed for
+all 5,151 points on a subdivision-100 simplex lattice, including its
+edges. Synthetic tests also exercise ties, point-only maxima, and
+dominated vectors.
+
+The area measure is an equal-geometric-area sensitivity diagnostic,
+**not** a probability over real scoring choices, a recommendation to
+change weights, a claim about current models, or a measure of statistical
+uncertainty. Linear weighted scoring and convex clipping are established
+methods; the contribution is an exact, reproducible audit of these
+pinned rows, not a new mathematical algorithm. No benchmark runs were
+performed and no source data was redistributed.

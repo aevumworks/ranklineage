@@ -1,0 +1,156 @@
+{
+  "equal_weight_winners": [
+    "gpt-6.3-astra"
+  ],
+  "phase": "blind",
+  "regions": [
+    {
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "simplex_area_share": "0",
+      "status": "never_maximizes",
+      "vertices": []
+    },
+    {
+      "models": [
+        "deepseek-flash"
+      ],
+      "simplex_area_share": "0",
+      "status": "never_maximizes",
+      "vertices": []
+    },
+    {
+      "models": [
+        "gemini-4-carbon"
+      ],
+      "simplex_area_share": "0",
+      "status": "never_maximizes",
+      "vertices": []
+    },
+    {
+      "models": [
+        "glm-5.4"
+      ],
+      "simplex_area_share": "0",
+      "status": "never_maximizes",
+      "vertices": []
+    },
+    {
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "simplex_area_share": "0",
+      "status": "never_maximizes",
+      "vertices": []
+    },
+    {
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "simplex_area_share": "61886789651145/134253270455024",
+      "status": "positive_area",
+      "vertices": [
+        [
+          "0",
+          "1087/3676",
+          "2589/3676"
+        ],
+        [
+          "3900240/11121061",
+          "1567219/6354892",
+          "17912751/44484244"
+        ],
+        [
+          "1745/3284",
+          "1539/3284",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "models": [
+        "kimi-k3.1-pro"
+      ],
+      "simplex_area_share": "0",
+      "status": "never_maximizes",
+      "vertices": []
+    },
+    {
+      "models": [
+        "minimax-m4"
+      ],
+      "simplex_area_share": "8218094458369/37733181677828",
+      "status": "positive_area",
+      "vertices": [
+        [
+          "3900240/11121061",
+          "1567219/6354892",
+          "17912751/44484244"
+        ],
+        [
+          "0",
+          "1087/3676",
+          "2589/3676"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "427/923",
+          "0",
+          "496/923"
+        ]
+      ]
+    },
+    {
+      "models": [
+        "qwen4-max"
+      ],
+      "simplex_area_share": "43314515321759/134837615484208",
+      "status": "positive_area",
+      "vertices": [
+        [
+          "3900240/11121061",
+          "1567219/6354892",
+          "17912751/44484244"
+        ],
+        [
+          "427/923",
+          "0",
+          "496/923"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1745/3284",
+          "1539/3284",
+          "0"
+        ]
+      ]
+    },
+    {
+      "models": [
+        "step-5"
+      ],
+      "simplex_area_share": "0",
+      "status": "never_maximizes",
+      "vertices": []
+    }
+  ],
+  "stages": [
+    "1-1",
+    "1-4",
+    "2-1"
+  ]
+}
