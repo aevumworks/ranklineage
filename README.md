@@ -196,3 +196,46 @@ The [historical τ²-Bench replay](studies/tau2-stopping/) checks when a
 pairwise winner is already determined even if some repetitions remain
 unobserved. It compares two reveal orders with the full answer and keeps
 close races and ties distinct.
+
+## Exact strict-overtake sensitivity beyond one-query omissions
+
+The one-query check alone cannot distinguish a leader that is robust to
+two omissions from one robust to twelve. For this positive geometric-mean
+score on a complete common query grid, a separate audit computes the
+minimum number of omitted queries necessary for any challenger to strictly
+outscore the original unique leader, retaining at least one query.
+
+```sh
+python3 clickbench_margin.py new-click.js | diff -u clickbench-margin-observed.json -
+```
+
+The new snapshot is pinned above; both old and new formulas are replayed
+on those same data. Results:
+
+| Selected cohort | Rule | Original leader | Minimum omissions for a strict overtake |
+| --- | --- | --- | ---: |
+| All categories (32) | Old | pgrust | 8 |
+| All categories (32) | New | elosdb | 1 |
+| Default-visible categories (19) | Old | CedarDB | 12 |
+| Default-visible categories (19) | New | CedarDB | 7 |
+
+The last two rows illustrate sensitivity changing even when the leading
+name does not. These are not whole-site benchmarks. A strict overtake is
+different from a tie or a change in score; the result does not rule out
+ties at a smaller omission count. This is a worst-case sensitivity
+diagnostic, not a recommendation to remove queries or a confidence
+interval.
+
+Why no exponential search is needed: for a fixed leader and challenger,
+divide each challenger's positive query factor by the leader's.
+A strict overtake means the product of the retained ratios is less
+than one. For any fixed retained cardinality, the minimum possible
+product uses the smallest ratios. Thus sorting once and accumulating
+exact rational products gives the exact minimum omission count or
+shows no strict overtake on any nonempty subset. Minimize over
+challengers for the original leader. This fact applies to the
+specified multiplicative order, not arbitrary leaderboard formulas.
+The regression checks the calculation against exhaustive subset
+enumeration for 7,380 positive rational vector pairs of lengths 1–4,
+including ties and impossible reversals. Already-tied full leaders
+are reported separately.

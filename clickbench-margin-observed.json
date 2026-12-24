@@ -1,0 +1,78 @@
+{
+  "all_selected_categories_old_rule": {
+    "leaders": [
+      "pgrust"
+    ],
+    "unique_leader": true,
+    "entrants": 32,
+    "queries": 43,
+    "minimum_omissions_for_strict_overtake": 8,
+    "challenger_counts_by_minimum": {
+      "8": 2,
+      "19": 1,
+      "21": 1,
+      "28": 1,
+      "37": 1
+    },
+    "no_strict_overtake_on_any_nonempty_subset": 25
+  },
+  "all_selected_categories_new_rule": {
+    "leaders": [
+      "elosdb"
+    ],
+    "unique_leader": true,
+    "entrants": 32,
+    "queries": 43,
+    "minimum_omissions_for_strict_overtake": 1,
+    "challenger_counts_by_minimum": {
+      "1": 1,
+      "17": 1,
+      "22": 2,
+      "33": 1,
+      "34": 1,
+      "37": 1,
+      "39": 1,
+      "40": 1,
+      "41": 2,
+      "42": 3
+    },
+    "no_strict_overtake_on_any_nonempty_subset": 17
+  },
+  "default_visible_categories_old_rule": {
+    "leaders": [
+      "CedarDB"
+    ],
+    "unique_leader": true,
+    "entrants": 19,
+    "queries": 43,
+    "minimum_omissions_for_strict_overtake": 12,
+    "challenger_counts_by_minimum": {
+      "12": 1,
+      "37": 2,
+      "38": 1,
+      "40": 1,
+      "41": 2
+    },
+    "no_strict_overtake_on_any_nonempty_subset": 11
+  },
+  "default_visible_categories_new_rule": {
+    "leaders": [
+      "CedarDB"
+    ],
+    "unique_leader": true,
+    "entrants": 19,
+    "queries": 43,
+    "minimum_omissions_for_strict_overtake": 7,
+    "challenger_counts_by_minimum": {
+      "7": 1,
+      "15": 1,
+      "28": 1,
+      "33": 1,
+      "36": 1,
+      "39": 1,
+      "40": 2,
+      "41": 2
+    },
+    "no_strict_overtake_on_any_nonempty_subset": 8
+  }
+}
