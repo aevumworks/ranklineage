@@ -340,6 +340,12 @@ positive-area regions sum exactly to one:
 | Qwen4 Max | 32.12% |
 | MiniMax M4 | 21.78% |
 
+![Three exact weighted-score regions; the equal-weight point is marked](docs/playbench-weight-regions.svg)
+
+The figure is generated directly from the reported rational vertices,
+with visible labels and percentages, not a sampled heatmap. Regenerate
+using `python -B weight_regions_figure.py playbench-weight-regions-observed.json > docs/playbench-weight-regions.svg`.
+
 The equal-weight winner is GPT-6.3 Astra, as in the original arithmetic
 comparison. The other seven models never maximize this specific
 weighted sum on the fixed snapshot. Fractions and exact vertices

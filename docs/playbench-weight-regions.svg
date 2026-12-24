@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 790" role="img" aria-labelledby="title desc">
+<title id="title">Winner sensitivity across three arithmetic stage weights</title>
+<desc id="desc">Pinned PlayBench data. GPT-6.3 Astra covers 46.10%; MiniMax M4 covers 21.78%; Qwen4 Max covers 32.12% of geometric weight space. Equal weighting favors GPT-6.3 Astra. These areas are not win probabilities.</desc>
+<rect width="800" height="790" fill="#fcfbf8"/>
+<g font-family="system-ui, sans-serif" fill="#18272f">
+<text x="42" y="35" font-size="13" font-weight="700" letter-spacing="2.4">RANKLINEAGE / SENSITIVITY STUDY</text>
+<text x="42" y="77" font-size="31" font-weight="750">One dataset. Three winning regions.</text>
+<text x="42" y="107" font-size="16">Each point sets three nonnegative stage weights whose sum is 100%.</text>
+<polygon data-model="gpt-6.3-astra" points="518.49293,678.00000 445.25744,501.94481 264.09562,411.25518 110.00000,678.00000" fill="#badbe5" stroke="#fcfbf8" stroke-width="2.2"/>
+<polygon data-model="minimax-m4" points="445.25744,501.94481 518.49293,678.00000 690.00000,678.00000 555.83965,445.76381" fill="#d9d0ed" stroke="#fcfbf8" stroke-width="2.2"/>
+<polygon data-model="qwen4-max" points="445.25744,501.94481 555.83965,445.76381 400.00000,176.00000 264.09562,411.25518" fill="#e9d5a5" stroke="#fcfbf8" stroke-width="2.2"/>
+<polygon points="400,176 110,678 690,678" fill="none" stroke="#26333a" stroke-width="1.7"/>
+<text x="334.46" y="563.30" text-anchor="middle" font-size="19" font-weight="700">GPT-6.3 Astra</text>
+<text x="334.46" y="589.30" text-anchor="middle" font-size="22" font-weight="650">46.10%</text>
+<text x="552.40" y="571.93" text-anchor="middle" font-size="19" font-weight="700">MiniMax M4</text>
+<text x="552.40" y="597.93" text-anchor="middle" font-size="22" font-weight="650">21.78%</text>
+<text x="416.30" y="379.74" text-anchor="middle" font-size="19" font-weight="700">Qwen4 Max</text>
+<text x="416.30" y="405.74" text-anchor="middle" font-size="22" font-weight="650">32.12%</text>
+<circle cx="400.000" cy="510.667" r="7" fill="#fff" stroke="#18272f" stroke-width="2.5"/>
+<text x="400" y="152" text-anchor="middle" font-size="15" font-weight="700">Stage 1-1 · 100%</text>
+<text x="110" y="706" text-anchor="middle" font-size="15" font-weight="700">Stage 1-4 · 100%</text>
+<text x="690" y="706" text-anchor="middle" font-size="15" font-weight="700">Stage 2-1 · 100%</text>
+<circle cx="49" cy="740" r="6" fill="#fff" stroke="#18272f" stroke-width="2"/>
+<text x="64" y="745" font-size="14">Equal weights: GPT-6.3 Astra</text>
+<text x="42" y="772" font-size="13" fill="#52636a">Areas describe geometric weight space, not probabilities or current model quality.</text>
+</g></svg>
