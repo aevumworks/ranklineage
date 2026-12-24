@@ -1,0 +1,193 @@
+{
+  "assumption": "independent closed +/- 0.05 percentage-point intervals, clipped to 0..100",
+  "cohort": [
+    "BERT",
+    "BigBird",
+    "CaseLaw-BERT",
+    "DeBERTa",
+    "Legal-BERT",
+    "Longformer",
+    "RoBERTa"
+  ],
+  "comparisons": {
+    "EUR-LEX": {
+      "before": {
+        "guaranteed_unique_winners": [
+          "CaseLaw-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BigBird",
+            "Longformer"
+          ]
+        ],
+        "possible_winners": [
+          "CaseLaw-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "corrected": {
+        "guaranteed_unique_winners": [],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "BigBird"
+          ],
+          [
+            "BigBird",
+            "Longformer"
+          ],
+          [
+            "DeBERTa",
+            "Legal-BERT"
+          ]
+        ],
+        "possible_winners": [
+          "DeBERTa",
+          "Legal-BERT"
+        ],
+        "strict_pairs": 18
+      },
+      "guaranteed_strict_reversals": 11
+    },
+    "SCOTUS": {
+      "before": {
+        "guaranteed_unique_winners": [],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "BigBird"
+          ],
+          [
+            "BigBird",
+            "Longformer"
+          ],
+          [
+            "DeBERTa",
+            "Legal-BERT"
+          ]
+        ],
+        "possible_winners": [
+          "DeBERTa",
+          "Legal-BERT"
+        ],
+        "strict_pairs": 18
+      },
+      "corrected": {
+        "guaranteed_unique_winners": [
+          "CaseLaw-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BigBird",
+            "Longformer"
+          ]
+        ],
+        "possible_winners": [
+          "CaseLaw-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "guaranteed_strict_reversals": 11
+    },
+    "all_arithmetic": {
+      "before": {
+        "guaranteed_unique_winners": [
+          "Legal-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "RoBERTa"
+          ]
+        ],
+        "possible_winners": [
+          "Legal-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "corrected": {
+        "guaranteed_unique_winners": [
+          "Legal-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "RoBERTa"
+          ]
+        ],
+        "possible_winners": [
+          "Legal-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "guaranteed_strict_reversals": 0
+    },
+    "all_geometric": {
+      "before": {
+        "guaranteed_unique_winners": [
+          "Legal-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "RoBERTa"
+          ]
+        ],
+        "possible_winners": [
+          "Legal-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "corrected": {
+        "guaranteed_unique_winners": [
+          "Legal-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "RoBERTa"
+          ]
+        ],
+        "possible_winners": [
+          "Legal-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "guaranteed_strict_reversals": 0
+    },
+    "all_harmonic": {
+      "before": {
+        "guaranteed_unique_winners": [
+          "Legal-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "RoBERTa"
+          ]
+        ],
+        "possible_winners": [
+          "Legal-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "corrected": {
+        "guaranteed_unique_winners": [
+          "Legal-BERT"
+        ],
+        "non_strict_pairs": [
+          [
+            "BERT",
+            "RoBERTa"
+          ]
+        ],
+        "possible_winners": [
+          "Legal-BERT"
+        ],
+        "strict_pairs": 20
+      },
+      "guaranteed_strict_reversals": 0
+    }
+  }
+}

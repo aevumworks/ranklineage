@@ -225,6 +225,47 @@ formula/roster revision. The scope is historical README results, not
 benchmark instances or rerun predictions, and no input tables are vendored.
 These findings are not a general model comparison or legal advice.
 
+### Are the displayed ties robust to rounding?
+
+The [rounding sensitivity replay](lexglue_rounding.py) uses the same two
+pinned READMEs and complete seven-model cohort:
+
+```sh
+python lexglue_rounding.py lexglue-before.md lexglue-corrected.md | diff -u lexglue-rounding-observed.json -
+```
+
+As a **conditional measurement model**, allow every displayed one-decimal
+score to vary independently over a closed ±0.05 percentage-point interval
+(clipped to 0–100). No unrounded source scores or actual rounding protocol
+are available; the closed intervals are conservative, not confidence
+intervals or claims about the experimental uncertainty. Since each
+aggregation is monotone in its nonnegative inputs, evaluating all lower
+and upper endpoints bounds each model's aggregate exactly. For the
+geometric mean, compare products on the common task count without roots.
+
+A pair has a guaranteed strict order only if one lower bound is greater
+than the other upper bound. Equality/touching intervals do not prove a
+strict order. A possible winner may tie: its upper bound must meet or exceed
+all competitors' lower bounds. A guaranteed unique winner must strictly
+exceed every competitor even at its lower bound.
+
+| Common cohort | Strictly ordered pairs before / corrected | Guaranteed strict reversals |
+| --- | ---: | ---: |
+| SCOTUS | 18 / 20 of 21 | 11 |
+| EUR-LEX | 20 / 18 of 21 | 11 |
+| All seven tasks, arithmetic/harmonic/geometric (each) | 20 / 20 of 21 | 0 |
+
+Under these assumptions Legal-BERT remains the guaranteed unique aggregate
+winner in both snapshots for all three equal-weight formulas, while the
+BERT/RoBERTa aggregate order cannot be certified from the displayed
+precision. SCOTUS's displayed before-correction tie between DeBERTa and
+Legal-BERT is a set of two possible winners, not evidence of an actual
+tie; CaseLaw-BERT is the guaranteed unique corrected winner. EUR-LEX
+has the reverse pattern. This preserves the 11 strict task reversals
+under conservative uncertainty without treating rounded ties as truth.
+No model, task, or weights are selected to optimize a leaderboard;
+the original cohort and formula are fixed as above.
+
 ## Early stopping on a fixed panel
 
 The [historical τ²-Bench replay](studies/tau2-stopping/) checks when a
