@@ -87,6 +87,41 @@ on robustness and resampling. This project focuses on auditing a particular
 **revision** by accounting for input-row lineage and replaying matched
 counterfactuals. It does not claim that aggregation sensitivity itself is new.
 
+## Exact paired start-resampling sensitivity
+
+The three-stage snapshot above contains three blind starts per stage.
+As a separate empirical sensitivity check, draw three starts **with
+replacement** within each stage, applying the same start choices to
+every model and both formulas. This gives 19,683 ordered resamples.
+The implementation evaluates 1,000 distinct multisets with exact
+multinomial weights and rational scores; it retains ties as winner
+sets. An independent enumeration of all ordered samples reproduced
+all four winner-set distributions.
+
+```sh
+python paired_resample.py OLD.csv NEW.csv --phase blind | diff -u paired-resample-observed.json -
+```
+
+The pinned input files are the older and newer RSIGames-PlayBench
+snapshots linked above. The tool refuses changed shared scores or
+unbalanced designs for this formula-only comparison. A small-grid
+work budget prevents accidental unbounded enumeration.
+
+| Shared roster held fixed | Most frequent winner | Exact resample count |
+| --- | --- | ---: |
+| Harmonic | MiniMax M4 | 16,848 / 19,683 |
+| Arithmetic | Qwen4 Max | 10,443 / 19,683 |
+
+The winner sets differ between formulas in 10,666 of the 19,683
+paired resamples on the fixed roster (12,885 on the full new roster).
+This is a conditional empirical resampling calculation on a tiny
+published dataset, not a confidence interval, a probability that a
+model is superior, a ranking of the live leaderboard, or a claim
+about unobserved starts. As with established resampling methods in
+[challengeR](https://github.com/wiesenfa/challengeR), the result is
+sensitive to the chosen design and weighting. No run data was changed
+or added.
+
 ## Reproduced public case: ClickBench Cold Run
 
 This separate adapter uses two pinned
