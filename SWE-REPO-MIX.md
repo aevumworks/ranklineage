@@ -32,6 +32,10 @@ calculate `(1-w) * rate_on_other_repos + w * rate_on_django`,
 with exact rational arithmetic. No outcomes are changed.
 The mathematically exact leader regions within this ten-entry cohort are:
 
+![Two aligned views of the same weight sweep, from 0–100% and zoomed to 35–52%; transitions are ties at 39.174675% and 46.2%.](docs/swe-repo-mix.svg)
+
+Regenerate the figure with `python swe_repo_mix_figure.py swe-repo-mix-observed.json > docs/swe-repo-mix.svg`.
+
 | Django share | Leading reported submission |
 | --- | --- |
 | 0% to 39.174675%, interior | Trae + Doubao Seed Code |

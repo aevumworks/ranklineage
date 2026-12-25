@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" role="img" aria-labelledby="title desc">
+<title id="title">Same task outcomes. Different leaders.</title>
+<desc id="desc">Ten archived SWE-bench Verified submissions, 500 fixed instance IDs. Trae leads below 39.174675% Django weight; LiveSWE with Claude leads between that and 46.2%; Sonar leads above 46.2% in the open intervals. Both transitions are ties; the all-Django endpoint also ties Sonar and LiveSWE with Gemini. The observed weight is 46.2%. Not a probability or current model ranking.</desc>
+<rect width="960" height="478" fill="#fcfbf8"/>
+<g font-family="system-ui, sans-serif" fill="#18272f">
+<text x="48" y="35" font-size="13" font-weight="700" letter-spacing="2">RANKLINEAGE / SWE-BENCH VERIFIED</text>
+<text x="48" y="75" font-size="31" font-weight="750">Same task outcomes. Different leaders.</text>
+<text x="48" y="106" font-size="16">One variable: Django share; other repositories preserve their relative weights.</text>
+<text x="48" y="128" font-size="15" fill="#52636a">Fixed roster of 10 reported submissions · 500 instances · no new evaluations</text>
+<text x="48" y="155" font-size="15" font-weight="700">Full range</text>
+<rect data-model="20250928_trae_doubao_seed_code" data-lower="0" data-upper="693/1769" x="64.00000" y="167" width="325.93330" height="45" fill="#c8ded5" stroke="#fcfbf8"/>
+<text x="226.96665" y="196" text-anchor="middle" font-size="17" font-weight="750">1</text>
+<rect data-model="20251215_livesweagent_claude-opus-4-5" data-lower="693/1769" data-upper="231/500" x="389.93330" y="167" width="58.45070" height="45" fill="#efd5a2" stroke="#fcfbf8"/>
+<text x="419.15865" y="196" text-anchor="middle" font-size="17" font-weight="750">2</text>
+<rect data-model="20251205_sonar-foundation-agent_claude-opus-4-5" data-lower="231/500" data-upper="1" x="448.38400" y="167" width="447.61600" height="45" fill="#cbd8ed" stroke="#fcfbf8"/>
+<text x="672.19200" y="196" text-anchor="middle" font-size="17" font-weight="750">3</text>
+<rect x="64" y="167" width="832" height="45" fill="none" stroke="#52636a"/>
+<text x="64" y="232" font-size="14">0%</text>
+<text x="896" y="232" text-anchor="end" font-size="14">100%</text>
+<line data-breakpoint="693/1769" x1="389.93330" y1="164" x2="389.93330" y2="216" stroke="#18272f" stroke-width="1.8"/>
+<text x="383.93330" y="232" text-anchor="end" font-size="14" font-weight="650">39.174675% tie</text>
+<line data-breakpoint="231/500" x1="448.38400" y1="164" x2="448.38400" y2="216" stroke="#18272f" stroke-width="1.8"/>
+<text x="454.38400" y="232" text-anchor="start" font-size="14" font-weight="650">46.2% observed · tie</text>
+<text x="48" y="274" font-size="15" font-weight="700">Zoom: 35–52% Django weight</text>
+<rect data-model="20250928_trae_doubao_seed_code" data-lower="7/20" data-upper="693/1769" x="64.00000" y="286" width="204.31350" height="45" fill="#c8ded5" stroke="#fcfbf8"/>
+<text x="166.15675" y="315" text-anchor="middle" font-size="17" font-weight="750">1</text>
+<rect data-model="20251215_livesweagent_claude-opus-4-5" data-lower="693/1769" data-upper="231/500" x="268.31350" y="286" width="343.82767" height="45" fill="#efd5a2" stroke="#fcfbf8"/>
+<text x="440.22734" y="315" text-anchor="middle" font-size="17" font-weight="750">2</text>
+<rect data-model="20251205_sonar-foundation-agent_claude-opus-4-5" data-lower="231/500" data-upper="13/25" x="612.14118" y="286" width="283.85882" height="45" fill="#cbd8ed" stroke="#fcfbf8"/>
+<text x="754.07059" y="315" text-anchor="middle" font-size="17" font-weight="750">3</text>
+<rect x="64" y="286" width="832" height="45" fill="none" stroke="#52636a"/>
+<text x="64" y="351" font-size="14">35%</text>
+<text x="896" y="351" text-anchor="end" font-size="14">52%</text>
+<line data-breakpoint="693/1769" x1="268.31350" y1="283" x2="268.31350" y2="335" stroke="#18272f" stroke-width="1.8"/>
+<text x="262.31350" y="351" text-anchor="end" font-size="14" font-weight="650">39.174675% tie</text>
+<line data-breakpoint="231/500" x1="612.14118" y1="283" x2="612.14118" y2="335" stroke="#18272f" stroke-width="1.8"/>
+<text x="618.14118" y="351" text-anchor="start" font-size="14" font-weight="650">46.2% observed · tie</text>
+<rect x="48" y="382" width="22" height="22" rx="3" fill="#c8ded5" stroke="#52636a"/>
+<text x="59" y="398" text-anchor="middle" font-size="14" font-weight="750">1</text>
+<text x="77" y="398" font-size="14" font-weight="650">Trae + Doubao Seed Code</text>
+<rect x="353" y="382" width="22" height="22" rx="3" fill="#efd5a2" stroke="#52636a"/>
+<text x="364" y="398" text-anchor="middle" font-size="14" font-weight="750">2</text>
+<text x="382" y="398" font-size="14" font-weight="650">LiveSWE + Claude Opus 4.5</text>
+<rect x="658" y="382" width="22" height="22" rx="3" fill="#cbd8ed" stroke="#52636a"/>
+<text x="669" y="398" text-anchor="middle" font-size="14" font-weight="750">3</text>
+<text x="687" y="398" font-size="14" font-weight="650">Sonar + Claude Opus 4.5</text>
+<text x="48" y="433" font-size="14" fill="#52636a">At 100%, Sonar also ties with LiveSWE + Gemini. The bars encode weight space, not win probability.</text>
+<text x="48" y="454" font-size="14" fill="#52636a">Archived reported outcomes only; this does not establish model superiority or statistical confidence.</text>
+</g></svg>
