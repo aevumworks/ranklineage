@@ -374,3 +374,12 @@ near-balanced test split, accuracy and both F1 averages agree on order;
 when each class is separately weighted 10×, the winner switches for 8
 and 9 and 8/210 pair-policy comparisons strictly reverse. Integer
 score arithmetic agrees with sklearn's actual weighted accuracy.
+
+### Paired correctness, not just aggregate accuracy
+
+[Exact empirical paired rank sensitivity](DIGITS-PAIRED-ACCURACY.md)
+replays two actual digits classifiers with matching saved prediction
+fingerprints. Identical marginal accuracies admit different joint
+tables and very different resampled rank reversals. Supply four paired
+correctness counts; no model or third-party package is needed for the
+integer calculation. The analysis is not a population significance test.
