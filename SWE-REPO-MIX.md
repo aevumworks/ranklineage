@@ -63,6 +63,39 @@ and [random split stability](https://github.com/SWE-bench/SWE-bench/issues/623).
 The constrained group-weight sweep here is an additional descriptive
 counterfactual, not a claim to invent sensitivity analysis.
 
+## Control: keep Django at 46.2%
+
+The original tie does not require changing Django's weight to break.
+In the same pinned experiment snapshot, the published group counts
+for Live and Sonar are respectively 11/22 and 12/22 on Astropy,
+and 7/8 and 5/8 on Requests. Keep all other weights fixed and transfer
+exactly `t` of unit weight from Astropy to Requests. The Live-minus-Sonar
+gap is then `t * (1/22 + 2/8) = 13*t/44`.
+
+| Transfer from Astropy to Requests | Live score (unit fraction) | Sonar score (unit fraction) | Sole leader in fixed roster |
+| --- | --- | --- | --- |
+| -0.05 percentage points | 12669/16000 | 27877/35200 | Sonar |
+| 0 | 99/125 | 99/125 | Tie |
+| +0.05 percentage points | 507/640 | 139399/176000 | Live |
+
+Both nonzero gaps have magnitude `13/88000`. No other member of this
+ten-entry roster can overtake them: the highest other baseline score
+is 394/500, and transferring this amount of weight changes any
+unit score by at most 1/2000, giving an upper bound of 1577/2000
+(78.85%). Both tied entries stay above that bound. All weights remain
+nonnegative, sum to one, and Django's weight is unchanged.
+
+The table was recomputed from the pinned
+[Live breakdown](https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20251215_livesweagent_claude-opus-4-5/results/resolved_by_repo.json)
+and
+[Sonar breakdown](https://github.com/SWE-bench/experiments/blob/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/20251205_sonar-foundation-agent_claude-opus-4-5/results/resolved_by_repo.json)
+using exact rational weights and the pinned board. Sum each group's
+resolved/total rate times its adjusted weight. The two source count
+totals were checked against the board (396/500 each); the upper bound
+uses the other eight exact reported percentages. This is fractional
+reweighting of a fixed roster, not swapping whole benchmark tasks,
+rerunning agents, or assessing statistical significance.
+
 ## Reproduce from public snapshots
 
 Obtain the pinned website's `data/leaderboards.json` as `board.json`
