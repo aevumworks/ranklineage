@@ -1,0 +1,178 @@
+{
+  "aggregate_reports": 7,
+  "baseline": {
+    "score": "99/125",
+    "winners": [
+      "20251205_sonar-foundation-agent_claude-opus-4-5",
+      "20251215_livesweagent_claude-opus-4-5"
+    ]
+  },
+  "equal_repo_weight": {
+    "score": "39898621/51163200",
+    "winners": [
+      "20250928_trae_doubao_seed_code"
+    ]
+  },
+  "explicit_reports": 3,
+  "focus_repo": "django/django",
+  "focus_weight_regions": {
+    "boundary_winners": [
+      {
+        "weight": "0",
+        "winners": [
+          "20250928_trae_doubao_seed_code"
+        ]
+      },
+      {
+        "weight": "693/1769",
+        "winners": [
+          "20250928_trae_doubao_seed_code",
+          "20251215_livesweagent_claude-opus-4-5"
+        ]
+      },
+      {
+        "weight": "231/500",
+        "winners": [
+          "20251205_sonar-foundation-agent_claude-opus-4-5",
+          "20251215_livesweagent_claude-opus-4-5"
+        ]
+      },
+      {
+        "weight": "1",
+        "winners": [
+          "20251120_livesweagent_gemini-3-pro-preview",
+          "20251205_sonar-foundation-agent_claude-opus-4-5"
+        ]
+      }
+    ],
+    "open_intervals": [
+      {
+        "lower": "0",
+        "upper": "693/1769",
+        "winners": [
+          "20250928_trae_doubao_seed_code"
+        ]
+      },
+      {
+        "lower": "693/1769",
+        "upper": "231/500",
+        "winners": [
+          "20251215_livesweagent_claude-opus-4-5"
+        ]
+      },
+      {
+        "lower": "231/500",
+        "upper": "1",
+        "winners": [
+          "20251205_sonar-foundation-agent_claude-opus-4-5"
+        ]
+      }
+    ]
+  },
+  "groups": {
+    "astropy/astropy": 22,
+    "django/django": 231,
+    "matplotlib/matplotlib": 34,
+    "mwaskom/seaborn": 2,
+    "pallets/flask": 1,
+    "psf/requests": 8,
+    "pydata/xarray": 22,
+    "pylint-dev/pylint": 10,
+    "pytest-dev/pytest": 19,
+    "scikit-learn/scikit-learn": 32,
+    "sphinx-doc/sphinx": 44,
+    "sympy/sympy": 75
+  },
+  "leave_one_repo_out": {
+    "astropy/astropy": {
+      "score": "385/478",
+      "winners": [
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    },
+    "django/django": {
+      "score": "212/269",
+      "winners": [
+        "20250928_trae_doubao_seed_code"
+      ]
+    },
+    "matplotlib/matplotlib": {
+      "score": "371/466",
+      "winners": [
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    },
+    "mwaskom/seaborn": {
+      "score": "395/498",
+      "winners": [
+        "20251205_sonar-foundation-agent_claude-opus-4-5",
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    },
+    "pallets/flask": {
+      "score": "395/499",
+      "winners": [
+        "20251205_sonar-foundation-agent_claude-opus-4-5",
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    },
+    "psf/requests": {
+      "score": "391/492",
+      "winners": [
+        "20251205_sonar-foundation-agent_claude-opus-4-5"
+      ]
+    },
+    "pydata/xarray": {
+      "score": "377/478",
+      "winners": [
+        "20251205_sonar-foundation-agent_claude-opus-4-5",
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    },
+    "pylint-dev/pylint": {
+      "score": "4/5",
+      "winners": [
+        "20251205_sonar-foundation-agent_claude-opus-4-5"
+      ]
+    },
+    "pytest-dev/pytest": {
+      "score": "379/481",
+      "winners": [
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    },
+    "scikit-learn/scikit-learn": {
+      "score": "61/78",
+      "winners": [
+        "20251205_sonar-foundation-agent_claude-opus-4-5",
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    },
+    "sphinx-doc/sphinx": {
+      "score": "61/76",
+      "winners": [
+        "20251205_sonar-foundation-agent_claude-opus-4-5"
+      ]
+    },
+    "sympy/sympy": {
+      "score": "339/425",
+      "winners": [
+        "20251215_livesweagent_claude-opus-4-5"
+      ]
+    }
+  },
+  "observed_focus_weight": "231/500",
+  "roster": [
+    "20250804_epam-ai-run-claude-4-sonnet",
+    "20250819_ACoder",
+    "20250902_atlassian-rovo-dev",
+    "20250928_trae_doubao_seed_code",
+    "20251120_livesweagent_gemini-3-pro-preview",
+    "20251205_sonar-foundation-agent_claude-opus-4-5",
+    "20251215_livesweagent_claude-opus-4-5",
+    "20260217_mini-v2.0.0_claude-4-5-opus-high",
+    "20260217_mini-v2.0.0_gemini-3-flash-high",
+    "20260217_mini-v2.0.0_minimax-2-5-high"
+  ],
+  "total": 500
+}

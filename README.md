@@ -5,6 +5,8 @@ RankLineage compares pinned leaderboard snapshots offline. It keeps raw run
 auditing separate from rank comparisons, uses exact rational stage means,
 and reports ties rather than breaking them by name.
 
+[SWE-bench case study: the same results, different repository-weight leaders](SWE-REPO-MIX.md).
+
 ## Try it offline
 
 From a fresh checkout, use Python 3.10+ (standard library only; on Windows,
