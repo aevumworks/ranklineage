@@ -365,3 +365,12 @@ uncertainty. Linear weighted scoring and convex clipping are established
 methods; the contribution is an exact, reproducible audit of these
 pinned rows, not a new mathematical algorithm. No benchmark runs were
 performed and no source data was redistributed.
+
+### Fixed predictions, ten different error priorities
+
+The [handwritten digits replay](DIGITS-WEIGHT-REPLAY.md) holds 540 genuine
+held-out samples and seven fitted classifiers' predictions fixed. On the
+near-balanced test split, accuracy and both F1 averages agree on order;
+when each class is separately weighted 10×, the winner switches for 8
+and 9 and 8/210 pair-policy comparisons strictly reverse. Integer
+score arithmetic agrees with sklearn's actual weighted accuracy.

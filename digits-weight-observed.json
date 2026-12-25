@@ -1,0 +1,414 @@
+{
+  "baseline": {
+    "centroid": "157/180",
+    "dummy": "11/108",
+    "forest": "29/30",
+    "gaussian_nb": "37/45",
+    "knn3": "533/540",
+    "linear_svc": "43/45",
+    "logistic": "53/54"
+  },
+  "baseline_winners": [
+    "knn3"
+  ],
+  "counterfactuals": [
+    {
+      "digit": 0,
+      "eligible_pairs": 21,
+      "reversals": [
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ],
+      "scores": {
+        "centroid": "313/342",
+        "dummy": "55/1026",
+        "forest": "55/57",
+        "gaussian_nb": "295/342",
+        "knn3": "1019/1026",
+        "linear_svc": "167/171",
+        "logistic": "508/513"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1026,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 1,
+      "eligible_pairs": 21,
+      "reversals": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ],
+        [
+          "forest",
+          "logistic"
+        ]
+      ],
+      "scores": {
+        "centroid": "53/69",
+        "dummy": "11/207",
+        "forest": "113/115",
+        "gaussian_nb": "286/345",
+        "knn3": "1028/1035",
+        "linear_svc": "65/69",
+        "logistic": "998/1035"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1035,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 2,
+      "eligible_pairs": 21,
+      "reversals": [],
+      "scores": {
+        "centroid": "298/339",
+        "dummy": "55/1017",
+        "forest": "111/113",
+        "gaussian_nb": "250/339",
+        "knn3": "1010/1017",
+        "linear_svc": "328/339",
+        "logistic": "1007/1017"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1017,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 3,
+      "eligible_pairs": 21,
+      "reversals": [
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ],
+      "scores": {
+        "centroid": "62/69",
+        "dummy": "110/207",
+        "forest": "112/115",
+        "gaussian_nb": "259/345",
+        "knn3": "1028/1035",
+        "linear_svc": "337/345",
+        "logistic": "205/207"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1035,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 4,
+      "eligible_pairs": 21,
+      "reversals": [],
+      "scores": {
+        "centroid": "8/9",
+        "dummy": "55/1026",
+        "forest": "37/38",
+        "gaussian_nb": "283/342",
+        "knn3": "1019/1026",
+        "linear_svc": "164/171",
+        "logistic": "53/54"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1026,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 5,
+      "eligible_pairs": 21,
+      "reversals": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ],
+      "scores": {
+        "centroid": "292/345",
+        "dummy": "11/207",
+        "forest": "112/115",
+        "gaussian_nb": "298/345",
+        "knn3": "1019/1035",
+        "linear_svc": "331/345",
+        "logistic": "1016/1035"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1035,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 6,
+      "eligible_pairs": 21,
+      "reversals": [],
+      "scores": {
+        "centroid": "313/342",
+        "dummy": "55/1026",
+        "forest": "37/38",
+        "gaussian_nb": "307/342",
+        "knn3": "1019/1026",
+        "linear_svc": "164/171",
+        "logistic": "53/54"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1026,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 7,
+      "eligible_pairs": 21,
+      "reversals": [],
+      "scores": {
+        "centroid": "319/342",
+        "dummy": "55/1026",
+        "forest": "56/57",
+        "gaussian_nb": "307/342",
+        "knn3": "1019/1026",
+        "linear_svc": "331/342",
+        "logistic": "508/513"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1026,
+      "winners": [
+        "knn3"
+      ]
+    },
+    {
+      "digit": 8,
+      "eligible_pairs": 21,
+      "reversals": [
+        [
+          "knn3",
+          "logistic"
+        ]
+      ],
+      "scores": {
+        "centroid": "271/336",
+        "dummy": "55/1008",
+        "forest": "13/14",
+        "gaussian_nb": "131/168",
+        "knn3": "965/1008",
+        "linear_svc": "307/336",
+        "logistic": "971/1008"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1008,
+      "winners": [
+        "logistic"
+      ]
+    },
+    {
+      "digit": 9,
+      "eligible_pairs": 21,
+      "reversals": [
+        [
+          "forest",
+          "linear_svc"
+        ],
+        [
+          "knn3",
+          "logistic"
+        ]
+      ],
+      "scores": {
+        "centroid": "149/171",
+        "dummy": "55/1026",
+        "forest": "53/57",
+        "gaussian_nb": "265/342",
+        "knn3": "1001/1026",
+        "linear_svc": "319/342",
+        "logistic": "53/54"
+      },
+      "ties_broken": [],
+      "ties_formed": [],
+      "weight": 10,
+      "weighted_count": 1026,
+      "winners": [
+        "logistic"
+      ]
+    }
+  ],
+  "hits": {
+    "centroid": [
+      52,
+      36,
+      47,
+      51,
+      49,
+      45,
+      52,
+      54,
+      38,
+      47
+    ],
+    "dummy": [
+      0,
+      0,
+      0,
+      55,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "forest": [
+      52,
+      55,
+      53,
+      54,
+      53,
+      54,
+      53,
+      54,
+      46,
+      48
+    ],
+    "gaussian_nb": [
+      49,
+      46,
+      34,
+      37,
+      45,
+      50,
+      53,
+      53,
+      38,
+      39
+    ],
+    "knn3": [
+      54,
+      55,
+      53,
+      55,
+      54,
+      54,
+      54,
+      54,
+      48,
+      52
+    ],
+    "linear_svc": [
+      54,
+      51,
+      52,
+      55,
+      52,
+      53,
+      52,
+      53,
+      45,
+      49
+    ],
+    "logistic": [
+      54,
+      52,
+      53,
+      55,
+      53,
+      54,
+      53,
+      54,
+      49,
+      53
+    ]
+  },
+  "metrics": {
+    "centroid": {
+      "accuracy": 0.8722222222222222,
+      "macro_f1": 0.8717598778286337,
+      "weighted_f1": 0.8718808714318343
+    },
+    "dummy": {
+      "accuracy": 0.10185185185185185,
+      "macro_f1": 0.018487394957983194,
+      "weighted_f1": 0.018829754123871775
+    },
+    "forest": {
+      "accuracy": 0.9666666666666667,
+      "macro_f1": 0.9663419631177035,
+      "weighted_f1": 0.9665062426394593
+    },
+    "gaussian_nb": {
+      "accuracy": 0.8222222222222222,
+      "macro_f1": 0.8258999374463176,
+      "weighted_f1": 0.826770345644328
+    },
+    "knn3": {
+      "accuracy": 0.987037037037037,
+      "macro_f1": 0.9868386057981192,
+      "weighted_f1": 0.9869558037916323
+    },
+    "linear_svc": {
+      "accuracy": 0.9555555555555556,
+      "macro_f1": 0.9553885183071538,
+      "weighted_f1": 0.9556568099760839
+    },
+    "logistic": {
+      "accuracy": 0.9814814814814815,
+      "macro_f1": 0.9814425703985172,
+      "weighted_f1": 0.9816040956388031
+    }
+  },
+  "numpy": "2.3.5",
+  "prediction_sha256": {
+    "centroid": "371276fa2132817da41a35a5bb6d62052428aad68308789147d3f69b591ce3be",
+    "dummy": "67318a88756b276b6e5e772b18e4f4afde3e75b1c12f81548943150422d960af",
+    "forest": "b8b676fb4beb6f5625844763f37ffe82d783feb1fed63d2e82b60dc41d20fdb1",
+    "gaussian_nb": "008665b8474094b9f07dfc43b62483fceb60fe771ec89cfe43c415a5b36a2ba9",
+    "knn3": "454febafe0ce679e700c81969c4d341f180d51ca13b8d2f33c2c9c1d76e6d3ce",
+    "linear_svc": "2a5b20234fc583b1b4a70e04d6ee3f07d71e3050437918706a10d279dc84fc13",
+    "logistic": "a3c21a69a6ef6c6d0de0b57c028fd491628cc3c9dadd7f99685975ec184d81a9"
+  },
+  "sklearn": "1.8.0",
+  "support": [
+    54,
+    55,
+    53,
+    55,
+    54,
+    55,
+    54,
+    54,
+    52,
+    54
+  ],
+  "test_count": 540,
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922",
+  "train_count": 1257,
+  "train_index_sha256": "d3a07a41b3f753f5b36d26c558f45bf2f9d055c3de4ed3c43ae3cfaea23f20a9"
+}
