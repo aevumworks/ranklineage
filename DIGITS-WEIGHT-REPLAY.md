@@ -51,3 +51,34 @@ nearest-centroid model emitted a zero within-class feature variance
 warning in this run; its prediction was still evaluated. These scores
 concern this single split, with no hyperparameter tuning, no uncertainty
 or statistical superiority claim, and no paid model service.
+
+## Exact break-even points, not just a sampled 10× policy
+
+For a fixed common sample set, varying one group's per-example weight
+`w >= 1` leaves a shared positive denominator. Each model's weighted
+correct count is the line `correct_outside_group + w * correct_inside_group`.
+Intersect its pairwise dominance inequalities over rational numbers to
+obtain the entire closed interval over which it is a winner. An interval
+with identical endpoints is a tie-only winner; `null` denotes no upper
+bound. This is an exact one-dimensional policy sensitivity analysis,
+not a claim about changing multiple group weights or training.
+
+```sh
+python group_weight_threshold.py digits-weight-observed.json --group 8
+```
+
+The observed digit 8 and 9 policies each have the same break-even weight:
+KNN leads for `1 <= w < 4`, ties logistic at `w = 4`, and logistic leads
+for every `w > 4`. For each of the other eight digit classes KNN remains
+the unique winner for every finite `w >= 1`. This conclusion holds for
+the frozen predictions and stated one-group policy only.
+
+The command also accepts a trusted local JSON object with common positive
+`support` counts per group and a `hits` mapping from model names to arrays
+of correct counts in the same group order (up to 100 groups/models). It
+assumes groups partition the same evaluation set for each model; counts
+alone do not establish membership. It does not estimate sampling error.
+The regression independently enumerates all 1,458 small three-model,
+two-group configurations, testing every pairwise crossing, interval
+midpoint and a point after the last crossing, including ties and singleton
+winner intervals.
