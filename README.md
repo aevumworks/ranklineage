@@ -521,3 +521,5 @@ A native sklearn control with scores [2,1,1] and labels [0,1,1] has
 fixed rank AP 7/12 despite the tie; threshold AP is 2/3. Both apply
 their own definition. Do not represent them as interchangeable,
 infer unobserved score differences, or claim one is erroneous.
+
+- [Same-row-count evaluation roster replay](DIGITS-ROSTER-REPLAY.md): two omitted-and-repeated IDs reverse real fixed Digits scores; exact ID membership audit detects both.
