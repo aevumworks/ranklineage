@@ -471,3 +471,53 @@ reversal under a single shared row order; the nine reversals here
 were actually observed. No model API is used. This is an exploratory
 tie-policy sensitivity replay, not a claim that KNN is the best
 retrieval model or a recommendation to select a favorable tie order.
+
+### Ranked average precision can change with tie order too
+
+[Exact rank-AP bounds](average_precision_ties.py) use *rank-based* average
+precision: sum of precision at each relevant rank divided by the total
+number of relevant items. This is a different definition from a
+threshold-group metric such as scikit-learn's `average_precision_score`.
+Provide a complete roster of unique IDs, exact integer scores and
+Boolean relevance, with at least one positive:
+
+```sh
+python average_precision_ties.py rows.json
+python digits_average_precision_ties.py | diff -u digits-average-precision-ties-observed.json -
+python -m unittest -v test_average_precision_ties
+```
+
+For a score block with size `m`, `p` relevant items, `b` preceding
+items and `h` preceding relevant items, the maximum block contribution
+before normalization is the sum of `(h+j)/(b+j)` for j from 1 to p;
+the minimum uses `(h+j)/(b+m-p+j)`. The extremes are attained by putting
+all relevant items first or last within every tied block. Moving one
+relevant item ahead of an adjacent nonrelevant item increases its
+own precision and leaves the contributions at later ranks unchanged.
+The implementation sums exact fractions, not rounded endpoints.
+An exhaustive permutation oracle checked 1,302 small rosters.
+
+Using the same native sklearn 1.8.0 digits split and five KNN vote vectors
+as the precision@k experiment, with 540 held-out rows and ten one-vs-rest
+targets, actual stable relevance-first/last sorts matched every exact
+bound:
+
+| Result | Count |
+| --- | ---: |
+| Rank-AP conditions whose ties change AP | 32 / 50 |
+| Pair comparisons with guaranteed strict order across all ties | 16 / 100 |
+| Strict order reversals under two shared synthetic tie policies | 28 / 100 |
+
+The widest rank-AP range (digit 1, one neighbor) was
+0.8465679313 to 1.0, with unchanged votes and labels. The native sklearn
+threshold AP was 0.9482758621. Two fresh executions produced identical
+[frozen observations](digits-average-precision-ties-observed.json).
+These are deterministic sensitivity results, not independent
+statistical trial counts or a proposed favorable ranking policy.
+
+The threshold-group metric was inside the rank-AP interval for those
+50 conditions, but that is **not a general bound on threshold AP**.
+A native sklearn control with scores [2,1,1] and labels [0,1,1] has
+fixed rank AP 7/12 despite the tie; threshold AP is 2/3. Both apply
+their own definition. Do not represent them as interchangeable,
+infer unobserved score differences, or claim one is erroneous.
