@@ -1,0 +1,98 @@
+{
+  "groups": [
+    {
+      "a_only": 0,
+      "b_only": 0,
+      "id": "0",
+      "rows": 54
+    },
+    {
+      "a_only": 3,
+      "b_only": 0,
+      "id": "1",
+      "rows": 55
+    },
+    {
+      "a_only": 0,
+      "b_only": 0,
+      "id": "2",
+      "rows": 53
+    },
+    {
+      "a_only": 0,
+      "b_only": 0,
+      "id": "3",
+      "rows": 55
+    },
+    {
+      "a_only": 1,
+      "b_only": 0,
+      "id": "4",
+      "rows": 54
+    },
+    {
+      "a_only": 0,
+      "b_only": 0,
+      "id": "5",
+      "rows": 55
+    },
+    {
+      "a_only": 1,
+      "b_only": 0,
+      "id": "6",
+      "rows": 54
+    },
+    {
+      "a_only": 0,
+      "b_only": 0,
+      "id": "7",
+      "rows": 54
+    },
+    {
+      "a_only": 1,
+      "b_only": 2,
+      "id": "8",
+      "rows": 52
+    },
+    {
+      "a_only": 0,
+      "b_only": 1,
+      "id": "9",
+      "rows": 54
+    }
+  ],
+  "joint_counts": [
+    527,
+    6,
+    3,
+    4
+  ],
+  "numpy": "2.3.5",
+  "prediction_sha256": [
+    "454febafe0ce679e700c81969c4d341f180d51ca13b8d2f33c2c9c1d76e6d3ce",
+    "a3c21a69a6ef6c6d0de0b57c028fd491628cc3c9dadd7f99685975ec184d81a9"
+  ],
+  "row_draws": {
+    "a_ahead": 79.983772,
+    "b_ahead": 11.713391,
+    "tie": 8.302837
+  },
+  "sklearn": "1.8.0",
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922",
+  "whole_label_group_draws": {
+    "empirical_percent": {
+      "a_ahead": 75.227774,
+      "b_ahead": 15.656837,
+      "tie": 9.115389
+    },
+    "group_count": 10,
+    "ordered_group_draws": "10000000000",
+    "original_correct_count_delta": 3,
+    "original_rows": 540,
+    "outcome_counts": {
+      "a_ahead": "7522777383",
+      "b_ahead": "1565683704",
+      "tie": "911538913"
+    }
+  }
+}

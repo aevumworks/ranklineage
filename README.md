@@ -523,3 +523,42 @@ their own definition. Do not represent them as interchangeable,
 infer unobserved score differences, or claim one is erroneous.
 
 - [Same-row-count evaluation roster replay](DIGITS-ROSTER-REPLAY.md): two omitted-and-repeated IDs reverse real fixed Digits scores; exact ID membership audit detects both.
+
+### Resampling the evaluation unit can alter paired rank sensitivity
+
+On the same held-out public Digits sample and unchanged fixed predictions,
+compare two explicit empirical schemes: draw 540 individual paired
+rows, or draw ten whole digit-label groups with replacement and retain all
+rows of each chosen group. This deliberately changes the unit of
+resampling, not the classifiers or original roster.
+
+| Stipulated unit | KNN ahead | Tie | Logistic ahead |
+| --- | ---: | ---: | ---: |
+| Individual rows | 79.983772% | 8.302837% | 11.713391% |
+| Whole digit-label groups | 75.227774% | 9.115389% | 15.656837% |
+
+The original observed scores are still 533/540 and 530/540. All prediction
+and roster fingerprints match the earlier paired benchmark. The group
+sizes are unequal (52–55), and the resampled total row count may change.
+For each draw the two classifiers share that total, so the sign of
+their micro-accuracy difference is exactly the sign of the sum of paired
+correct-count deltas for drawn groups. Integer convolution counts all
+10^10 ordered group choices, including 1,565,683,704 reversals.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python digits_group_resample.py
+python -m unittest test_group_resample -v
+```
+
+Use `python group_resample.py groups.json` on an independently declared
+partition of paired outcomes. Supply an array of named groups with
+`id`, `rows`, `a_only`, and `b_only`, counted on the same rows for
+both models. The CLI checks identifiers, bounds, integer counts and
+duplicate JSON members. It does not infer group labels, verify actual
+case identity or cluster independence, or compute macro-accuracy.
+Digit label is only a deliberately chosen grouping for this illustration,
+not a justified independent sampling cluster. The empirical percentages
+are not a confidence interval, p-value, inferential probability, or
+recommendation to select a resampling scheme after seeing results.
+The exhaustive test compares direct micro-accuracy differences for
+780 small unequal-size group configurations (163,480 ordered draws). [Frozen observation](digits-group-resample-observed.json).
