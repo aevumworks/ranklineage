@@ -562,3 +562,53 @@ are not a confidence interval, p-value, inferential probability, or
 recommendation to select a resampling scheme after seeing results.
 The exhaustive test compares direct micro-accuracy differences for
 780 small unequal-size group configurations (163,480 ordered draws). [Frozen observation](digits-group-resample-observed.json).
+
+### Identical rank and threshold decisions do not establish equal probability quality
+
+[The paired binary probability receipt](probability_brier_receipt.py)
+compares two declared forecasts for each fixed outcome using exact
+rational Brier score (mean squared probability error; lower is better).
+It separately reports whether the full weak order, including all ties,
+and decisions at the inclusive 1/2 threshold match. Supply a nonempty
+JSON array of `{"id":"row-1","truth":true,"a":"0.9","b":"3/4"}`
+records with unique IDs, boolean outcomes and exact nonnegative decimal
+or fraction strings in [0,1]. It rejects duplicate JSON members, invalid
+probabilities and an excessive denominator budget. The output does not
+reveal IDs or predictions. It measures the supplied paired sample, not
+population calibration, expected utility, reliability diagrams or
+whether a model's probabilities are trustworthy outside this sample.
+
+```sh
+python probability_brier_receipt.py paired-forecasts.json
+python -B digits_probability_replay.py
+python -B -m unittest test_probability_brier_receipt -v
+```
+
+The native replay uses the existing public scikit-learn Digits data,
+fixed seed 42 and stratified 70/30 split (540 held-out predictions),
+k-nearest-neighbor votes with k=11. For each digit, treat that label versus
+all others as a binary forecast. A is the original vote fraction p; B is
+the deliberately less extreme `1/4 + p/2`. This transform is strictly
+increasing, preserves ties and keeps the 1/2 decision threshold fixed;
+these are ten separate binary comparisons, not a renormalized multiclass
+probability vector.
+
+Observed with scikit-learn 1.8.0: all ten weak orders and threshold
+decisions were identical, and actual scikit-learn ROC AUC and average
+precision agreed in every pair. Yet all ten Brier scores worsened, as
+verified by the independent exact rational calculation. For example:
+
+| Digit | Original Brier | Transformed Brier |
+| --- | ---: | ---: |
+| 0 | 0.00066 | 0.06313 |
+| 5 | 0.00344 | 0.06525 |
+| 8 | 0.01129 | 0.07189 |
+
+[Observed results for all ten digits](digits-probability-observed.json).
+The 540-row fixed vote array SHA-256 is
+`c5c854949877aa46dd21bfaaa6c000b48cb0d9bd1894a6437db283347929b878`.
+The transform was deliberately chosen as a control, not calibrated or
+selected using the holdout. No new model service or paid API was used.
+The result demonstrates why a leaderboard based only on ranking or
+thresholded decisions cannot establish equal probabilistic error; it is
+not a recommendation that sharper probabilities are always better.
