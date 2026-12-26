@@ -38,6 +38,17 @@ class CSVOverlapTest(unittest.TestCase):
         self.assertEqual(data["train_overlap_indices"], [1])
         self.assertEqual(data["test_overlap_indices"], [1])
 
+    def test_shipped_quickstart(self):
+        proc = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "examples/train-features.csv",
+             "examples/test-features.csv", "--column", "entity", "--column", "amount",
+             "--decimal-column", "amount"],
+            cwd=SCRIPT.parent, capture_output=True, check=False, text=True)
+        self.assertEqual(proc.returncode, 1)
+        data = json.loads(proc.stdout)
+        self.assertEqual((data["train_rows"], data["test_rows"], data["shared_keys"]), (3, 3, 1))
+        self.assertEqual((data["train_overlap_indices"], data["test_overlap_indices"]), ([0], [0]))
+
     def test_bad_input_fails_closed(self):
         for a in ("x,x\n1,2\n", "y\n1\n", "x\n\n", "x\nNaN\n",
                   "x\nInfinity\n", "x\n1_0\n", "x\n1,2\n", "x\n\"unterminated",

@@ -29,6 +29,23 @@ Changing the formula alone moves A ahead of B. C takes the lead only
 under arithmetic scoring. No original run got better. With one start per
 stage, there is no leave-one-out check (`matched_omissions: null`).
 
+## Check dataset split overlap in one command
+
+Try the included synthetic [train](examples/train-features.csv) and
+[test](examples/test-features.csv) files with the same standard-library setup:
+
+```sh
+python3 -B split_overlap_csv.py examples/train-features.csv examples/test-features.csv --column entity --column amount --decimal-column amount
+```
+
+Expected: exit 1, one shared key, train and test row index 0. The label is
+not part of the key; the two adjacent integers above 2^53 are not equal.
+Exit 1 is the receipt flag, not a crashed process. See
+[exact feature overlap](#exact-feature-overlap-can-change-which-model-wins)
+for why this can change model rankings. The offline test workflow runs both
+quickstarts on Linux and Windows, Python 3.10 and 3.12; optional scikit-learn
+replays are separate from the dependency-free suite.
+
 ## How to read the comparison
 
 - Hold the roster fixed to shared models, then run a 2×2 comparison of
