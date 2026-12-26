@@ -612,3 +612,52 @@ selected using the holdout. No new model service or paid API was used.
 The result demonstrates why a leaderboard based only on ranking or
 thresholded decisions cannot establish equal probabilistic error; it is
 not a recommendation that sharper probabilities are always better.
+
+### A calibration leaderboard can reverse when only the bin count changes
+
+The paired probability receipt optionally reports empirical equal-width
+expected calibration error (ECE) for explicitly chosen bin counts:
+
+```sh
+python probability_brier_receipt.py paired-forecasts.json --ece-bins 1 2 4 8 16 32
+python -B digits_calibration_bins.py
+```
+
+For each bin, it sums the exact probability-minus-outcome residuals,
+takes the absolute value of that sum, and divides the aggregate by the
+fixed sample size. Bins are left-inclusive, right-exclusive except the
+last includes 1; empty bins contribute zero. The one-bin case measures
+absolute aggregate bias and is not a recommendation for calibration
+ranking. The receipt reports exact fractions, occupied bins, and
+whether strict lower-error winners differ across these bin counts.
+No raw predictions or IDs are printed. It accepts up to 16 distinct
+counts from 1 to 128, using the existing paired-forecast validation.
+Nested refinements can only increase or maintain empirical ECE for the
+same forecasts, by the triangle inequality, but may change comparisons.
+
+The native replay trained k-nearest-neighbor models with k=3 and k=11
+on the same fixed scikit-learn Digits holdout as above (540 rows,
+stratified split seed 42). The models, outcomes and six bin counts
+remain fixed; ten one-vs-rest binary forecasts are compared. An
+independent NumPy weighted-bin-mean calculation agrees with the exact
+rational receipt in all 120 model/class/bin combinations. Observed
+scikit-learn 1.8.0, NumPy 2.3.5:
+
+| Digit | Bins | k=3 ECE | k=11 ECE | Lower error |
+| --- | ---: | ---: | ---: | --- |
+| 0 | 1 | 0.000617 | 0.000168 | k=11 |
+| 0 | 2 | 0.000617 | 0.001852 | k=3 |
+| 5 | 4 | 0.003086 | 0.002189 | k=11 |
+| 5 | 8 | 0.003086 | 0.004882 | k=3 |
+| 8 | 1 | 0.008025 | 0.007744 | k=11 |
+| 8 | 2 | 0.008025 | 0.009764 | k=3 |
+
+Strict ECE winner changes occur for 4 of the 10 digits (0, 4, 5, 8).
+For digit 5 even four versus eight bins reverses the order while Brier
+scores remain fixed (0.002263 versus 0.003444). This is a descriptive
+sensitivity study, not population calibration evidence, a model
+selection recommendation, or proof that more bins are always better.
+Do not choose the bin policy after observing leaderboard winners.
+[All ten results, exact fractions and vote hashes](digits-calibration-bins-observed.json)
+are reproducible from the fixed public dataset. Tests include exhaustive
+small nested refinement controls, exact boundary cases and native replay.

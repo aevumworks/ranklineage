@@ -4,7 +4,7 @@ from pathlib import Path
 from fractions import Fraction
 import importlib.util
 import unittest
-from probability_brier_receipt import assess,order_groups
+from probability_brier_receipt import assess,order_groups,ece
 
 
 class ProbabilityReceiptTests(unittest.TestCase):
@@ -35,3 +35,30 @@ class ProbabilityReceiptTests(unittest.TestCase):
         recorded=json.loads(Path(__file__).with_name('digits-probability-observed.json').read_text())
         if (r['sklearn'],r['numpy'],r['vote_sha256'])==(recorded['sklearn'],recorded['numpy'],recorded['vote_sha256']):
             self.assertEqual([(g['a_brier'],g['b_brier']) for g in r['groups']],[(g['a_brier'],g['b_brier']) for g in recorded['groups']])
+
+    def test_ece_boundary_and_cancellation(self):
+        rows=[{'id':'x','truth':True,'a':'1/4','b':'0'},
+              {'id':'y','truth':False,'a':'3/4','b':'0'}]
+        report=assess(rows,ece_bins=[1,2,4])
+        self.assertEqual([r['a_ece'] for r in report['ece_equal_width']],['0','3/4','3/4'])
+        self.assertTrue(report['ece_strict_winner_changes'])
+        self.assertEqual(ece([Fraction(0),Fraction(1,2),Fraction(1)],[0,1,0],2),(Fraction(1,6),2))
+        for bins in ([],[0],[129],[1,1],[True],list(range(1,18))):
+            with self.assertRaises(ValueError):assess(rows,ece_bins=bins)
+
+    def test_nested_bin_refinement_never_decreases_sample_ece(self):
+        points=[Fraction(i,4) for i in range(5)]
+        for prediction,truth in itertools.product(itertools.product(points,repeat=3),
+                                                itertools.product((0,1),repeat=3)):
+            values=[ece(prediction,truth,n)[0] for n in (1,2,4,8)]
+            self.assertEqual(values,sorted(values))
+
+    @unittest.skipUnless(importlib.util.find_spec('sklearn'),'optional sklearn replay')
+    def test_actual_digits_bin_count_changes_order(self):
+        from digits_calibration_bins import replay
+        r=replay()
+        self.assertEqual((r['rows'],r['knn'],r['bins']),(540,[3,11],[1,2,4,8,16,32]))
+        frozen=json.loads(Path(__file__).with_name('digits-calibration-bins-observed.json').read_text())
+        if (r['sklearn'],r['numpy'],r['vote_sha256'])==(frozen['sklearn'],frozen['numpy'],frozen['vote_sha256']):
+            self.assertEqual(r,frozen)
+            self.assertEqual([g['digit'] for g in r['groups'] if g['ece_strict_winner_changes']],[0,4,5,8])
