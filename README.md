@@ -48,6 +48,61 @@ for why this can change model rankings. The offline test workflow runs both
 quickstarts on Linux and Windows, Python 3.10 and 3.12; optional scikit-learn
 replays are separate from the dependency-free suite. The [first hosted run](https://github.com/aevumworks/ranklineage/actions/runs/51988559246) verified all four matrix jobs: 85 passing tests and two explicitly optional skips in each, plus five successful CLI tests without skips.
 
+## Bind probability scores to class identity before ranking
+
+A model's probability columns may be emitted in a different order from
+the evaluator's class roster. Row counts and sums of one do not catch
+a class association error. Compare independently approved score
+artifacts by literal row ID and class name:
+
+```sh
+python -S -B class_probability_receipt.py examples/classes-approved.json examples/classes-reordered.json
+```
+
+The fixture changes both column and row order but preserves each
+explicit ID/class probability. Expect exit 0, `matches: true`,
+`same_class_order: false` and `same_row_order: false`. The two JSON
+artifacts declare their own ordered class roster and unique IDs.
+This strict standard-library receipt compares exact nonnegative
+decimal/fraction strings with an exact row sum of one; it does not
+normalize rounded probabilities. It refuses duplicate labels/IDs,
+invalid widths, malformed or oversized inputs (8 MiB, 64 classes,
+10,000 rows); exits 1 on missing/extra IDs or changed associations,
+2 if review is unavailable. Only counts and equality flags are
+reported. Use independently trusted class labels and reference scores:
+a mislabeled reference or dishonest roster is not authenticated.
+
+**Actual native evaluation:** fixed scikit-learn Digits test set,
+540 samples, stratified seed 42, KNN A=3 and B=9. The same predicted
+probability values are reordered under four prespecified combinations
+and passed as arrays to the ordinary sorted-class log-loss evaluator.
+All row sums still agree within floating-point precision.
+
+| Reversed columns passed as original order | A log loss | B log loss | Lower loss |
+| --- | ---: | ---: | --- |
+| Neither | 0.346817 | 0.247375 | B |
+| A only | 35.650023 | 0.247375 | B |
+| B only | 0.346817 | 34.956099 | A |
+| Both | 35.650023 | 34.956099 | B |
+
+The [actual replay record](digits-class-probability-observed.json)
+was reproduced twice on CPython 3.12.16, scikit-learn 1.8.0 and
+NumPy 2.3.5 with one BLAS thread. The exact per-label vote fractions
+are unchanged when the class roster is correctly reversed; falsely
+keeping the original class labels changes 1,102 cells for A and
+1,240 for B, affecting all 540 rows. The apparent win for A is an
+association error, not a model improvement. This local experiment
+uses the bundled Digits data, not an evaluation of a live model API.
+Tie handling, numerical values and libraries may vary by runtime.
+
+Run the optional replay with locally installed native dependencies
+(listed in the separate CI job):
+
+```sh
+python -B digits_class_probability_replay.py
+python -B -m unittest test_class_probability_receipt -v
+```
+
 ## How to read the comparison
 
 - Hold the roster fixed to shared models, then run a 2×2 comparison of
