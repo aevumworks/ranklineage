@@ -393,3 +393,12 @@ conditions yielded one strict pair reversal out of 630 comparisons
 and no changed winners. A six-row equal-support example also
 demonstrates a genuine winner reversal. Run `python fold_f1.py folds.json`
 with declared binary confusion counts per fold; no model API is used.
+
+### Incomplete binary benchmark coverage
+
+[Missing accuracy bounds](DIGITS-MISSING-ACCURACY.md) distinguish available-case,
+shared-case and complete declared roster denominators. A native fixed
+digits replay with deterministic position-only missingness shows both
+available and shared observations favor the same model, but all three
+full-roster rank relations remain possible. The exact bound is not a
+confidence interval and does not impute missing results.

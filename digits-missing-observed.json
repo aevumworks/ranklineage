@@ -1,0 +1,58 @@
+{
+  "full_correct": {
+    "a": 533,
+    "b": 530
+  },
+  "full_difference": "1/180",
+  "mask": "A missing at zero-based positions divisible by 7; B by 11",
+  "masked": {
+    "available_case_accuracy": {
+      "a": "76/77",
+      "b": "48/49"
+    },
+    "correct": {
+      "a": 456,
+      "b": 480
+    },
+    "declared_count": 540,
+    "full_roster_accuracy_bounds": {
+      "a": [
+        "38/45",
+        "89/90"
+      ],
+      "b": [
+        "8/9",
+        "53/54"
+      ]
+    },
+    "full_roster_difference_a_minus_b": [
+      "-37/270",
+      "1/10"
+    ],
+    "missing": {
+      "a": 78,
+      "b": 50
+    },
+    "observed": {
+      "a": 462,
+      "b": 490
+    },
+    "possible_full_roster_orders": [
+      "b_ahead",
+      "tie",
+      "a_ahead"
+    ],
+    "shared_case_accuracy": {
+      "a": "69/70",
+      "b": "103/105"
+    },
+    "shared_count": 420
+  },
+  "numpy": "2.3.5",
+  "prediction_sha256": [
+    "454febafe0ce679e700c81969c4d341f180d51ca13b8d2f33c2c9c1d76e6d3ce",
+    "a3c21a69a6ef6c6d0de0b57c028fd491628cc3c9dadd7f99685975ec184d81a9"
+  ],
+  "sklearn": "1.8.0",
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922"
+}
