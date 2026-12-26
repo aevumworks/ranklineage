@@ -1,0 +1,260 @@
+{
+  "source_sha256": "4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "rows": 1599,
+  "unique_exact_feature_keys": 1359,
+  "keys_with_multiple_target_values": 0,
+  "splits": [
+    {
+      "seed": 17,
+      "test_rows": 400,
+      "original_overlap_train_rows": 98,
+      "original_overlap_test_rows": 94,
+      "observations": {
+        "full": {
+          "train_rows": 1199,
+          "test_overlap_rows": 94,
+          "scores": {
+            "knn1": {
+              "correct": 258,
+              "absolute_error_sum": 170
+            },
+            "knn5": {
+              "correct": 228,
+              "absolute_error_sum": 205
+            }
+          }
+        },
+        "overlap_removed": {
+          "train_rows": 1101,
+          "test_overlap_rows": 0,
+          "scores": {
+            "knn1": {
+              "correct": 217,
+              "absolute_error_sum": 220
+            },
+            "knn5": {
+              "correct": 216,
+              "absolute_error_sum": 214
+            }
+          }
+        },
+        "random_matched": {
+          "train_rows": 1101,
+          "test_overlap_rows": 86,
+          "scores": {
+            "knn1": {
+              "correct": 256,
+              "absolute_error_sum": 174
+            },
+            "knn5": {
+              "correct": 225,
+              "absolute_error_sum": 205
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "test_rows": 400,
+      "original_overlap_train_rows": 104,
+      "original_overlap_test_rows": 93,
+      "observations": {
+        "full": {
+          "train_rows": 1199,
+          "test_overlap_rows": 93,
+          "scores": {
+            "knn1": {
+              "correct": 253,
+              "absolute_error_sum": 177
+            },
+            "knn5": {
+              "correct": 233,
+              "absolute_error_sum": 190
+            }
+          }
+        },
+        "overlap_removed": {
+          "train_rows": 1095,
+          "test_overlap_rows": 0,
+          "scores": {
+            "knn1": {
+              "correct": 205,
+              "absolute_error_sum": 230
+            },
+            "knn5": {
+              "correct": 221,
+              "absolute_error_sum": 206
+            }
+          }
+        },
+        "random_matched": {
+          "train_rows": 1095,
+          "test_overlap_rows": 88,
+          "scores": {
+            "knn1": {
+              "correct": 255,
+              "absolute_error_sum": 173
+            },
+            "knn5": {
+              "correct": 230,
+              "absolute_error_sum": 192
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "test_rows": 400,
+      "original_overlap_train_rows": 94,
+      "original_overlap_test_rows": 88,
+      "observations": {
+        "full": {
+          "train_rows": 1199,
+          "test_overlap_rows": 88,
+          "scores": {
+            "knn1": {
+              "correct": 253,
+              "absolute_error_sum": 182
+            },
+            "knn5": {
+              "correct": 241,
+              "absolute_error_sum": 184
+            }
+          }
+        },
+        "overlap_removed": {
+          "train_rows": 1105,
+          "test_overlap_rows": 0,
+          "scores": {
+            "knn1": {
+              "correct": 205,
+              "absolute_error_sum": 240
+            },
+            "knn5": {
+              "correct": 223,
+              "absolute_error_sum": 200
+            }
+          }
+        },
+        "random_matched": {
+          "train_rows": 1105,
+          "test_overlap_rows": 83,
+          "scores": {
+            "knn1": {
+              "correct": 246,
+              "absolute_error_sum": 192
+            },
+            "knn5": {
+              "correct": 240,
+              "absolute_error_sum": 185
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "test_rows": 400,
+      "original_overlap_train_rows": 99,
+      "original_overlap_test_rows": 88,
+      "observations": {
+        "full": {
+          "train_rows": 1199,
+          "test_overlap_rows": 88,
+          "scores": {
+            "knn1": {
+              "correct": 260,
+              "absolute_error_sum": 172
+            },
+            "knn5": {
+              "correct": 227,
+              "absolute_error_sum": 198
+            }
+          }
+        },
+        "overlap_removed": {
+          "train_rows": 1100,
+          "test_overlap_rows": 0,
+          "scores": {
+            "knn1": {
+              "correct": 213,
+              "absolute_error_sum": 221
+            },
+            "knn5": {
+              "correct": 218,
+              "absolute_error_sum": 207
+            }
+          }
+        },
+        "random_matched": {
+          "train_rows": 1100,
+          "test_overlap_rows": 81,
+          "scores": {
+            "knn1": {
+              "correct": 258,
+              "absolute_error_sum": 174
+            },
+            "knn5": {
+              "correct": 227,
+              "absolute_error_sum": 197
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "test_rows": 400,
+      "original_overlap_train_rows": 104,
+      "original_overlap_test_rows": 92,
+      "observations": {
+        "full": {
+          "train_rows": 1199,
+          "test_overlap_rows": 92,
+          "scores": {
+            "knn1": {
+              "correct": 243,
+              "absolute_error_sum": 195
+            },
+            "knn5": {
+              "correct": 238,
+              "absolute_error_sum": 184
+            }
+          }
+        },
+        "overlap_removed": {
+          "train_rows": 1095,
+          "test_overlap_rows": 0,
+          "scores": {
+            "knn1": {
+              "correct": 190,
+              "absolute_error_sum": 255
+            },
+            "knn5": {
+              "correct": 213,
+              "absolute_error_sum": 214
+            }
+          }
+        },
+        "random_matched": {
+          "train_rows": 1095,
+          "test_overlap_rows": 91,
+          "scores": {
+            "knn1": {
+              "correct": 244,
+              "absolute_error_sum": 194
+            },
+            "knn5": {
+              "correct": 236,
+              "absolute_error_sum": 189
+            }
+          }
+        }
+      }
+    }
+  ]
+}

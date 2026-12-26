@@ -707,3 +707,64 @@ produced byte-identical JSON; 1,134 small cases also agreed with
 an independent explicit-threshold oracle. This is a finite
 formula-sensitivity study, not a proposal to choose the more favorable
 metric after seeing results. Declare integration rules before evaluation.
+
+## Exact feature overlap can change which model wins
+
+On the actual UCI Wine Quality red CSV (1,599 rows, 11 numeric inputs),
+there are 1,359 distinct exact numeric feature keys. This is an
+observation about identical feature vectors, not proof that the rows
+represent the same physical sample or that a benchmark is invalid.
+
+We preselect seeds 17, 29, 42, 71 and 101, create five stratified
+400-row test sets, and compare standardized 1-neighbor and 5-neighbor
+classifiers using scikit-learn 1.8.0 / NumPy 2.3.5. For each split,
+the test rows are unchanged across three training conditions:
+
+- Full training set.
+- Remove only training rows with exact feature keys shared by the test set.
+- Remove the same number of training rows via seeded random sampling
+  (a training-size control, not necessarily an overlap-free control).
+
+Feature keys are numeric decimal tuples of the eleven input columns;
+quality labels are deliberately excluded from the overlap test.
+All conditions preserve the original training-row order. Each scaler is
+fit only on that condition's training data. Original
+overlap affects 88–94 of the 400 held-out rows. Removing matching
+training rows eliminates all exact feature overlap; the matched-size
+random subsets retain 81–91 overlapping test rows.
+
+| Training condition | 1-NN exact-label wins over 5-NN | 5-NN wins over 1-NN |
+| --- | ---: | ---: |
+| Full | 5/5 | 0/5 |
+| Remove same number randomly | 5/5 | 0/5 |
+| Remove overlapping feature keys | 1/5 | 4/5 |
+
+For seed 42, the full set scores 253/400 vs 241/400 correct;
+the matched-size random control scores 246/400 vs 240/400;
+the overlap-removed set scores 205/400 vs 223/400.
+The [raw observed results](observed-wine-feature-overlap.json)
+include exact counts and summed absolute label errors for every split;
+two independent runs returned byte-identical JSON.
+
+```sh
+python -m pip install scikit-learn==1.8.0 numpy==2.3.5
+# Download and extract UCI Wine Quality's winequality-red.csv.
+python -B wine_feature_overlap_replay.py winequality-red.csv
+python -B -m unittest test_feature_overlap -v
+```
+
+The replay requires the exact CSV SHA-256
+`4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e`.
+Dataset files are not bundled. Source: Cortez, Cerdeira, Almeida, Matos
+and Reis (2009), [Wine Quality, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/186/wine%2Bquality),
+[DOI 10.24432/C56S3T](https://doi.org/10.24432/C56S3T), CC BY 4.0.
+
+The dependency-free `feature_overlap.audit` function reports exact
+shared keys and row counts/positions from independently prepared,
+hashable split keys. It does not guess feature identity, detect
+near-duplicates, infer real-world sample provenance, or decide whether
+overlap is permissible. Different training subsets also change their
+feature distribution; the equal-size random arm controls only size,
+not all distribution effects. The five test sets overlap, so these
+are paired descriptive controls, not independent trials, universal
+leakage prevalence, or a significance test.
