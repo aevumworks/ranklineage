@@ -1,0 +1,575 @@
+{
+  "cases": [
+    {
+      "ap": "1",
+      "digit": 0,
+      "k": 1,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 0,
+      "k": 3,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 0,
+      "k": 5,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 0,
+      "k": 11,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1511/1512",
+      "digit": 0,
+      "k": 21,
+      "sklearn_ap": 0.9993386243386243,
+      "sklearn_trapezoid": 0.9994978444052518,
+      "trapezoid": "81607/81648"
+    },
+    {
+      "ap": "55/58",
+      "digit": 1,
+      "k": 1,
+      "sklearn_ap": 0.9482758620689655,
+      "sklearn_trapezoid": 0.9741379310344828,
+      "trapezoid": "113/116"
+    },
+    {
+      "ap": "10763/11165",
+      "digit": 1,
+      "k": 3,
+      "sklearn_ap": 0.9639946260635917,
+      "sklearn_trapezoid": 0.9816726377071205,
+      "trapezoid": "87683/89320"
+    },
+    {
+      "ap": "4652509/4827900",
+      "digit": 1,
+      "k": 5,
+      "sklearn_ap": 0.9636713685039044,
+      "sklearn_trapezoid": 0.9811804304148802,
+      "trapezoid": "4737041/4827900"
+    },
+    {
+      "ap": "103661003/108691275",
+      "digit": 1,
+      "k": 11,
+      "sklearn_ap": 0.9537196338896567,
+      "sklearn_trapezoid": 0.9704891965963756,
+      "trapezoid": "11814175313/12173422800"
+    },
+    {
+      "ap": "1132356923/1196620425",
+      "digit": 1,
+      "k": 21,
+      "sklearn_ap": 0.9462958339525251,
+      "sklearn_trapezoid": 0.9564814439580405,
+      "trapezoid": "95588393/99937530"
+    },
+    {
+      "ap": "1",
+      "digit": 2,
+      "k": 1,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 2,
+      "k": 3,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 2,
+      "k": 5,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 2,
+      "k": 11,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "460784/462213",
+      "digit": 2,
+      "k": 21,
+      "sklearn_ap": 0.9969083517772108,
+      "sklearn_trapezoid": 0.9977348105743455,
+      "trapezoid": "153722/154071"
+    },
+    {
+      "ap": "55/56",
+      "digit": 3,
+      "k": 1,
+      "sklearn_ap": 0.9821428571428571,
+      "sklearn_trapezoid": 0.9910714285714286,
+      "trapezoid": "111/112"
+    },
+    {
+      "ap": "1",
+      "digit": 3,
+      "k": 3,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 3,
+      "k": 5,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 3,
+      "k": 11,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 3,
+      "k": 21,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "54/55",
+      "digit": 4,
+      "k": 1,
+      "sklearn_ap": 0.9818181818181818,
+      "sklearn_trapezoid": 0.990909090909091,
+      "trapezoid": "109/110"
+    },
+    {
+      "ap": "2969/2970",
+      "digit": 4,
+      "k": 3,
+      "sklearn_ap": 0.9996632996632997,
+      "sklearn_trapezoid": 0.9998316498316498,
+      "trapezoid": "5939/5940"
+    },
+    {
+      "ap": "1511/1512",
+      "digit": 4,
+      "k": 5,
+      "sklearn_ap": 0.9993386243386243,
+      "sklearn_trapezoid": 0.9996693121693122,
+      "trapezoid": "3023/3024"
+    },
+    {
+      "ap": "782/783",
+      "digit": 4,
+      "k": 11,
+      "sklearn_ap": 0.9987228607918264,
+      "sklearn_trapezoid": 0.9991899626318528,
+      "trapezoid": "168991/169128"
+    },
+    {
+      "ap": "3499/3510",
+      "digit": 4,
+      "k": 21,
+      "sklearn_ap": 0.9968660968660968,
+      "sklearn_trapezoid": 0.9973528015194681,
+      "trapezoid": "84017/84240"
+    },
+    {
+      "ap": "5843/5940",
+      "digit": 5,
+      "k": 1,
+      "sklearn_ap": 0.9836700336700337,
+      "sklearn_trapezoid": 0.9918350168350168,
+      "trapezoid": "11783/11880"
+    },
+    {
+      "ap": "5843/5940",
+      "digit": 5,
+      "k": 3,
+      "sklearn_ap": 0.9836700336700337,
+      "sklearn_trapezoid": 0.9916697275788184,
+      "trapezoid": "647957/653400"
+    },
+    {
+      "ap": "5843/5940",
+      "digit": 5,
+      "k": 5,
+      "sklearn_ap": 0.9836700336700337,
+      "sklearn_trapezoid": 0.991208057587368,
+      "trapezoid": "341491/344520"
+    },
+    {
+      "ap": "5843/5940",
+      "digit": 5,
+      "k": 11,
+      "sklearn_ap": 0.9836700336700337,
+      "sklearn_trapezoid": 0.9901821242730333,
+      "trapezoid": "129397/130680"
+    },
+    {
+      "ap": "321257/326700",
+      "digit": 5,
+      "k": 21,
+      "sklearn_ap": 0.983339455157637,
+      "sklearn_trapezoid": 0.9880333639424548,
+      "trapezoid": "645581/653400"
+    },
+    {
+      "ap": "1",
+      "digit": 6,
+      "k": 1,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "2969/2970",
+      "digit": 6,
+      "k": 3,
+      "sklearn_ap": 0.9996632996632997,
+      "sklearn_trapezoid": 0.9998316498316498,
+      "trapezoid": "5939/5940"
+    },
+    {
+      "ap": "2969/2970",
+      "digit": 6,
+      "k": 5,
+      "sklearn_ap": 0.9996632996632997,
+      "sklearn_trapezoid": 0.9998316498316498,
+      "trapezoid": "5939/5940"
+    },
+    {
+      "ap": "2969/2970",
+      "digit": 6,
+      "k": 11,
+      "sklearn_ap": 0.9996632996632997,
+      "sklearn_trapezoid": 0.9998316498316498,
+      "trapezoid": "5939/5940"
+    },
+    {
+      "ap": "782/783",
+      "digit": 6,
+      "k": 21,
+      "sklearn_ap": 0.9987228607918264,
+      "sklearn_trapezoid": 0.9988653986498814,
+      "trapezoid": "175193/175392"
+    },
+    {
+      "ap": "1",
+      "digit": 7,
+      "k": 1,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 7,
+      "k": 3,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 7,
+      "k": 5,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 7,
+      "k": 11,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "1",
+      "digit": 7,
+      "k": 21,
+      "sklearn_ap": 1.0,
+      "sklearn_trapezoid": 1.0,
+      "trapezoid": "1"
+    },
+    {
+      "ap": "78397/85995",
+      "digit": 8,
+      "k": 1,
+      "sklearn_ap": 0.9116460259317403,
+      "sklearn_trapezoid": 0.9550380836095121,
+      "trapezoid": "164257/171990"
+    },
+    {
+      "ap": "5630809/5962320",
+      "digit": 8,
+      "k": 3,
+      "sklearn_ap": 0.9443989923385527,
+      "sklearn_trapezoid": 0.970339062646755,
+      "trapezoid": "51656/53235"
+    },
+    {
+      "ap": "922297/974610",
+      "digit": 8,
+      "k": 5,
+      "sklearn_ap": 0.9463241706939186,
+      "sklearn_trapezoid": 0.9689172700119184,
+      "trapezoid": "71768051/74070360"
+    },
+    {
+      "ap": "498333607/518721840",
+      "digit": 8,
+      "k": 11,
+      "sklearn_ap": 0.9606952485362868,
+      "sklearn_trapezoid": 0.9720919677697235,
+      "trapezoid": "20674058701/21267595440"
+    },
+    {
+      "ap": "1964557363/2045427930",
+      "digit": 8,
+      "k": 21,
+      "sklearn_ap": 0.9604627638970396,
+      "sklearn_trapezoid": 0.968153902923446,
+      "trapezoid": "126738498149/130907387520"
+    },
+    {
+      "ap": "13573/14310",
+      "digit": 9,
+      "k": 1,
+      "sklearn_ap": 0.9484975541579315,
+      "sklearn_trapezoid": 0.9738993710691823,
+      "trapezoid": "3097/3180"
+    },
+    {
+      "ap": "772649/801360",
+      "digit": 9,
+      "k": 3,
+      "sklearn_ap": 0.9641721573325348,
+      "sklearn_trapezoid": 0.9814153439153439,
+      "trapezoid": "14839/15120"
+    },
+    {
+      "ap": "121705402/124432605",
+      "digit": 9,
+      "k": 5,
+      "sklearn_ap": 0.9780828907343055,
+      "sklearn_trapezoid": 0.9881669338193153,
+      "trapezoid": "491840743/497730420"
+    },
+    {
+      "ap": "12155746667/12290881680",
+      "digit": 9,
+      "k": 11,
+      "sklearn_ap": 0.9890052628836307,
+      "sklearn_trapezoid": 0.9918815614483033,
+      "trapezoid": "959033114437/966882692160"
+    },
+    {
+      "ap": "601157465633/609934328640",
+      "digit": 9,
+      "k": 21,
+      "sklearn_ap": 0.985610150806612,
+      "sklearn_trapezoid": 0.9865875767646315,
+      "trapezoid": "133723029173/135540961920"
+    }
+  ],
+  "conditions": 50,
+  "numpy": "2.3.5",
+  "pair_comparisons": 100,
+  "roster": 540,
+  "sklearn": "1.8.0",
+  "strict_reversals": [
+    {
+      "a_k": 1,
+      "ap_winner": 11,
+      "b_k": 11,
+      "digit": 1,
+      "trapezoid_winner": 1
+    },
+    {
+      "a_k": 3,
+      "ap_winner": 5,
+      "b_k": 5,
+      "digit": 8,
+      "trapezoid_winner": 3
+    },
+    {
+      "a_k": 3,
+      "ap_winner": 21,
+      "b_k": 21,
+      "digit": 8,
+      "trapezoid_winner": 3
+    },
+    {
+      "a_k": 5,
+      "ap_winner": 21,
+      "b_k": 21,
+      "digit": 8,
+      "trapezoid_winner": 5
+    },
+    {
+      "a_k": 5,
+      "ap_winner": 21,
+      "b_k": 21,
+      "digit": 9,
+      "trapezoid_winner": 5
+    }
+  ],
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922",
+  "top_sets": [
+    {
+      "ap": [
+        1,
+        3,
+        5,
+        11
+      ],
+      "digit": 0,
+      "trapezoid": [
+        1,
+        3,
+        5,
+        11
+      ]
+    },
+    {
+      "ap": [
+        3
+      ],
+      "digit": 1,
+      "trapezoid": [
+        3
+      ]
+    },
+    {
+      "ap": [
+        1,
+        3,
+        5,
+        11
+      ],
+      "digit": 2,
+      "trapezoid": [
+        1,
+        3,
+        5,
+        11
+      ]
+    },
+    {
+      "ap": [
+        3,
+        5,
+        11,
+        21
+      ],
+      "digit": 3,
+      "trapezoid": [
+        3,
+        5,
+        11,
+        21
+      ]
+    },
+    {
+      "ap": [
+        3
+      ],
+      "digit": 4,
+      "trapezoid": [
+        3
+      ]
+    },
+    {
+      "ap": [
+        1,
+        3,
+        5,
+        11
+      ],
+      "digit": 5,
+      "trapezoid": [
+        1
+      ]
+    },
+    {
+      "ap": [
+        1
+      ],
+      "digit": 6,
+      "trapezoid": [
+        1
+      ]
+    },
+    {
+      "ap": [
+        1,
+        3,
+        5,
+        11,
+        21
+      ],
+      "digit": 7,
+      "trapezoid": [
+        1,
+        3,
+        5,
+        11,
+        21
+      ]
+    },
+    {
+      "ap": [
+        11
+      ],
+      "digit": 8,
+      "trapezoid": [
+        11
+      ]
+    },
+    {
+      "ap": [
+        11
+      ],
+      "digit": 9,
+      "trapezoid": [
+        11
+      ]
+    }
+  ],
+  "vote_sha256": {
+    "1": "f5814b01263d516e2e8fa1ceefd076dab1a782416681738ab635b600e9031e41",
+    "11": "c5c854949877aa46dd21bfaaa6c000b48cb0d9bd1894a6437db283347929b878",
+    "21": "d52d1c849bfc9b86b0117062f6c7361b5c0c90795ce9ff96671d69fa77fa9ab7",
+    "3": "e54b61800fbf3b576783a4ad9b48ad01d9829bff42811593a17548725d675fcd",
+    "5": "9f815a7c031d5b3bd2d769e4e4c9cc7ab4763edfd6847c85358cdd16cd279619"
+  }
+}

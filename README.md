@@ -661,3 +661,49 @@ Do not choose the bin policy after observing leaderboard winners.
 [All ten results, exact fractions and vote hashes](digits-calibration-bins-observed.json)
 are reproducible from the fixed public dataset. Tests include exhaustive
 small nested refinement controls, exact boundary cases and native replay.
+
+### Same ranked predictions, different precision–recall integration
+
+A label such as “PR AUC” can conceal a choice of formula. The exact
+threshold-group average precision (right-step integration of precision
+over recall changes) differs from linear trapezoidal area between the
+same precision–recall points. Neither changes the ranking or the data.
+
+```sh
+python pr_integration_receipt.py rows.json
+python digits_pr_integration.py
+python -m unittest test_pr_integration_receipt -v
+```
+
+Provide one JSON array of distinct string IDs and Boolean truth labels,
+with `a` and `b` integer scores for two fixed prediction vectors:
+`{"id":"case","truth":true,"a":1,"b":2}`. Both truth classes are
+required. Scores sharing the same value enter the same threshold block.
+The verifier starts at recall 0, precision 1 and compares exact rational
+summaries; it reports both pair orders (including ties) and any strict
+reversal without exposing IDs. Scope 2–2048 rows, up to 512 thresholds
+per score vector, 1 MiB input. Exit 0 means a valid analysis (including a
+reversal), 2 means unavailable. No arbitrary continuous score rounding,
+model training or validity claim about the intended choice of metric.
+
+Native scikit-learn 1.8.0 and NumPy 2.3.5, fixed 540-case stratified
+Digits split, 5 KNN vote vectors (k=1,3,5,11,21). All 50 digit×model
+metric pairs agreed with the independently grouped exact formulas
+within 1e-12. Among 100 within-digit model comparisons, **five strict
+orders reversed** solely by choosing the integration formula.
+For digit 1, k=1 vs k=11:
+
+| Formula | k=1 | k=11 | Better |
+| --- | ---: | ---: | --- |
+| Threshold AP | 0.948276 | 0.953720 | 11 |
+| Trapezoidal PR area | 0.974138 | 0.970489 | 1 |
+
+The top set for digit 5 changed from a four-way AP tie (k=1,3,5,11)
+to k=1 alone under trapezoidal area. No unique AP champion was replaced;
+do not claim a general winner reversal or new model advantage.
+The [recorded observations](digits-pr-integration-observed.json)
+include exact rational scores, roster and vote hashes. Two runs
+produced byte-identical JSON; 1,134 small cases also agreed with
+an independent explicit-threshold oracle. This is a finite
+formula-sensitivity study, not a proposal to choose the more favorable
+metric after seeing results. Declare integration rules before evaluation.
