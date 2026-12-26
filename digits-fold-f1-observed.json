@@ -1,0 +1,1059 @@
+{
+  "cases": [
+    {
+      "digit": 0,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "44566/45885",
+        "dummy": "0",
+        "forest": "391/399",
+        "gaussian_nb": "299/315",
+        "knn3": "1",
+        "linear_svc": "1",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "linear_svc",
+        "logistic"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "104/107",
+        "dummy": "0",
+        "forest": "52/53",
+        "gaussian_nb": "98/103",
+        "knn3": "1",
+        "linear_svc": "1",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "linear_svc",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 1,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "15317/23100",
+        "dummy": "0",
+        "forest": "1333/1380",
+        "gaussian_nb": "36811/51975",
+        "knn3": "269/276",
+        "linear_svc": "19165/21252",
+        "logistic": "2281/2415"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "2/3",
+        "dummy": "0",
+        "forest": "55/57",
+        "gaussian_nb": "92/129",
+        "knn3": "110/113",
+        "linear_svc": "102/113",
+        "logistic": "52/55"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 2,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "673/770",
+        "dummy": "0",
+        "forest": "1",
+        "gaussian_nb": "1048/1425",
+        "knn3": "1",
+        "linear_svc": "104/105",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "47/54",
+        "dummy": "0",
+        "forest": "1",
+        "gaussian_nb": "17/23",
+        "knn3": "1",
+        "linear_svc": "104/105",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 3,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "1913/1995",
+        "dummy": "22/119",
+        "forest": "1231/1265",
+        "gaussian_nb": "12907/16150",
+        "knn3": "1",
+        "linear_svc": "114/115",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "51/53",
+        "dummy": "22/119",
+        "forest": "36/37",
+        "gaussian_nb": "37/46",
+        "knn3": "1",
+        "linear_svc": "110/111",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 4,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "21844/24035",
+        "dummy": "0",
+        "forest": "1231/1265",
+        "gaussian_nb": "15122/17325",
+        "knn3": "114/115",
+        "linear_svc": "883/924",
+        "logistic": "54/55"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "49/54",
+        "dummy": "0",
+        "forest": "106/109",
+        "gaussian_nb": "90/103",
+        "knn3": "108/109",
+        "linear_svc": "104/109",
+        "logistic": "53/54"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 5,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "274/315",
+        "dummy": "0",
+        "forest": "104/105",
+        "gaussian_nb": "24356/26565",
+        "knn3": "104/105",
+        "linear_svc": "1117/1150",
+        "logistic": "104/105"
+      },
+      "equal_fold_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "90/103",
+        "dummy": "0",
+        "forest": "108/109",
+        "gaussian_nb": "100/109",
+        "knn3": "108/109",
+        "linear_svc": "106/109",
+        "logistic": "108/109"
+      },
+      "pooled_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 6,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "7687/7980",
+        "dummy": "0",
+        "forest": "94/95",
+        "gaussian_nb": "2124/2185",
+        "knn3": "114/115",
+        "linear_svc": "44566/45885",
+        "logistic": "94/95"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "26/27",
+        "dummy": "0",
+        "forest": "106/107",
+        "gaussian_nb": "106/109",
+        "knn3": "108/109",
+        "linear_svc": "104/107",
+        "logistic": "106/107"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 7,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "1739/1890",
+        "dummy": "0",
+        "forest": "1527/1610",
+        "gaussian_nb": "75449/86940",
+        "knn3": "1",
+        "linear_svc": "1231/1265",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "54/59",
+        "dummy": "0",
+        "forest": "18/19",
+        "gaussian_nb": "106/123",
+        "knn3": "1",
+        "linear_svc": "106/109",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 8,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "35656/45885",
+        "dummy": "0",
+        "forest": "206/225",
+        "gaussian_nb": "97491/159500",
+        "knn3": "1892/1995",
+        "linear_svc": "2729/3150",
+        "logistic": "36877/39900"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "76/97",
+        "dummy": "0",
+        "forest": "23/25",
+        "gaussian_nb": "19/31",
+        "knn3": "96/101",
+        "linear_svc": "45/52",
+        "logistic": "49/53"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 9,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "293189/362250",
+        "dummy": "0",
+        "forest": "734291/796950",
+        "gaussian_nb": "7569/9350",
+        "knn3": "44566/45885",
+        "linear_svc": "9643/10350",
+        "logistic": "2143/2185"
+      },
+      "equal_fold_winners": [
+        "logistic"
+      ],
+      "folds": 5,
+      "partition_sha256": "8eb4b9c08f1d0106c46f61216655f1b33d5afb079d12085babc595d32ad93d9c",
+      "pooled": {
+        "centroid": "94/117",
+        "dummy": "0",
+        "forest": "12/13",
+        "gaussian_nb": "13/16",
+        "knn3": "104/107",
+        "linear_svc": "14/15",
+        "logistic": "53/54"
+      },
+      "pooled_winners": [
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 0,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "12511/12870",
+        "dummy": "0",
+        "forest": "97/99",
+        "gaussian_nb": "941/990",
+        "knn3": "1",
+        "linear_svc": "1",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "linear_svc",
+        "logistic"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "104/107",
+        "dummy": "0",
+        "forest": "52/53",
+        "gaussian_nb": "98/103",
+        "knn3": "1",
+        "linear_svc": "1",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "linear_svc",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 1,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "6707/10296",
+        "dummy": "0",
+        "forest": "8293/8580",
+        "gaussian_nb": "42467/60060",
+        "knn3": "643/660",
+        "linear_svc": "539443/600600",
+        "logistic": "413/440"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "2/3",
+        "dummy": "0",
+        "forest": "55/57",
+        "gaussian_nb": "92/129",
+        "knn3": "110/113",
+        "linear_svc": "102/113",
+        "logistic": "52/55"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 2,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "6277/7150",
+        "dummy": "0",
+        "forest": "1",
+        "gaussian_nb": "100901/138600",
+        "knn3": "1",
+        "linear_svc": "109/110",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "47/54",
+        "dummy": "0",
+        "forest": "1",
+        "gaussian_nb": "17/23",
+        "knn3": "1",
+        "linear_svc": "104/105",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 3,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "73/77",
+        "dummy": "109/590",
+        "forest": "1393/1430",
+        "gaussian_nb": "54997/69300",
+        "knn3": "1",
+        "linear_svc": "109/110",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "51/53",
+        "dummy": "22/119",
+        "forest": "36/37",
+        "gaussian_nb": "37/46",
+        "knn3": "1",
+        "linear_svc": "110/111",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 4,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "116881/128700",
+        "dummy": "0",
+        "forest": "1393/1430",
+        "gaussian_nb": "115/132",
+        "knn3": "109/110",
+        "linear_svc": "1369/1430",
+        "logistic": "703/715"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "49/54",
+        "dummy": "0",
+        "forest": "106/109",
+        "gaussian_nb": "90/103",
+        "knn3": "108/109",
+        "linear_svc": "104/109",
+        "logistic": "53/54"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 5,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "17053/19800",
+        "dummy": "0",
+        "forest": "89/90",
+        "gaussian_nb": "233489/257400",
+        "knn3": "89/90",
+        "linear_svc": "227/234",
+        "logistic": "89/90"
+      },
+      "equal_fold_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "90/103",
+        "dummy": "0",
+        "forest": "108/109",
+        "gaussian_nb": "100/109",
+        "knn3": "108/109",
+        "linear_svc": "106/109",
+        "logistic": "108/109"
+      },
+      "pooled_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 6,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "1907/1980",
+        "dummy": "0",
+        "forest": "89/90",
+        "gaussian_nb": "12511/12870",
+        "knn3": "129/130",
+        "linear_svc": "961/990",
+        "logistic": "89/90"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "26/27",
+        "dummy": "0",
+        "forest": "106/107",
+        "gaussian_nb": "106/109",
+        "knn3": "108/109",
+        "linear_svc": "104/107",
+        "logistic": "106/107"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 7,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "55411/60060",
+        "dummy": "0",
+        "forest": "8137/8580",
+        "gaussian_nb": "52123/60060",
+        "knn3": "1",
+        "linear_svc": "643/660",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "54/59",
+        "dummy": "0",
+        "forest": "18/19",
+        "gaussian_nb": "106/123",
+        "knn3": "1",
+        "linear_svc": "106/109",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 8,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "198779/257400",
+        "dummy": "0",
+        "forest": "1966/2145",
+        "gaussian_nb": "49089/80080",
+        "knn3": "2348/2475",
+        "linear_svc": "222257/257400",
+        "logistic": "119221/128700"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "76/97",
+        "dummy": "0",
+        "forest": "23/25",
+        "gaussian_nb": "19/31",
+        "knn3": "96/101",
+        "linear_svc": "45/52",
+        "logistic": "49/53"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 9,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "5186/6435",
+        "dummy": "0",
+        "forest": "4561/4950",
+        "gaussian_nb": "1459/1800",
+        "knn3": "107/110",
+        "linear_svc": "2303/2475",
+        "logistic": "54/55"
+      },
+      "equal_fold_winners": [
+        "logistic"
+      ],
+      "folds": 10,
+      "partition_sha256": "18792003036906ef9900c34bcd8cefd0590e737e6073bb6bfdb597289cc8472d",
+      "pooled": {
+        "centroid": "94/117",
+        "dummy": "0",
+        "forest": "12/13",
+        "gaussian_nb": "13/16",
+        "knn3": "104/107",
+        "linear_svc": "14/15",
+        "logistic": "53/54"
+      },
+      "pooled_winners": [
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 0,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "2029/2100",
+        "dummy": "0",
+        "forest": "73/75",
+        "gaussian_nb": "281/300",
+        "knn3": "1",
+        "linear_svc": "1",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "linear_svc",
+        "logistic"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "104/107",
+        "dummy": "0",
+        "forest": "52/53",
+        "gaussian_nb": "98/103",
+        "knn3": "1",
+        "linear_svc": "1",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "linear_svc",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 1,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "5317/8400",
+        "dummy": "0",
+        "forest": "339/350",
+        "gaussian_nb": "5981/8400",
+        "knn3": "683/700",
+        "linear_svc": "156/175",
+        "logistic": "3911/4200"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "2/3",
+        "dummy": "0",
+        "forest": "55/57",
+        "gaussian_nb": "92/129",
+        "knn3": "110/113",
+        "linear_svc": "102/113",
+        "logistic": "52/55"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 2,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "7411/8400",
+        "dummy": "0",
+        "forest": "1",
+        "gaussian_nb": "143/200",
+        "knn3": "1",
+        "linear_svc": "99/100",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "47/54",
+        "dummy": "0",
+        "forest": "1",
+        "gaussian_nb": "17/23",
+        "knn3": "1",
+        "linear_svc": "104/105",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 3,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "47/50",
+        "dummy": "107/580",
+        "forest": "683/700",
+        "gaussian_nb": "56/75",
+        "knn3": "1",
+        "linear_svc": "139/140",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "51/53",
+        "dummy": "22/119",
+        "forest": "36/37",
+        "gaussian_nb": "37/46",
+        "knn3": "1",
+        "linear_svc": "110/111",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 4,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "479/525",
+        "dummy": "0",
+        "forest": "681/700",
+        "gaussian_nb": "599/700",
+        "knn3": "99/100",
+        "linear_svc": "2689/2800",
+        "logistic": "172/175"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "49/54",
+        "dummy": "0",
+        "forest": "106/109",
+        "gaussian_nb": "90/103",
+        "knn3": "108/109",
+        "linear_svc": "104/109",
+        "logistic": "53/54"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 5,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "87/100",
+        "dummy": "0",
+        "forest": "99/100",
+        "gaussian_nb": "971/1050",
+        "knn3": "99/100",
+        "linear_svc": "97/100",
+        "logistic": "99/100"
+      },
+      "equal_fold_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "90/103",
+        "dummy": "0",
+        "forest": "108/109",
+        "gaussian_nb": "100/109",
+        "knn3": "108/109",
+        "linear_svc": "106/109",
+        "logistic": "108/109"
+      },
+      "pooled_winners": [
+        "forest",
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 6,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "169/175",
+        "dummy": "0",
+        "forest": "99/100",
+        "gaussian_nb": "683/700",
+        "knn3": "139/140",
+        "linear_svc": "681/700",
+        "logistic": "99/100"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "26/27",
+        "dummy": "0",
+        "forest": "106/107",
+        "gaussian_nb": "106/109",
+        "knn3": "108/109",
+        "linear_svc": "104/107",
+        "logistic": "106/107"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 7,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "977/1050",
+        "dummy": "0",
+        "forest": "167/175",
+        "gaussian_nb": "1231/1400",
+        "knn3": "1",
+        "linear_svc": "681/700",
+        "logistic": "1"
+      },
+      "equal_fold_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "54/59",
+        "dummy": "0",
+        "forest": "18/19",
+        "gaussian_nb": "106/123",
+        "knn3": "1",
+        "linear_svc": "106/109",
+        "logistic": "1"
+      },
+      "pooled_winners": [
+        "knn3",
+        "logistic"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 8,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "1041/1400",
+        "dummy": "0",
+        "forest": "67/75",
+        "gaussian_nb": "314/525",
+        "knn3": "563/600",
+        "linear_svc": "3629/4200",
+        "logistic": "371/400"
+      },
+      "equal_fold_winners": [
+        "knn3"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "76/97",
+        "dummy": "0",
+        "forest": "23/25",
+        "gaussian_nb": "19/31",
+        "knn3": "96/101",
+        "linear_svc": "45/52",
+        "logistic": "49/53"
+      },
+      "pooled_winners": [
+        "knn3"
+      ],
+      "reversals": [],
+      "ties_broken": [],
+      "ties_formed": []
+    },
+    {
+      "digit": 9,
+      "eligible_pairs": 21,
+      "equal_fold": {
+        "centroid": "6787/8400",
+        "dummy": "0",
+        "forest": "183/200",
+        "gaussian_nb": "79/100",
+        "knn3": "97/100",
+        "linear_svc": "14/15",
+        "logistic": "49/50"
+      },
+      "equal_fold_winners": [
+        "logistic"
+      ],
+      "folds": 20,
+      "partition_sha256": "1f3075ed54fc66ef0729b0c8f029da66cd430dde800b3dda5a6e01ac672d9e6a",
+      "pooled": {
+        "centroid": "94/117",
+        "dummy": "0",
+        "forest": "12/13",
+        "gaussian_nb": "13/16",
+        "knn3": "104/107",
+        "linear_svc": "14/15",
+        "logistic": "53/54"
+      },
+      "pooled_winners": [
+        "logistic"
+      ],
+      "reversals": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ],
+      "ties_broken": [],
+      "ties_formed": []
+    }
+  ],
+  "numpy": "2.3.5",
+  "prediction_sha256": {
+    "centroid": "371276fa2132817da41a35a5bb6d62052428aad68308789147d3f69b591ce3be",
+    "dummy": "67318a88756b276b6e5e772b18e4f4afde3e75b1c12f81548943150422d960af",
+    "forest": "b8b676fb4beb6f5625844763f37ffe82d783feb1fed63d2e82b60dc41d20fdb1",
+    "gaussian_nb": "008665b8474094b9f07dfc43b62483fceb60fe771ec89cfe43c415a5b36a2ba9",
+    "knn3": "454febafe0ce679e700c81969c4d341f180d51ca13b8d2f33c2c9c1d76e6d3ce",
+    "linear_svc": "2a5b20234fc583b1b4a70e04d6ee3f07d71e3050437918706a10d279dc84fc13",
+    "logistic": "a3c21a69a6ef6c6d0de0b57c028fd491628cc3c9dadd7f99685975ec184d81a9"
+  },
+  "sklearn": "1.8.0",
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922"
+}

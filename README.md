@@ -383,3 +383,13 @@ fingerprints. Identical marginal accuracies admit different joint
 tables and very different resampled rank reversals. Supply four paired
 correctness counts; no model or third-party package is needed for the
 integer calculation. The analysis is not a population significance test.
+
+### Pooled and equal-fold F1 can rank identical predictions differently
+
+[Fold aggregation audit](DIGITS-FOLD-F1.md) reports exact binary
+pooled F1 and equal-fold mean, including pairwise order changes. With
+actual fixed digits predictions, 30 stratified partition/class
+conditions yielded one strict pair reversal out of 630 comparisons
+and no changed winners. A six-row equal-support example also
+demonstrates a genuine winner reversal. Run `python fold_f1.py folds.json`
+with declared binary confusion counts per fold; no model API is used.
