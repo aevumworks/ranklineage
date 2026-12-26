@@ -402,3 +402,72 @@ digits replay with deterministic position-only missingness shows both
 available and shared observations favor the same model, but all three
 full-roster rank relations remain possible. The exact bound is not a
 confidence interval and does not impute missing results.
+
+### Precision@k can change when the scores and labels do not
+
+When the selection cutoff falls inside equal scores, an unspecified
+tie order can hide a range of valid precision@k values. Run the exact,
+standard-library-only audit on a complete declared roster:
+
+```sh
+python precision_ties.py rows.json --k 2
+```
+
+For example, `rows.json` may contain:
+
+```json
+[
+  {"id":"a","score":2,"relevant":true},
+  {"id":"b","score":1,"relevant":false},
+  {"id":"c","score":1,"relevant":true}
+]
+```
+
+The score is a declared integer priority (higher is better), and labels
+are Boolean. This example returns precision bounds 1/2 to 1. Any
+exactly tied integer scores share their block, not an arbitrary sort order.
+For noninteger scores, keep the original ordering and equality when
+converting to integer priorities; do not round a continuous score
+merely to use this checker.
+
+Let H be relevant rows strictly above the boundary, T the boundary
+block size, P its relevant count, and S the remaining top-k slots.
+The exact count bounds are H + max(0, S - (T-P)) and H + min(S,P).
+Each is attained by an ordering of the tied rows; divide by k.
+An exhaustive independent subset oracle checked 5,910 small
+roster/cutoff configurations. These are finite-roster bounds, not a
+confidence interval or estimated metric for a population.
+
+#### Actual fixed digits model scores
+
+```sh
+python digits_precision_ties.py | diff -u digits-precision-ties-observed.json -
+```
+
+The optional replay uses actual sklearn 1.8.0 / NumPy 2.3.5 on the
+same stratified 540-image held-out split (random state 42), with
+uniform KNN vote scores. In an initial comparison of 3- and 11-neighbor
+models, no strict reversal appeared at the tested cutoffs. The wider,
+exploratory panel checks 1, 3, 5, 11, 21 neighbors, all ten digits,
+and k = 10, 25, 50, 100. Every vote ratio was verified to match the
+native probability, and the replay records test-index and vote hashes.
+
+Of 200 model/digit/cutoff conditions, **48** have nontrivial bounds.
+Among 400 pair comparisons, **7** have guaranteed strict order from
+nonoverlapping bounds. Nine strictly reverse under two demonstrated
+**shared** roster orders: relevant-first vs irrelevant-first before
+a stable descending-score sort. Those are label-dependent stress
+orders, not recommended evaluation orders.
+
+For digit 1, k=25, the 1-neighbor model has 22–25 relevant results,
+while 21-neighbor has 24 in either order. The two stress orders
+therefore give 22 vs 24 and 25 vs 24, without changing any model
+score or label. All 200 calculated extrema agree with actual stable
+NumPy sort controls. The [frozen observation](digits-precision-ties-observed.json)
+lists all nine reversals, not just the example.
+
+Overlapping independent bounds alone do not imply a feasible paired
+reversal under a single shared row order; the nine reversals here
+were actually observed. No model API is used. This is an exploratory
+tie-policy sensitivity replay, not a claim that KNN is the best
+retrieval model or a recommendation to select a favorable tie order.

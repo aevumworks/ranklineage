@@ -1,0 +1,194 @@
+{
+  "conditions": 200,
+  "cutoffs": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "guaranteed_strict_comparisons": 7,
+  "models": [
+    1,
+    3,
+    5,
+    11,
+    21
+  ],
+  "numpy": "2.3.5",
+  "pair_comparisons": 400,
+  "roster": 540,
+  "shared_order_strict_reversals": [
+    {
+      "digit": 1,
+      "hits": [
+        [
+          22,
+          25
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "k": 25,
+      "models": [
+        1,
+        21
+      ]
+    },
+    {
+      "digit": 1,
+      "hits": [
+        [
+          23,
+          25
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "k": 25,
+      "models": [
+        3,
+        21
+      ]
+    },
+    {
+      "digit": 1,
+      "hits": [
+        [
+          23,
+          25
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "k": 25,
+      "models": [
+        5,
+        21
+      ]
+    },
+    {
+      "digit": 1,
+      "hits": [
+        [
+          23,
+          25
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "k": 25,
+      "models": [
+        11,
+        21
+      ]
+    },
+    {
+      "digit": 1,
+      "hits": [
+        [
+          47,
+          50
+        ],
+        [
+          48,
+          48
+        ]
+      ],
+      "k": 50,
+      "models": [
+        1,
+        11
+      ]
+    },
+    {
+      "digit": 8,
+      "hits": [
+        [
+          48,
+          52
+        ],
+        [
+          51,
+          51
+        ]
+      ],
+      "k": 100,
+      "models": [
+        1,
+        21
+      ]
+    },
+    {
+      "digit": 8,
+      "hits": [
+        [
+          49,
+          52
+        ],
+        [
+          51,
+          51
+        ]
+      ],
+      "k": 100,
+      "models": [
+        3,
+        21
+      ]
+    },
+    {
+      "digit": 8,
+      "hits": [
+        [
+          49,
+          52
+        ],
+        [
+          51,
+          51
+        ]
+      ],
+      "k": 100,
+      "models": [
+        5,
+        21
+      ]
+    },
+    {
+      "digit": 8,
+      "hits": [
+        [
+          50,
+          52
+        ],
+        [
+          51,
+          51
+        ]
+      ],
+      "k": 100,
+      "models": [
+        11,
+        21
+      ]
+    }
+  ],
+  "sklearn": "1.8.0",
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922",
+  "tie_sensitive_conditions": 48,
+  "vote_sha256": [
+    "f5814b01263d516e2e8fa1ceefd076dab1a782416681738ab635b600e9031e41",
+    "e54b61800fbf3b576783a4ad9b48ad01d9829bff42811593a17548725d675fcd",
+    "9f815a7c031d5b3bd2d769e4e4c9cc7ab4763edfd6847c85358cdd16cd279619",
+    "c5c854949877aa46dd21bfaaa6c000b48cb0d9bd1894a6437db283347929b878",
+    "d52d1c849bfc9b86b0117062f6c7361b5c0c90795ce9ff96671d69fa77fa9ab7"
+  ]
+}
