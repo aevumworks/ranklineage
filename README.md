@@ -768,3 +768,28 @@ feature distribution; the equal-size random arm controls only size,
 not all distribution effects. The five test sets overlap, so these
 are paired descriptive controls, not independent trials, universal
 leakage prevalence, or a significance test.
+
+### Check your own train/test CSVs
+
+No ML package needed. Explicitly select the columns that define matching input
+features (exclude targets, split markers, and unrelated row identifiers):
+
+```sh
+python split_overlap_csv.py train.csv test.csv --column customer_id --column amount --decimal-column amount
+```
+
+By default fields match as literal strings, so identifiers `001` and `1`
+remain different. Opt individual numeric columns into exact decimal equality
+(`1.00` equals `1e0` without rounding to binary floats). Header order can
+differ. UTF-8 with optional BOM and quoted multiline fields are supported;
+select `--delimiter ';'` for semicolon-separated files. Empty selected
+values, ambiguous headers, malformed records, non-finite decimal values,
+and empty splits are rejected rather than silently dropped.
+
+The JSON reports shared distinct keys, matching row counts, and zero-based
+data-record indices (not physical line numbers), never the feature values.
+Exit status 0 means disjoint under the chosen key, 1 means exact overlap,
+and 2 means unavailable or invalid input. This in-memory utility does not
+detect semantic/near duplicates, validate provenance, compare targets, or
+decide whether overlap is justified. Review chosen columns before interpreting
+the result.
