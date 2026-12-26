@@ -1,5 +1,7 @@
 # RankLineage
 
+[![Offline receipts](https://github.com/aevumworks/ranklineage/actions/workflows/offline.yml/badge.svg)](https://github.com/aevumworks/ranklineage/actions/workflows/offline.yml)
+
 **The leaderboard winner changed. Did the runs, the formula, or the roster change?**
 RankLineage compares pinned leaderboard snapshots offline. It keeps raw run
 auditing separate from rank comparisons, uses exact rational stage means,
@@ -44,7 +46,7 @@ Exit 1 is the receipt flag, not a crashed process. See
 [exact feature overlap](#exact-feature-overlap-can-change-which-model-wins)
 for why this can change model rankings. The offline test workflow runs both
 quickstarts on Linux and Windows, Python 3.10 and 3.12; optional scikit-learn
-replays are separate from the dependency-free suite.
+replays are separate from the dependency-free suite. The [first hosted run](https://github.com/aevumworks/ranklineage/actions/runs/51988559246) verified all four matrix jobs: 85 passing tests and two explicitly optional skips in each, plus five successful CLI tests without skips.
 
 ## How to read the comparison
 
