@@ -1,0 +1,243 @@
+{
+  "cases": [
+    {
+      "calibration_ids_sha256": "e03e78d391b9b1422bc7be4af1cffe9aab45d2be50369fe0e91a2a1f33662814",
+      "heldout_winner": "tie",
+      "models": {
+        "3": {
+          "calibration_f1": "1",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "2/3",
+          "heldout": {
+            "f1": "33/35",
+            "fn": 2,
+            "fp": 2,
+            "tp": 33
+          },
+          "test_optimized_diagnostic": {
+            "f1": "17/18",
+            "fn": 1,
+            "fp": 3,
+            "threshold": "1/3",
+            "tp": 34
+          },
+          "test_rows": 360
+        },
+        "9": {
+          "calibration_f1": "33/34",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "4/9",
+          "heldout": {
+            "f1": "33/35",
+            "fn": 2,
+            "fp": 2,
+            "tp": 33
+          },
+          "test_optimized_diagnostic": {
+            "f1": "17/18",
+            "fn": 1,
+            "fp": 3,
+            "threshold": "1/3",
+            "tp": 34
+          },
+          "test_rows": 360
+        }
+      },
+      "seed": 11,
+      "test_ids_sha256": "06c2fae5ab2534035fd5197101171d216aed0d9b6c42baae56716922dd6c38a6",
+      "test_optimized_winner": "tie"
+    },
+    {
+      "calibration_ids_sha256": "0a6ff24aed25934e056e85703eed7b9012acc7815c47754c45336e5a80b4ed9e",
+      "heldout_winner": "3",
+      "models": {
+        "3": {
+          "calibration_f1": "33/34",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "2/3",
+          "heldout": {
+            "f1": "1",
+            "fn": 0,
+            "fp": 0,
+            "tp": 35
+          },
+          "test_optimized_diagnostic": {
+            "f1": "1",
+            "fn": 0,
+            "fp": 0,
+            "threshold": "2/3",
+            "tp": 35
+          },
+          "test_rows": 360
+        },
+        "9": {
+          "calibration_f1": "68/71",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "1/3",
+          "heldout": {
+            "f1": "68/75",
+            "fn": 1,
+            "fp": 6,
+            "tp": 34
+          },
+          "test_optimized_diagnostic": {
+            "f1": "68/69",
+            "fn": 1,
+            "fp": 0,
+            "threshold": "2/3",
+            "tp": 34
+          },
+          "test_rows": 360
+        }
+      },
+      "seed": 22,
+      "test_ids_sha256": "e5d57602d87da551fb84f12e31b32924863dbbf582e38ad190931dba27d9df1b",
+      "test_optimized_winner": "3"
+    },
+    {
+      "calibration_ids_sha256": "81a9ce24de7b1d416322e3406466706c7149dcabe81bcb683e41069e72724c96",
+      "heldout_winner": "3",
+      "models": {
+        "3": {
+          "calibration_f1": "68/71",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "1/3",
+          "heldout": {
+            "f1": "1",
+            "fn": 0,
+            "fp": 0,
+            "tp": 35
+          },
+          "test_optimized_diagnostic": {
+            "f1": "1",
+            "fn": 0,
+            "fp": 0,
+            "threshold": "2/3",
+            "tp": 35
+          },
+          "test_rows": 360
+        },
+        "9": {
+          "calibration_f1": "17/18",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "1/3",
+          "heldout": {
+            "f1": "68/71",
+            "fn": 1,
+            "fp": 2,
+            "tp": 34
+          },
+          "test_optimized_diagnostic": {
+            "f1": "68/69",
+            "fn": 1,
+            "fp": 0,
+            "threshold": "4/9",
+            "tp": 34
+          },
+          "test_rows": 360
+        }
+      },
+      "seed": 33,
+      "test_ids_sha256": "422d5c72715da853e255218c3bfab23e1e678dc9f12099a950c911e5d3dcc16c",
+      "test_optimized_winner": "3"
+    },
+    {
+      "calibration_ids_sha256": "ee9489c1bfff0503e20d86cb95cecac9f6c361a2729012f0314210931f4a0a98",
+      "heldout_winner": "9",
+      "models": {
+        "3": {
+          "calibration_f1": "70/71",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "2/3",
+          "heldout": {
+            "f1": "33/34",
+            "fn": 2,
+            "fp": 0,
+            "tp": 33
+          },
+          "test_optimized_diagnostic": {
+            "f1": "70/71",
+            "fn": 0,
+            "fp": 1,
+            "threshold": "1/3",
+            "tp": 35
+          },
+          "test_rows": 360
+        },
+        "9": {
+          "calibration_f1": "70/71",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "1/3",
+          "heldout": {
+            "f1": "34/35",
+            "fn": 1,
+            "fp": 1,
+            "tp": 34
+          },
+          "test_optimized_diagnostic": {
+            "f1": "34/35",
+            "fn": 1,
+            "fp": 1,
+            "threshold": "1/3",
+            "tp": 34
+          },
+          "test_rows": 360
+        }
+      },
+      "seed": 44,
+      "test_ids_sha256": "1cf976f8b881169d8e7fbc5724ddc783f56c89e6d58dadbb0f3ba1ff7cf5f222",
+      "test_optimized_winner": "3"
+    },
+    {
+      "calibration_ids_sha256": "31943ab4d124d9a4e7afad6857fad3af9787d9e01a60aa91f8fa2d4d0b2bb977",
+      "heldout_winner": "3",
+      "models": {
+        "3": {
+          "calibration_f1": "17/18",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "1/3",
+          "heldout": {
+            "f1": "34/35",
+            "fn": 1,
+            "fp": 1,
+            "tp": 34
+          },
+          "test_optimized_diagnostic": {
+            "f1": "34/35",
+            "fn": 1,
+            "fp": 1,
+            "threshold": "1/3",
+            "tp": 34
+          },
+          "test_rows": 360
+        },
+        "9": {
+          "calibration_f1": "16/17",
+          "calibration_rows": 359,
+          "calibration_selected_threshold": "1/3",
+          "heldout": {
+            "f1": "16/17",
+            "fn": 3,
+            "fp": 1,
+            "tp": 32
+          },
+          "test_optimized_diagnostic": {
+            "f1": "64/67",
+            "fn": 3,
+            "fp": 0,
+            "threshold": "5/9",
+            "tp": 32
+          },
+          "test_rows": 360
+        }
+      },
+      "seed": 55,
+      "test_ids_sha256": "b9eb4f7461a6fa353e1b6b9e8f6881464b87c6d26400697f59c7db4b06858e2e",
+      "test_optimized_winner": "3"
+    }
+  ],
+  "numpy": "2.3.5",
+  "positive_digit": 8,
+  "sklearn": "1.8.0",
+  "winner_changes": 1
+}

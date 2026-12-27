@@ -867,3 +867,53 @@ and 2 means unavailable or invalid input. This in-memory utility does not
 detect semantic/near duplicates, validate provenance, compare targets, or
 decide whether overlap is justified. Review chosen columns before interpreting
 the result.
+
+### Selecting a threshold on test labels changes the comparison
+
+For declared disjoint calibration and held-out binary score files,
+select the highest F1 threshold on calibration labels only, then
+evaluate that frozen threshold on test labels:
+
+```sh
+python threshold_selection_receipt.py calibration.json test.json
+```
+
+Each file is a JSON array of unique literal IDs, boolean truths and
+exact decimal/fraction score strings in [0,1], for example
+`{"id":"c01","truth":true,"score":"2/3"}`. Both classes are required,
+and overlapping IDs are refused. The checker groups tied scores,
+uses score >= threshold, and chooses the greatest threshold on an exact
+F1 tie. An explicitly requested `--diagnostic-test-optimization`
+reports the test-selected threshold separately; it is an optimistic
+diagnostic, not a held-out evaluation or a choice to deploy.
+
+The fixed native Digits replay uses positive digit 8, two KNN models
+(k=3 and k=9), stratified 60/20/20 train/calibration/test splits for
+five prespecified seeds and exact vote fractions. Independent sklearn
+F1 matched each reported test value. With the same predictions and
+test rows, held-out and test-optimized winners were:
+
+| Seed | Calibration-selected threshold on test | Test-selected threshold on test |
+| --- | --- | --- |
+| 11 | tie | tie |
+| 22 | k=3 | k=3 |
+| 33 | k=3 | k=3 |
+| 44 | k=9 | k=3 |
+| 55 | k=3 | k=3 |
+
+For seed 44, held-out F1 is 33/34 vs 34/35; using test labels to tune
+the thresholds changes the k=3 score to 70/71 while k=9 remains
+34/35. The strict winner reverses without a new model or prediction.
+Two actual runs of pinned sklearn 1.8.0 / NumPy 2.3.5 generated
+identical [observations](digits-threshold-selection-observed.json).
+
+```sh
+OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python digits_threshold_selection_replay.py
+python -m unittest -v test_threshold_selection_receipt
+```
+
+These are five finite experimental splits, not an estimate of model
+superiority or generalization uncertainty. Disjoint row IDs alone do
+not establish that features, groups, model fitting and calibration
+were independent. The receipt cannot detect all leakage; record the
+selection history separately.
