@@ -917,3 +917,57 @@ superiority or generalization uncertainty. Disjoint row IDs alone do
 not establish that features, groups, model fitting and calibration
 were independent. The receipt cannot detect all leakage; record the
 selection history separately.
+
+### Abstention can improve reported accuracy by answering fewer questions
+
+A confidence cutoff is not an equal-coverage comparison. The
+[coverage receipt](coverage_receipt.py) keeps all-row accuracy, accepted
+counts, conditional accuracy, and correct answers per **all** rows
+separate. It uses exact confidence fractions and never splits a tied
+confidence group using labels, row order, or arbitrary tie-breaking.
+
+```sh
+python -S -B coverage_receipt.py paired.json --threshold 9/10 --min-coverage 9/10
+```
+
+Supply 1–10,000 unique paired literal IDs, two exact confidence strings
+and two boolean correctness values, for example
+`{"id":"case1","a_confidence":"2/3","a_correct":true,"b_confidence":"1","b_correct":false}`.
+The threshold includes scores at the boundary. The minimum-coverage
+policy chooses the highest observed confidence threshold reaching the
+declared minimum, without optimizing labels. It reports achieved
+coverage rather than pretending that discrete confidence groups yield
+the target exactly. Joint positive accepted counts are counts reachable
+by both models via whole score groups; they do not imply identical
+accepted IDs. Equal coverage is reported explicitly and a zero-answer
+policy has no conditional accuracy. Exit 0 is successful evaluation,
+not a claim that one model passes a performance target.
+
+In a pinned native multiclass Digits replay (scikit-learn 1.8.0,
+NumPy 2.3.5), two KNN models k=3 and k=9 use the same 540 held-out cases
+for each of five prespecified stratified splits. All-row accuracy
+favored k=3 in every split. At the **same** 0.9 confidence cutoff, k=9
+had higher conditional accuracy in every split but consistently
+answered fewer cases. For seed 11:
+
+| Policy | k=3 correct / answered | k=9 correct / answered |
+|---|---:|---:|
+| All 540 | 533/540 | 531/540 |
+| Confidence ≥0.9 | 516/519 | 445/445 |
+| At least 90% coverage (whole groups) | 516/519 | 490/490 |
+
+Across the five splits, 540 was the only common positive accepted count
+attainable by both models without splitting confidence groups. Thus
+higher conditional accuracy at the selected policy is not by itself
+evidence of higher accuracy at identical coverage. The native replay
+independently checks each accuracy with sklearn, and stores exact
+[observations](digits-coverage-observed.json).
+
+```sh
+OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python digits_coverage_replay.py
+python -m unittest test_coverage_receipt -v
+```
+
+This measures supplied correctness and confidence, not calibration,
+identity provenance, valid confidence scores, generalization or a
+recommendation to deploy an abstention policy. No external model calls.

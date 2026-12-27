@@ -1,0 +1,367 @@
+{
+  "cases": [
+    {
+      "report": {
+        "all_rows": {
+          "a": {
+            "accepted": 540,
+            "conditional_accuracy": "533/540",
+            "correct": 533,
+            "correct_per_all_rows": "533/540",
+            "coverage": "1",
+            "threshold": "2/3"
+          },
+          "b": {
+            "accepted": 540,
+            "conditional_accuracy": "59/60",
+            "correct": 531,
+            "correct_per_all_rows": "59/60",
+            "coverage": "1",
+            "threshold": "4/9"
+          },
+          "equal_coverage": true,
+          "higher_conditional_accuracy": "a"
+        },
+        "at_minimum_coverage": {
+          "a": {
+            "accepted": 519,
+            "conditional_accuracy": "172/173",
+            "correct": 516,
+            "correct_per_all_rows": "43/45",
+            "coverage": "173/180",
+            "threshold": "1"
+          },
+          "b": {
+            "accepted": 490,
+            "conditional_accuracy": "1",
+            "correct": 490,
+            "correct_per_all_rows": "49/54",
+            "coverage": "49/54",
+            "threshold": "8/9"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "fixed_confidence_threshold": {
+          "a": {
+            "accepted": 519,
+            "conditional_accuracy": "172/173",
+            "correct": 516,
+            "correct_per_all_rows": "43/45",
+            "coverage": "173/180",
+            "threshold": "9/10"
+          },
+          "b": {
+            "accepted": 445,
+            "conditional_accuracy": "1",
+            "correct": 445,
+            "correct_per_all_rows": "89/108",
+            "coverage": "89/108",
+            "threshold": "9/10"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "joint_positive_accepted_counts": [
+          540
+        ],
+        "minimum_coverage": "9/10",
+        "rows": 540,
+        "scope": "paired_predictions_whole_confidence_groups"
+      },
+      "seed": 11,
+      "test_ids_sha256": "f0faf4c6698c603b7d6e934b425f637dbd14946d9247ea2b7632c4bc71a2cfda"
+    },
+    {
+      "report": {
+        "all_rows": {
+          "a": {
+            "accepted": 540,
+            "conditional_accuracy": "533/540",
+            "correct": 533,
+            "correct_per_all_rows": "533/540",
+            "coverage": "1",
+            "threshold": "2/3"
+          },
+          "b": {
+            "accepted": 540,
+            "conditional_accuracy": "133/135",
+            "correct": 532,
+            "correct_per_all_rows": "133/135",
+            "coverage": "1",
+            "threshold": "4/9"
+          },
+          "equal_coverage": true,
+          "higher_conditional_accuracy": "a"
+        },
+        "at_minimum_coverage": {
+          "a": {
+            "accepted": 526,
+            "conditional_accuracy": "261/263",
+            "correct": 522,
+            "correct_per_all_rows": "29/30",
+            "coverage": "263/270",
+            "threshold": "1"
+          },
+          "b": {
+            "accepted": 502,
+            "conditional_accuracy": "250/251",
+            "correct": 500,
+            "correct_per_all_rows": "25/27",
+            "coverage": "251/270",
+            "threshold": "8/9"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "fixed_confidence_threshold": {
+          "a": {
+            "accepted": 526,
+            "conditional_accuracy": "261/263",
+            "correct": 522,
+            "correct_per_all_rows": "29/30",
+            "coverage": "263/270",
+            "threshold": "9/10"
+          },
+          "b": {
+            "accepted": 455,
+            "conditional_accuracy": "454/455",
+            "correct": 454,
+            "correct_per_all_rows": "227/270",
+            "coverage": "91/108",
+            "threshold": "9/10"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "joint_positive_accepted_counts": [
+          540
+        ],
+        "minimum_coverage": "9/10",
+        "rows": 540,
+        "scope": "paired_predictions_whole_confidence_groups"
+      },
+      "seed": 22,
+      "test_ids_sha256": "021c124baf6dbb2dd7acc84c5c18d6de543166a0caba638f091c7258cf2a9481"
+    },
+    {
+      "report": {
+        "all_rows": {
+          "a": {
+            "accepted": 540,
+            "conditional_accuracy": "89/90",
+            "correct": 534,
+            "correct_per_all_rows": "89/90",
+            "coverage": "1",
+            "threshold": "1/3"
+          },
+          "b": {
+            "accepted": 540,
+            "conditional_accuracy": "533/540",
+            "correct": 533,
+            "correct_per_all_rows": "533/540",
+            "coverage": "1",
+            "threshold": "1/3"
+          },
+          "equal_coverage": true,
+          "higher_conditional_accuracy": "a"
+        },
+        "at_minimum_coverage": {
+          "a": {
+            "accepted": 523,
+            "conditional_accuracy": "521/523",
+            "correct": 521,
+            "correct_per_all_rows": "521/540",
+            "coverage": "523/540",
+            "threshold": "1"
+          },
+          "b": {
+            "accepted": 489,
+            "conditional_accuracy": "488/489",
+            "correct": 488,
+            "correct_per_all_rows": "122/135",
+            "coverage": "163/180",
+            "threshold": "8/9"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "fixed_confidence_threshold": {
+          "a": {
+            "accepted": 523,
+            "conditional_accuracy": "521/523",
+            "correct": 521,
+            "correct_per_all_rows": "521/540",
+            "coverage": "523/540",
+            "threshold": "9/10"
+          },
+          "b": {
+            "accepted": 447,
+            "conditional_accuracy": "1",
+            "correct": 447,
+            "correct_per_all_rows": "149/180",
+            "coverage": "149/180",
+            "threshold": "9/10"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "joint_positive_accepted_counts": [
+          540
+        ],
+        "minimum_coverage": "9/10",
+        "rows": 540,
+        "scope": "paired_predictions_whole_confidence_groups"
+      },
+      "seed": 33,
+      "test_ids_sha256": "bb56ad2519955bcad041f1bfb006569e57ee1478b652d73ff9ade2d4107cf72d"
+    },
+    {
+      "report": {
+        "all_rows": {
+          "a": {
+            "accepted": 540,
+            "conditional_accuracy": "44/45",
+            "correct": 528,
+            "correct_per_all_rows": "44/45",
+            "coverage": "1",
+            "threshold": "1/3"
+          },
+          "b": {
+            "accepted": 540,
+            "conditional_accuracy": "527/540",
+            "correct": 527,
+            "correct_per_all_rows": "527/540",
+            "coverage": "1",
+            "threshold": "1/3"
+          },
+          "equal_coverage": true,
+          "higher_conditional_accuracy": "a"
+        },
+        "at_minimum_coverage": {
+          "a": {
+            "accepted": 521,
+            "conditional_accuracy": "518/521",
+            "correct": 518,
+            "correct_per_all_rows": "259/270",
+            "coverage": "521/540",
+            "threshold": "1"
+          },
+          "b": {
+            "accepted": 502,
+            "conditional_accuracy": "250/251",
+            "correct": 500,
+            "correct_per_all_rows": "25/27",
+            "coverage": "251/270",
+            "threshold": "8/9"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "fixed_confidence_threshold": {
+          "a": {
+            "accepted": 521,
+            "conditional_accuracy": "518/521",
+            "correct": 518,
+            "correct_per_all_rows": "259/270",
+            "coverage": "521/540",
+            "threshold": "9/10"
+          },
+          "b": {
+            "accepted": 452,
+            "conditional_accuracy": "225/226",
+            "correct": 450,
+            "correct_per_all_rows": "5/6",
+            "coverage": "113/135",
+            "threshold": "9/10"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "joint_positive_accepted_counts": [
+          540
+        ],
+        "minimum_coverage": "9/10",
+        "rows": 540,
+        "scope": "paired_predictions_whole_confidence_groups"
+      },
+      "seed": 44,
+      "test_ids_sha256": "67c53714d10c9d9b3d13150a8401514a813eea12f1ee33abe08245795e093b92"
+    },
+    {
+      "report": {
+        "all_rows": {
+          "a": {
+            "accepted": 540,
+            "conditional_accuracy": "59/60",
+            "correct": 531,
+            "correct_per_all_rows": "59/60",
+            "coverage": "1",
+            "threshold": "1/3"
+          },
+          "b": {
+            "accepted": 540,
+            "conditional_accuracy": "44/45",
+            "correct": 528,
+            "correct_per_all_rows": "44/45",
+            "coverage": "1",
+            "threshold": "1/3"
+          },
+          "equal_coverage": true,
+          "higher_conditional_accuracy": "a"
+        },
+        "at_minimum_coverage": {
+          "a": {
+            "accepted": 522,
+            "conditional_accuracy": "173/174",
+            "correct": 519,
+            "correct_per_all_rows": "173/180",
+            "coverage": "29/30",
+            "threshold": "1"
+          },
+          "b": {
+            "accepted": 504,
+            "conditional_accuracy": "251/252",
+            "correct": 502,
+            "correct_per_all_rows": "251/270",
+            "coverage": "14/15",
+            "threshold": "8/9"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "fixed_confidence_threshold": {
+          "a": {
+            "accepted": 522,
+            "conditional_accuracy": "173/174",
+            "correct": 519,
+            "correct_per_all_rows": "173/180",
+            "coverage": "29/30",
+            "threshold": "9/10"
+          },
+          "b": {
+            "accepted": 451,
+            "conditional_accuracy": "450/451",
+            "correct": 450,
+            "correct_per_all_rows": "5/6",
+            "coverage": "451/540",
+            "threshold": "9/10"
+          },
+          "equal_coverage": false,
+          "higher_conditional_accuracy": "b"
+        },
+        "joint_positive_accepted_counts": [
+          540
+        ],
+        "minimum_coverage": "9/10",
+        "rows": 540,
+        "scope": "paired_predictions_whole_confidence_groups"
+      },
+      "seed": 55,
+      "test_ids_sha256": "685f2932229bfdf823a4bab11f46f7d5ed99aaee7b9a1b385076f82c97169d0d"
+    }
+  ],
+  "fixed_threshold_conditional_reversals": 5,
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0"
+}
