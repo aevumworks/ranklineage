@@ -1273,3 +1273,27 @@ This is an exposure of the tie-breaking ambiguity, **not** permission to
 choose a label-informed ordering, a sampling confidence interval, or a
 new model ranking protocol. Use a fixed declared priority established
 without access to held-out labels if a deployment requires exact quota.
+
+**Independent optimality and attainability calibration.** A second
+[replay](digits_quota_milp_replay.py) encodes the same problem as binary
+mixed-integer linear optimization with SciPy 1.17.0 (HiGHS). Each model
+has a binary case-membership variable; scores above/below the quota boundary
+are fixed in/out, both sums equal 486, and one orientation of the shared
+prefix imposes pairwise membership inequalities on the intersection.
+Minimization and maximization are solved independently for both nested
+orientations. All 20 solves across the five real 540-row rosters report
+optimal integral solutions with zero reported gap; their extrema agree
+exactly with the standard-library dynamic program.
+
+The replay then constructs each of the 20 actual common priority
+permutations in memory, reruns native NumPy stable confidence ordering
+and scikit-learn accuracy, and confirms the selected membership and exact
+objective against the receipt. It emits only bounds and verification counts
+([observations](digits-quota-milp-observed.json)), not priority IDs or
+label-informed choices as an evaluation policy. The independent solver
+is an optional scientific calibration, not a runtime dependency of the
+receipt.
+
+```sh
+OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B digits_quota_milp_replay.py
+```

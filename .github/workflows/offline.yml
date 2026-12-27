@@ -68,3 +68,7 @@ jobs:
         run: |
           python -B digits_quota_tie_replay.py > observed-quota-tie.json
           python -c "import json; assert json.load(open('observed-quota-tie.json')) == json.load(open('digits-quota-tie-observed.json'))"
+      - name: Require independent integer optimization and native priority witnesses
+        run: |
+          python -B digits_quota_milp_replay.py > observed-quota-milp.json
+          python -c "import json; assert json.load(open('observed-quota-milp.json')) == json.load(open('digits-quota-milp-observed.json'))"

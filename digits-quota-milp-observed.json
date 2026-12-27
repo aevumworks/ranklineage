@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "dp_bounds": [
+        -3,
+        0
+      ],
+      "independent_milp_bounds": [
+        -3,
+        0
+      ],
+      "native_common_priority_witnesses_verified": 4,
+      "quota": 486,
+      "seed": 11
+    },
+    {
+      "dp_bounds": [
+        -3,
+        2
+      ],
+      "independent_milp_bounds": [
+        -3,
+        2
+      ],
+      "native_common_priority_witnesses_verified": 4,
+      "quota": 486,
+      "seed": 22
+    },
+    {
+      "dp_bounds": [
+        -2,
+        1
+      ],
+      "independent_milp_bounds": [
+        -2,
+        1
+      ],
+      "native_common_priority_witnesses_verified": 4,
+      "quota": 486,
+      "seed": 33
+    },
+    {
+      "dp_bounds": [
+        -1,
+        2
+      ],
+      "independent_milp_bounds": [
+        -1,
+        2
+      ],
+      "native_common_priority_witnesses_verified": 4,
+      "quota": 486,
+      "seed": 44
+    },
+    {
+      "dp_bounds": [
+        -2,
+        2
+      ],
+      "independent_milp_bounds": [
+        -2,
+        2
+      ],
+      "native_common_priority_witnesses_verified": 4,
+      "quota": 486,
+      "seed": 55
+    }
+  ],
+  "numpy": "2.3.5",
+  "rows_per_case": 540,
+  "scipy": "1.17.0",
+  "scope": "controlled public-dataset diagnostic only; no priority IDs emitted",
+  "sklearn": "1.8.0"
+}
