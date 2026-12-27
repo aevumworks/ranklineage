@@ -1297,3 +1297,56 @@ receipt.
 ```sh
 OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B digits_quota_milp_replay.py
 ```
+
+### Top-k accuracy can change with class tie priority
+
+[Shared-priority receipt](topk_priority_receipt.py) computes tight
+minimum and maximum top-k hit counts over all **one shared class
+priority** orders, rather than allow each ambiguous prediction to pick
+its favorite tie break. Scores are exact named probability columns;
+truth has exactly the same sample IDs. The stdlib subset DP supports
+2–12 classes, up to 10,000 rows and 1 <= k < class count. A state records
+the classes already assigned higher priority. When a true class is
+placed, whether its boundary tie includes it is now determined.
+The remaining classes can't change that decision. This counts every
+possible global priority effect with 2^C states and returns actual
+priority witnesses; no per-row arbitrary tie choice or model fit.
+
+```sh
+python -S -B topk_priority_receipt.py probabilities.json truth.json --k 2
+```
+
+The probability table schema is the same as the [named class column
+receipt](class_probability_receipt.py); truth is a JSON object mapping
+each sample ID to its original literal class label. The interval is
+descriptive sensitivity for this fixed score table, not uncertainty
+about future accuracy, not a recommendation to choose the best priority,
+and not a claim that native library tie handling is a bug.
+
+Native [scikit-learn 1.8.0 top-k metric](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.top_k_accuracy_score.html)
+on the built-in Digits dataset: fixed stratified 540-sample test,
+seed 42; 4-neighbor uniform classifier fitted once. Only class encoding
+and corresponding score columns change, with class identities retained.
+
+| k | Native high-index priority hits | Reverse encoding hits | Tight shared-order range | Loose rowwise bounds |
+|---:|---:|---:|---:|---:|
+| 1 | 533 | 532 | 530–535 | 530–535 |
+| 2 | 536 | 535 | 535–538 | 535–539 |
+| 3 | 538 | 536 | 536–540 | 536–540 |
+
+The top-2 upper bound of 539 is not achievable under any single
+priority over all ten classes (3,628,800 possible permutations).
+Both DP extremum witnesses are rerun through the actual sklearn
+metric and reproduce their exact counts. A three-class equal-score
+control with one truth per class has loose 0–3 hits but exactly one
+hit under any shared priority. The tests compare the DP with all
+permutations on 45 generated small tables and all valid k values.
+This helps evaluation owners report a fixed declared policy and
+understand why class re-encoding alone may change a metric.
+
+```sh
+python -B digits_topk_priority_replay.py
+python -S -B -m unittest test_topk_priority_receipt -v
+```
+
+[Recorded native results](digits-topk-priority-observed.json).
