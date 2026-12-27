@@ -74,3 +74,5 @@ jobs:
           python -c "import json; assert json.load(open('observed-quota-milp.json')) == json.load(open('digits-quota-milp-observed.json'))"
       - name: Require actual native top-k shared priority witnesses
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_topk_priority_receipt.TopKPriorityTests.test_native_digits_priority_witnesses'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require native paired top-k common priority witnesses
+        run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_paired_topk_priority_receipt.PairedTopKPriorityTests.test_native_fixed_grid_shared_witnesses'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"

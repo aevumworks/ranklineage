@@ -1350,3 +1350,51 @@ python -S -B -m unittest test_topk_priority_receipt -v
 ```
 
 [Recorded native results](digits-topk-priority-observed.json).
+
+### Compare two classifiers under the same class priority
+
+[Paired top-k receipt](paired_topk_priority_receipt.py) computes exact
+bounds for B-minus-A hits under a **single shared class priority**.
+Subtracting independent score extrema permits two incompatible tie
+policies and can falsely imply a ranking reversal. The subset DP
+uses signed contributions from both fixed score tables and returns
+two feasible common orders, each with both classifiers' hit counts.
+Probability/sample/class identities must match the same truth roster;
+column orders can differ because reconciliation is by named label.
+
+```sh
+python -S -B paired_topk_priority_receipt.py a.json b.json truth.json --k 2
+```
+
+We exhaustively report a fixed experiment grid on the previous Digits
+split: five uniform KNN fits (2,4,8,16,32 neighbors), all ten model pairs,
+k=1,2,3, 30 comparisons. No priority-based model selection or retraining.
+Eighteen comparisons admit strict reversals under the same policy;
+in 24/30, separate extrema give a wider interval; five of those would
+falsely imply a strict reversal that is impossible under a common policy.
+All 60 extremum witnesses were actually evaluated with both fixed
+score tables through sklearn's metric (120 invocations).
+
+| A/B neighbors, k | Separate extrema | Shared attainable B−A | Finding |
+|---|---:|---:|---|
+| 2/4, 1 | −3…+4 | −3…+4 | real reversal |
+| 4/8, 2 | −4…+2 | −2…+1 | real reversal, narrower |
+| 2/4, 2 | −2…+5 | +1…+3 | apparent reversal impossible |
+| 4/32, 3 | −3…+3 | −3…+3 | real reversal |
+
+For the final example, two actual common priorities yield respectively
+540 vs 537 and 536 vs 539 hits: both models' named scores stay fixed.
+This is sensitivity over class-policy choices, not a p-value or
+guidance to choose a priority after seeing test results. Declare the
+policy independently. The result is on this fixed dataset/grid,
+not a population claim. In a negative control with identical score
+tables, separate extrema permit −1…+1, but the shared difference is
+exactly zero for every priority. Tests also brute-force every shared
+permutation for 30 small generated tables and all valid k values.
+
+```sh
+python -B digits_paired_topk_replay.py
+python -S -B -m unittest test_paired_topk_priority_receipt -v
+```
+
+[All 30 native comparison records](digits-paired-topk-observed.json).
