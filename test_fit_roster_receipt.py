@@ -55,3 +55,34 @@ class FitRosterTests(unittest.TestCase):
         for c in result["cases"]:
             self.assertTrue(c["variants"]["train_only"]["fit_receipt"]["matched"])
             self.assertFalse(c["variants"]["global_feature_fit"]["fit_receipt"]["matched"])
+
+    def test_fold_labels_and_missing_fold_are_independent(self):
+        from fit_roster_receipt import review_folds
+        approved={"folds":[{"fold":"a","train_ids":["x"],"test_ids":["y"],"stages":["fit"]},
+                           {"fold":"b","train_ids":["y"],"test_ids":["x"],"stages":["fit"]}]}
+        observed={"folds":[{"fold":"a","stages":[{"stage":"fit","fit_ids":["x"]}]},
+                           {"fold":"b","stages":[{"stage":"fit","fit_ids":["y"]}]}]}
+        self.assertTrue(review_folds(approved,observed)["matched"])
+        swapped=copy.deepcopy(observed);swapped["folds"][0]["fold"]="b";swapped["folds"][1]["fold"]="a"
+        self.assertFalse(review_folds(approved,swapped)["matched"])
+        self.assertFalse(review_folds(approved,{"folds":[observed["folds"][0]]})["matched"])
+        with self.assertRaises(ValueError):review_folds(approved,{"folds":[observed["folds"][0]]*2})
+
+    def test_native_crossval_pipeline_fit_rosters(self):
+        try:
+            import sklearn,numpy,pandas
+        except ImportError:
+            self.skipTest("native sklearn and pandas replay dependencies")
+        if (sklearn.__version__,numpy.__version__,pandas.__version__)!=("1.8.0","2.3.5","2.2.3"):
+            self.skipTest("pinned scientific package versions")
+        from crossval_fit_replay import replay
+        result=replay()
+        self.assertEqual(result,json.loads((ROOT/"crossval-fit-observed.json").read_text(encoding="utf8")))
+        self.assertTrue(all(f["prediction_changes"]==0 and f["returned_cv_accuracy_matches"] for f in result["folds"]))
+        self.assertTrue(result["receipts"]["actual_pipeline"]["matched"])
+        self.assertFalse(result["receipts"]["equal_count_contamination"]["matched"])
+        self.assertFalse(result["receipts"]["swapped_fold_identity"]["matched"])
+        for f in result["receipts"]["equal_count_contamination"]["folds"]:
+            scale=next(s for s in f["stages"] if s["stage"]=="scale")
+            self.assertEqual(scale["fit_rows"],f["approved_train_rows"])
+            self.assertEqual(scale["heldout_fit_rows"],10)

@@ -64,10 +64,36 @@ def review(approved,observed):
             "unexpected_stages":extra,"stages":rows}
 
 
+def review_folds(approved, observed):
+    """Fold identity is part of the declaration; the same row may train other folds."""
+    def mapped(doc, fields):
+        if not isinstance(doc,dict) or set(doc)!={"folds"} or not isinstance(doc["folds"],list) or len(doc["folds"])>64:
+            raise ValueError("fold inventory shape")
+        out={}
+        for row in doc["folds"]:
+            if not isinstance(row,dict) or set(row)!={"fold",*fields}:
+                raise ValueError("fold record shape")
+            fold=name(row["fold"])
+            if fold in out:raise ValueError("duplicate fold identity")
+            out[fold]={key:row[key] for key in fields}
+        return out
+    want=mapped(approved,("train_ids","test_ids","stages"))
+    actual=mapped(observed,("stages",))
+    if not want:raise ValueError("empty approved folds")
+    results=[]
+    for fold,contract in want.items():
+        report=review(contract,actual.get(fold,{"stages":[]}))
+        results.append({"fold":fold,"present":fold in actual,**report})
+    extra=len(actual.keys()-want.keys())
+    return {"matched":not extra and all(x["matched"] and x["present"] for x in results),
+            "approved_folds":len(want),"unexpected_folds":extra,"folds":results}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)
+    p.add_argument("--folds",action="store_true",help="verify independently approved fold-specific stage rosters")
     a=p.parse_args()
-    try:r=review(load(a.approved),load(a.observed))
+    try:r=(review_folds if a.folds else review)(load(a.approved),load(a.observed))
     except (OSError,ValueError,TypeError,RecursionError):
         p.exit(2,"fit roster evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matched"])

@@ -888,6 +888,18 @@ python -S -B fit_roster_receipt.py fit-evidence/approved.json fit-evidence/globa
 
 The last command intentionally exits 1. [All ten recorded observations](preprocessing-fit-observed.json) include exact prediction digests, stage counts and both model winners. The exported row IDs refer only to the public bundled Digits fixture. A declared roster is evidence to check, not proof of undisclosed operations.
 
+**Equal fit counts and even identical predictions do not establish a clean cross-validation fold.** The same receipt now supports an explicit fold inventory:
+
+```sh
+OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B crossval_fit_replay.py --export cv-evidence
+python -S -B fit_roster_receipt.py --folds cv-evidence/approved.json cv-evidence/actual_pipeline.json
+python -S -B fit_roster_receipt.py --folds cv-evidence/approved.json cv-evidence/equal_count_contamination.json
+```
+
+The approved and observed JSON each contain a `folds` list. Add a unique `fold` string to each single-fold object described above; each fold is separately checked against its own train/test split and fitted stages. Missing, unexpected or swapped fold labels fail even when row IDs appear in other folds' legitimate train split.
+
+Actual sklearn 1.8.0 `cross_validate(Pipeline(...), return_estimator=True, return_indices=True)` on bundled Digits (five fixed stratified folds, seed 11, StandardScaler and kNN3) produces five cloned fit traces. Independently precomputed split indices match returned indices. The deliberate alternative replaces ten approved training feature rows with ten held-out feature rows **only in scaler fitting**, preserving the exact sample count seen by the fitted scaler; the classifier still uses the original training roster. All five folds have identical per-row predictions, scores and sample counts in this control (1,797 held-out predictions total), yet every contaminated scaler roster is rejected. Correct pipeline traces match, and cyclically reassigned fold identities are also rejected. [Frozen native observations](crossval-fit-observed.json) retain prediction digests, exact counts and per-fold receipt verdicts. This does not assume unseen leakage is discoverable, nor imply that every leakage changes accuracy.
+
 ### Selecting a threshold on test labels changes the comparison
 
 For declared disjoint calibration and held-out binary score files,
