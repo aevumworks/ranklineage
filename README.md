@@ -868,6 +868,26 @@ detect semantic/near duplicates, validate provenance, compare targets, or
 decide whether overlap is justified. Review chosen columns before interpreting
 the result.
 
+### The estimator can use training rows only while preprocessing leaks held-out features
+
+Scikit-learn's [data leakage guidance](https://scikit-learn.org/stable/common_pitfalls.html) requires learned preprocessing to fit training data only. This is a separate boundary from overlapping training/test records and test-selected thresholds. A bounded read-only fit-roster receipt checks independently approved train/test row IDs against a captured roster for every named fitted stage:
+
+```sh
+python -S -B fit_roster_receipt.py approved.json observed.json
+```
+
+The approved object has `train_ids`, `test_ids`, and `stages` arrays of unique literal strings. The observed object has a `stages` array of objects containing `stage` and `fit_ids`. One exact train-membership fit is required per declared stage under this closed full-fit contract. No order, multiplicity, unseen calls, partial-fit, cross-validation or authenticity of a supplied trace is inferred; missing or extra named stages and held-out membership do not match. Exit 0 means all provided declared rosters match, 1 mismatch, 2 unavailable. Output contains counts rather than row IDs.
+
+The actual [native replay](preprocessing_fit_replay.py) instruments fitted scaler and kNN calls using retained pandas row indices. Five fixed splits each on sklearn's bundled Digits and Wine; the approved train/test and estimator model fits remain identical in membership. Only StandardScaler's fit roster changes from training rows to all feature rows (no held-out labels used). With scikit-learn 1.8.0, numpy 2.3.5 and pandas 2.2.3, held-out accuracy changes in both directions: Digits seed 11, k=1/k=9 counts **525/526 → 527/524** (540 held-out rows), a strict winner reversal; Wine seed 55 changes from 51/52 to 51/51 (54 rows). The other eight split winners remain unchanged. All ten global-fit stage rosters correctly fail the independent membership receipt even when scores or winners do not change. This is a bounded demonstration of known leakage, not a new algorithm, performance improvement, or estimate of general inflation.
+
+```sh
+OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B preprocessing_fit_replay.py --export fit-evidence
+python -S -B fit_roster_receipt.py fit-evidence/approved.json fit-evidence/train_only.json
+python -S -B fit_roster_receipt.py fit-evidence/approved.json fit-evidence/global_feature_fit.json
+```
+
+The last command intentionally exits 1. [All ten recorded observations](preprocessing-fit-observed.json) include exact prediction digests, stage counts and both model winners. The exported row IDs refer only to the public bundled Digits fixture. A declared roster is evidence to check, not proof of undisclosed operations.
+
 ### Selecting a threshold on test labels changes the comparison
 
 For declared disjoint calibration and held-out binary score files,

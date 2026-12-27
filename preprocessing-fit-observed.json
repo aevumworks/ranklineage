@@ -1,0 +1,1007 @@
+{
+  "cases": [
+    {
+      "dataset": "digits",
+      "seed": 11,
+      "test_ids_sha256": "33372b812999f29aefa5adcf6097e1755c6f5e604f35e4818f22f38ca163f993",
+      "test_rows": 540,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 527,
+            "9": 524
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1797,
+                "heldout_fit_rows": 540,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 540
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "63e878599c29c2a2c4f04ef17346a8b2c3f71e7e428005493700abf0d0726351",
+            "9": "f73c4a74d3051a08b46460e59025a96d166d49b9c899fdc95ff9d81a33b5d0a8"
+          },
+          "winner": "1"
+        },
+        "train_only": {
+          "correct": {
+            "1": 525,
+            "9": 526
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "73e97835579d4445cb9b799addfc820d594fcb709d4108152f543e11654b0680",
+            "9": "db402523c0b66dd6827fcf475e5067d46df8821557dd3ca22a68d8341e89e14b"
+          },
+          "winner": "9"
+        }
+      }
+    },
+    {
+      "dataset": "digits",
+      "seed": 22,
+      "test_ids_sha256": "6ffb4369be8150c6c496a770d23119bf7c0715759709ca1a429b247e802d0592",
+      "test_rows": 540,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 527,
+            "9": 526
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1797,
+                "heldout_fit_rows": 540,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 540
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "553dffca8b9f67ab4831d48509116ba87bc735f3dabe1436d1f65f3de66a2dc6",
+            "9": "7f72f72741e9bfe5341c9946c07d6d629141f5d140d174c7196ef59a0922466f"
+          },
+          "winner": "1"
+        },
+        "train_only": {
+          "correct": {
+            "1": 528,
+            "9": 526
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "683fe693afb712516c55ec1ae10004815062f85e623ea5e8515defcf04acc5ad",
+            "9": "7f72f72741e9bfe5341c9946c07d6d629141f5d140d174c7196ef59a0922466f"
+          },
+          "winner": "1"
+        }
+      }
+    },
+    {
+      "dataset": "digits",
+      "seed": 33,
+      "test_ids_sha256": "f298bc809a4b2f5dab53df3f85951acdfb74f4d4c3cdfde2f064e85a6badd32e",
+      "test_rows": 540,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 530,
+            "9": 527
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1797,
+                "heldout_fit_rows": 540,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 540
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "3bbfddb4c6db3cbacdcb437b3f1c86cfc92b4cc3a3d31928a120d2918ec0dee5",
+            "9": "6441beeb45c81e27331a6de4a4bf659828e766b45bcfc753eefda8d98f3e5bd7"
+          },
+          "winner": "1"
+        },
+        "train_only": {
+          "correct": {
+            "1": 530,
+            "9": 527
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "c4b26f6e605d016b7bbea6c2cff728c91c680f76fbd377609b34a7fe38b7b783",
+            "9": "6441beeb45c81e27331a6de4a4bf659828e766b45bcfc753eefda8d98f3e5bd7"
+          },
+          "winner": "1"
+        }
+      }
+    },
+    {
+      "dataset": "digits",
+      "seed": 44,
+      "test_ids_sha256": "e1e34f53d6609c8553aabb880c80cda893712de992f359c9b1ecca769a5eb6e7",
+      "test_rows": 540,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 524,
+            "9": 522
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1797,
+                "heldout_fit_rows": 540,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 540
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "855e366e5fbb0df35c3a8cfb0768a61442b91eee06ac3232a2a625962e9312c3",
+            "9": "2528d585877ddf0878fbfe1afcc3972647a4220f21f137f6cc2f853d20f91b32"
+          },
+          "winner": "1"
+        },
+        "train_only": {
+          "correct": {
+            "1": 522,
+            "9": 521
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "fc37baf7798918219477d7e31a65b505bd54d9f352879c41c44f8caaa2b52745",
+            "9": "6cf29d414e9c38acd8f342df08cbb7e79cac1f567bda133f90912a062b256909"
+          },
+          "winner": "1"
+        }
+      }
+    },
+    {
+      "dataset": "digits",
+      "seed": 55,
+      "test_ids_sha256": "7b33cd58d8197933139b54ea00d6fc36fbf3d1109156eab74261fe4f6058d67c",
+      "test_rows": 540,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 522,
+            "9": 526
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1797,
+                "heldout_fit_rows": 540,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 540
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "19133c81e3021d96470158ce0a08744e60f6cc45c4e8d87a012a48cd7d004095",
+            "9": "a0cdb8cbf91b35dfd6e66ab709aca65a0f722c84f8b0e978ba532be5cd07e528"
+          },
+          "winner": "9"
+        },
+        "train_only": {
+          "correct": {
+            "1": 522,
+            "9": 526
+          },
+          "fit_receipt": {
+            "approved_test_rows": 540,
+            "approved_train_rows": 1257,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 1257,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "27fff00ece751818b584e26fe3a52ce9e33877cfe7475d5f81d83fb06d162396",
+            "9": "a0cdb8cbf91b35dfd6e66ab709aca65a0f722c84f8b0e978ba532be5cd07e528"
+          },
+          "winner": "9"
+        }
+      }
+    },
+    {
+      "dataset": "wine",
+      "seed": 11,
+      "test_ids_sha256": "a8f02512e55e40a17209ac828b9a962db0841cfaf6faba481ac524b2a1cba414",
+      "test_rows": 54,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 53,
+            "9": 52
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 178,
+                "heldout_fit_rows": 54,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 54
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "e5f237bd88191b79d11de189ae4004780892489ea8235df1b1860be31ebb0f17",
+            "9": "032d0b32a7488363d392a4cd5e746f9cb2c3168a1333a1a947584bca94e79007"
+          },
+          "winner": "1"
+        },
+        "train_only": {
+          "correct": {
+            "1": 53,
+            "9": 52
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "e5f237bd88191b79d11de189ae4004780892489ea8235df1b1860be31ebb0f17",
+            "9": "032d0b32a7488363d392a4cd5e746f9cb2c3168a1333a1a947584bca94e79007"
+          },
+          "winner": "1"
+        }
+      }
+    },
+    {
+      "dataset": "wine",
+      "seed": 22,
+      "test_ids_sha256": "4993d60992e3fe50653c4f019a1b6afee2055868c8f32456d5c7c7f9858a4f68",
+      "test_rows": 54,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 51,
+            "9": 52
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 178,
+                "heldout_fit_rows": 54,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 54
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "157006ca7a7732fcea746119c3a5a3337f3a1da6456b6ebe98070f0712b4beb9",
+            "9": "12cf7714014536be73c19a95a73e321b9d3f444b3a3d7db296481d2873f80184"
+          },
+          "winner": "9"
+        },
+        "train_only": {
+          "correct": {
+            "1": 51,
+            "9": 52
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "157006ca7a7732fcea746119c3a5a3337f3a1da6456b6ebe98070f0712b4beb9",
+            "9": "12cf7714014536be73c19a95a73e321b9d3f444b3a3d7db296481d2873f80184"
+          },
+          "winner": "9"
+        }
+      }
+    },
+    {
+      "dataset": "wine",
+      "seed": 33,
+      "test_ids_sha256": "b4bd848b95d9a354ffee2fbabf4ff08dd0e6d52d07f81c0683a4211acf96629e",
+      "test_rows": 54,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 54,
+            "9": 54
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 178,
+                "heldout_fit_rows": 54,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 54
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "12750e3786cc5502eba563f053455a19a4430b29a286b95d7f937c0492b4dbf4",
+            "9": "12750e3786cc5502eba563f053455a19a4430b29a286b95d7f937c0492b4dbf4"
+          },
+          "winner": "tie"
+        },
+        "train_only": {
+          "correct": {
+            "1": 54,
+            "9": 54
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "12750e3786cc5502eba563f053455a19a4430b29a286b95d7f937c0492b4dbf4",
+            "9": "12750e3786cc5502eba563f053455a19a4430b29a286b95d7f937c0492b4dbf4"
+          },
+          "winner": "tie"
+        }
+      }
+    },
+    {
+      "dataset": "wine",
+      "seed": 44,
+      "test_ids_sha256": "63abb37e84d7dd82164b7a2dc2a88b3e74737c5892c2a5ba204f6c7dd134fa08",
+      "test_rows": 54,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 51,
+            "9": 53
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 178,
+                "heldout_fit_rows": 54,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 54
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "a6f442bc2c5d43d5590738f3ac772d14673b3e7afe10445a92b2a2c70e999fdf",
+            "9": "52b6dd82a4523609c7135fbe51d9a971b401981b4d9aac00f082cd9a173d3f62"
+          },
+          "winner": "9"
+        },
+        "train_only": {
+          "correct": {
+            "1": 51,
+            "9": 52
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "a6f442bc2c5d43d5590738f3ac772d14673b3e7afe10445a92b2a2c70e999fdf",
+            "9": "4c0a3e173ef109e5938e8638d4c19334c6b7ebaff58ee1917d2ed07495737ce7"
+          },
+          "winner": "9"
+        }
+      }
+    },
+    {
+      "dataset": "wine",
+      "seed": 55,
+      "test_ids_sha256": "a2f136424245920af59cf8a58a7637d32ad7c9cf6adb0b1110b34a691a01923c",
+      "test_rows": 54,
+      "variants": {
+        "global_feature_fit": {
+          "correct": {
+            "1": 51,
+            "9": 51
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": false,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 178,
+                "heldout_fit_rows": 54,
+                "matched": false,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 54
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "c4970a23d7ae69b97c06535468dcac99fb5f7d3a58c0c280c3c3099e6f1b531c",
+            "9": "f46ecb1b53f33bb9d78f4f14cd60117c065badf6c7a24c4f10b01c8b9f3eeb23"
+          },
+          "winner": "tie"
+        },
+        "train_only": {
+          "correct": {
+            "1": 51,
+            "9": 52
+          },
+          "fit_receipt": {
+            "approved_test_rows": 54,
+            "approved_train_rows": 124,
+            "matched": true,
+            "stages": [
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_1",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "knn_9",
+                "unexpected_rows": 0
+              },
+              {
+                "fit_rows": 124,
+                "heldout_fit_rows": 0,
+                "matched": true,
+                "missing_train_rows": 0,
+                "present": true,
+                "stage": "standardize",
+                "unexpected_rows": 0
+              }
+            ],
+            "unexpected_stages": 0
+          },
+          "prediction_sha256": {
+            "1": "c4970a23d7ae69b97c06535468dcac99fb5f7d3a58c0c280c3c3099e6f1b531c",
+            "9": "6eb2746a0766cfb8e2a8d8b77d91b4a7b9b78eee96a451cac07cf785c85a982c"
+          },
+          "winner": "9"
+        }
+      }
+    }
+  ],
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0"
+}
