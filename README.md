@@ -1398,3 +1398,42 @@ python -S -B -m unittest test_paired_topk_priority_receipt -v
 ```
 
 [All 30 native comparison records](digits-paired-topk-observed.json).
+
+### Recompute the full real comparison grid without installing sklearn
+
+From a source checkout, Python 3.10+ is enough:
+
+```sh
+python -S -B try_paired_topk_priority.py
+```
+
+This is not a synthetic benchmark: the included 66,353-byte
+[integer vote fixture](digits-topk-votes.json) records the five
+actual Digits classifier score tables for the same 540 test samples,
+with original sample IDs, class labels and truth. Division by the
+neighbor count reconstructs the exact probabilities losslessly
+(the native exporter verifies that property). The fixture is pinned
+by SHA-256:
+`c7cca45b821fa832593aac85b0ca4dec3fa4343aa4a496398d59083bdddb57d9`.
+
+The independent stdlib command recomputes all 30 shared-priority
+bounds and witnesses and compares them with the previous real
+native records: 18 true strict reversals, five apparent reversals
+under incompatible priorities, 24 tighter common-policy intervals.
+Use `--json` to inspect all 30 recomputed results.
+No model fits, native metric invocations, or network calls occur
+in this trial. It does not revalidate the training data or classifier
+implementation. To reproduce the original forecasts, install the
+pinned native dependencies listed in CI and run:
+
+```sh
+python -B export_digits_topk_votes.py
+python -B digits_paired_topk_replay.py
+```
+
+The native exporter uses the built-in public sklearn Digits dataset,
+2, 4, 8, 16 and 32-neighbor uniform KNN fits, the fixed seed-42 stratified split, and no external
+data. No raw image features are included in the score fixture.
+The native CI checks a fresh export against the frozen vote tables
+as well as rerunning the actual shared-priority extrema through
+sklearn's metric. The offline CI checks the one-command replay.

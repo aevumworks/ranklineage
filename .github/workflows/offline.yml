@@ -76,3 +76,5 @@ jobs:
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_topk_priority_receipt.TopKPriorityTests.test_native_digits_priority_witnesses'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require native paired top-k common priority witnesses
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_paired_topk_priority_receipt.PairedTopKPriorityTests.test_native_fixed_grid_shared_witnesses'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require fresh exact native vote export
+        run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_try_paired_topk_priority.TopKTrialTests.test_native_vote_export_exact'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
