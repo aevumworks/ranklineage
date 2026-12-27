@@ -80,3 +80,55 @@ observed labels using zero for undefined class F1. It reports absent
 fixed labels, outside predictions, exact ties and reversals. It does
 not select an evaluation policy, validate data provenance, or infer
 missing predictions.
+
+## Does the observed winner reversal survive a small change in the test cohort?
+
+For the previously identified 4/8 cohort, the exact leave-one/two-out
+sensitivity study reruns the two model predictions without retraining.
+Both the test index hash and the KNN-3/logistic prediction hashes match
+the preceding study. The cohort has 106 distinct rows and seven
+distinct joint (truth, KNN prediction, logistic prediction) patterns.
+
+The same paired row IDs are removed under both policies. Exact group
+multiplicities count every distinct row subset once: deleting two
+members of the same group has **n choose 2** possibilities; deleting
+one each from groups of sizes n and m has **n × m** possibilities.
+For each remaining grouped pattern, exact rational scores are checked
+against native scikit-learn on explicitly expanded rows (128 score
+checks including the full baseline).
+
+| Exact omission | Paired subsets | Fixed KNN wins, observed logistic wins |
+| --- | ---: | ---: |
+| None | 1 | 1 |
+| One | 106 | 103 (97.17%) |
+| Two | 5,565 | 5,254 (94.41%) |
+
+In all other one-row omissions the two policies agree on a winner.
+In the two-row cases, 309 produce the same strict winner, one ties
+under both policies, and one ties under fixed while logistic wins under
+observed. No opposite strict reversal appears in these tested subsets.
+
+This is a descriptive deterministic omission sensitivity result for
+one **post-hoc identified** cohort and one pair of fixed models. It is
+not an independent validation split, null-hypothesis significance test,
+confidence interval or estimate of real deployment behavior.
+
+```sh
+python digits_macro_omission_replay.py
+python -m unittest test_macro_roster_omission -v
+```
+
+The [actual observed JSON](digits-macro-omission-observed.json) records
+the exact paired counts and fingerprints. Apply the same grouped
+calculation to your own aligned JSON rows with an explicit selected
+truth roster and two model names:
+
+```sh
+python macro_roster_omission.py pairs.json --label 0 --label 1 --model-a a --model-b b
+```
+
+The report names the two models as switches a/b, preserves ties and
+reports both policy winners. It accepts 3–10,000 selected rows with
+at most 100 joint prediction groups, refuses unaligned rows and
+never reassigns predictions. It counts all paired one- and two-row
+omissions, not arbitrary resampling or probability intervals.

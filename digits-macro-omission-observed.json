@@ -1,0 +1,129 @@
+{
+  "baseline": {
+    "fixed": "a",
+    "observed": "b"
+  },
+  "cases": [
+    {
+      "baseline_pair_retained": 103,
+      "distinct_outcome_patterns": 7,
+      "omitted_rows": 1,
+      "paired_row_subsets": 106,
+      "strict_policy_reversals": 103,
+      "winner_pairs": [
+        {
+          "count": 1,
+          "fixed": "a",
+          "observed": "a"
+        },
+        {
+          "count": 103,
+          "fixed": "a",
+          "observed": "b"
+        },
+        {
+          "count": 2,
+          "fixed": "b",
+          "observed": "b"
+        }
+      ]
+    },
+    {
+      "baseline_pair_retained": 5254,
+      "distinct_outcome_patterns": 24,
+      "omitted_rows": 2,
+      "paired_row_subsets": 5565,
+      "strict_policy_reversals": 5254,
+      "winner_pairs": [
+        {
+          "count": 104,
+          "fixed": "a",
+          "observed": "a"
+        },
+        {
+          "count": 5254,
+          "fixed": "a",
+          "observed": "b"
+        },
+        {
+          "count": 205,
+          "fixed": "b",
+          "observed": "b"
+        },
+        {
+          "count": 1,
+          "fixed": "tie",
+          "observed": "b"
+        },
+        {
+          "count": 1,
+          "fixed": "tie",
+          "observed": "tie"
+        }
+      ]
+    }
+  ],
+  "cohort_rows": 106,
+  "joint_groups": [
+    {
+      "knn3": "4",
+      "logistic": "4",
+      "rows": 53,
+      "truth": "4"
+    },
+    {
+      "knn3": "4",
+      "logistic": "8",
+      "rows": 1,
+      "truth": "4"
+    },
+    {
+      "knn3": "1",
+      "logistic": "1",
+      "rows": 2,
+      "truth": "8"
+    },
+    {
+      "knn3": "1",
+      "logistic": "8",
+      "rows": 1,
+      "truth": "8"
+    },
+    {
+      "knn3": "6",
+      "logistic": "8",
+      "rows": 1,
+      "truth": "8"
+    },
+    {
+      "knn3": "8",
+      "logistic": "1",
+      "rows": 1,
+      "truth": "8"
+    },
+    {
+      "knn3": "8",
+      "logistic": "8",
+      "rows": 47,
+      "truth": "8"
+    }
+  ],
+  "joint_outcome_groups": 7,
+  "models": {
+    "a": "knn3",
+    "b": "logistic"
+  },
+  "native_score_checks": 128,
+  "numpy": "2.3.5",
+  "prediction_sha256": {
+    "knn3": "454febafe0ce679e700c81969c4d341f180d51ca13b8d2f33c2c9c1d76e6d3ce",
+    "logistic": "a3c21a69a6ef6c6d0de0b57c028fd491628cc3c9dadd7f99685975ec184d81a9"
+  },
+  "scope": "exact_paired_row_omission_macro_f1_zero_division_0",
+  "selected_labels": [
+    "4",
+    "8"
+  ],
+  "sklearn": "1.8.0",
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922"
+}

@@ -1138,3 +1138,10 @@ Actual fixed Digits predictions yield 42 strict reversals across 945
 model-pair comparisons, with one changed winner. All 630 scores match
 native scikit-learn. The four-row counterexample and offline CLI make
 the denominator choice directly inspectable.
+
+
+The [paired omission sensitivity](DIGITS-MACRO-ROSTER.md#does-the-observed-winner-reversal-survive-a-small-change-in-the-test-cohort)
+counts all 106 one-row and 5,565 two-row removals from the specific
+4/8 cohort: the original strict winner reversal remains in 103 and
+5,254 respectively. It preserves the same omissions across models and
+policies and is descriptive, not a statistical significance test.
