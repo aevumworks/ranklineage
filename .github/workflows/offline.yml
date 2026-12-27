@@ -64,3 +64,7 @@ jobs:
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_macro_roster_receipt.MacroRosterTests.test_native_digits_macro_roster'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require actual paired macro-F1 omission replay
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_macro_roster_omission.MacroOmissionTests.test_native_macro_omission'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require actual fixed-quota shared-priority replay
+        run: |
+          python -B digits_quota_tie_replay.py > observed-quota-tie.json
+          python -c "import json; assert json.load(open('observed-quota-tie.json')) == json.load(open('digits-quota-tie-observed.json'))"

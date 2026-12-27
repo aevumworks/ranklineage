@@ -1177,3 +1177,48 @@ counts all 106 one-row and 5,565 two-row removals from the specific
 4/8 cohort: the original strict winner reversal remains in 103 and
 5,254 respectively. It preserves the same omissions across models and
 policies and is descriptive, not a statistical significance test.
+
+### A fixed accepted quota can flip a rank when confidence ties are split
+
+A user may demand exactly 90% coverage rather than an attainable whole
+confidence group. [Quota tie receipt](quota_tie_receipt.py) evaluates the
+exact conditional correctness bounds for each model independently. If an
+explicit full shared priority permutation is supplied, it also evaluates
+the actually selected rows without revealing their IDs.
+
+```sh
+python -S -B quota_tie_receipt.py paired.json --quota 486 --tie-order priority.json
+```
+
+The input rows use the same paired schema as [coverage_receipt.py](coverage_receipt.py);
+priority.json is a JSON array containing each paired ID exactly once in
+most-preferred-first order. Without priority, the receipt retains the minimum
+and maximum correct count per model under independent boundary choices. The
+difference interval is conservative for a common priority: it does **not**
+assert two opposing extremes can be attained jointly. A confidence group
+must not be split using correctness labels; the extrema are diagnostic
+math, not a selection policy.
+
+A real pinned Digits replay (scikit-learn 1.8.0/NumPy 2.3.5) keeps the earlier
+five 540-row held-out rosters and KNN k=3/k=9 votes fixed, then applies the same
+34 label-blind priority permutations to both models (ascending/descending IDs
+and pseudorandom seeds 0–31), using descending confidence, stable tie ordering.
+At exactly 486 accepted rows in split seed 33, the observed A-minus-B correct
+count spans -1 to +1 while all predictions, truth, scores and coverage remain
+unchanged; independent extrema span -2 to +1. Across every quota 1–540,
+strict opposing winners occur in 17, 176, 36, 389 and 136 quotas across those
+five seeds. This is an exploratory finite sensitivity scan, not a probability
+that a model will win or a suggestion to optimize priority after seeing labels.
+All 170 actual 90%-quota comparisons agree with independent native accuracy
+and cumulative ordering.
+
+```sh
+OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B digits_quota_tie_replay.py
+python -B -m unittest test_quota_tie_receipt
+```
+
+[Recorded native results](digits-quota-tie-observed.json) include priority
+digests, extreme observed examples and independent bounds. Exhaustive small
+roster tests show that independent extrema can overstate attainable shared
+rank changes. No inference, calibration, label validity, or confidence
+interval is asserted.
