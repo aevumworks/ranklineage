@@ -48,10 +48,12 @@ def replay():
             bounds=r["independent_gap_correct_bounds"]
             assert bounds[0]<=int(gaps[i,j])<=bounds[1]
             controls.append(r)
+        exact=compare(rows,j+1,shared_exact=True)["exact_common_priority"]
+        assert exact["gap_correct_bounds"][0]<=int(gaps[:,j].min())<=int(gaps[:,j].max())<=exact["gap_correct_bounds"][1]
         results.append({"seed":seed,"test_ids_sha256":hashlib.sha256(json.dumps(te.tolist()).encode()).hexdigest(),
             "strict_reversal_quota_count":len(opposite),"scanned_quotas":len(te),"priority_count":len(orders),
             "fixed_quota":j+1,"observed_gap_correct":[int(gaps[:,j].min()),int(gaps[:,j].max())],
-            "independent_gap_correct_bounds":controls[0]["independent_gap_correct_bounds"],
+            "independent_gap_correct_bounds":controls[0]["independent_gap_correct_bounds"],"exact_common_priority":exact,
             "minimum_priority_index":int(gaps[:,j].argmin()),"maximum_priority_index":int(gaps[:,j].argmax()),
             "min_example":controls[int(gaps[:,j].argmin())],"max_example":controls[int(gaps[:,j].argmax())]})
     return {"sklearn":sklearn.__version__,"numpy":np.__version__,"cases":results,

@@ -1,6 +1,15 @@
 {
   "cases": [
     {
+      "exact_common_priority": {
+        "gap_correct_bounds": [
+          -3,
+          0
+        ],
+        "intersection_count": 43,
+        "opposite_strict_winners_attainable": false,
+        "strict_winner_for_every_common_priority": null
+      },
       "fixed_quota": 486,
       "independent_gap_correct_bounds": [
         -3,
@@ -103,6 +112,15 @@
       "test_ids_sha256": "f0faf4c6698c603b7d6e934b425f637dbd14946d9247ea2b7632c4bc71a2cfda"
     },
     {
+      "exact_common_priority": {
+        "gap_correct_bounds": [
+          -3,
+          2
+        ],
+        "intersection_count": 44,
+        "opposite_strict_winners_attainable": true,
+        "strict_winner_for_every_common_priority": null
+      },
       "fixed_quota": 486,
       "independent_gap_correct_bounds": [
         -3,
@@ -205,6 +223,15 @@
       "test_ids_sha256": "021c124baf6dbb2dd7acc84c5c18d6de543166a0caba638f091c7258cf2a9481"
     },
     {
+      "exact_common_priority": {
+        "gap_correct_bounds": [
+          -2,
+          1
+        ],
+        "intersection_count": 41,
+        "opposite_strict_winners_attainable": true,
+        "strict_winner_for_every_common_priority": null
+      },
       "fixed_quota": 486,
       "independent_gap_correct_bounds": [
         -2,
@@ -307,6 +334,15 @@
       "test_ids_sha256": "bb56ad2519955bcad041f1bfb006569e57ee1478b652d73ff9ade2d4107cf72d"
     },
     {
+      "exact_common_priority": {
+        "gap_correct_bounds": [
+          -1,
+          2
+        ],
+        "intersection_count": 45,
+        "opposite_strict_winners_attainable": true,
+        "strict_winner_for_every_common_priority": null
+      },
       "fixed_quota": 486,
       "independent_gap_correct_bounds": [
         -1,
@@ -409,6 +445,15 @@
       "test_ids_sha256": "67c53714d10c9d9b3d13150a8401514a813eea12f1ee33abe08245795e093b92"
     },
     {
+      "exact_common_priority": {
+        "gap_correct_bounds": [
+          -2,
+          2
+        ],
+        "intersection_count": 52,
+        "opposite_strict_winners_attainable": true,
+        "strict_winner_for_every_common_priority": null
+      },
       "fixed_quota": 486,
       "independent_gap_correct_bounds": [
         -2,

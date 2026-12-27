@@ -1222,3 +1222,54 @@ digests, extreme observed examples and independent bounds. Exhaustive small
 roster tests show that independent extrema can overstate attainable shared
 rank changes. No inference, calibration, label validity, or confidence
 interval is asserted.
+
+#### Exact attainable extrema under one common priority
+
+```sh
+python -S -B quota_tie_receipt.py paired.json --quota 486 --shared-exact
+```
+
+The opt-in solver gives **sharp** lower and upper A-minus-B correct-count
+extrema over all common priority permutations, for at most 128 overlapping
+boundary-tie cases (larger overlap returns unavailable, not a guess).
+Independent extrema remain a separate field. With identical two-row ties
+and identical correctness, independent extrema are [-1,+1], but any common
+priority selects the same row and the exact attainable gap is [0,0].
+
+**Why the dynamic program is exact.** Let the two boundary tie sets be
+\(A\) and \(B\), with shared set \(C=A\cap B\). Under any common total
+priority, the selected subsets of \(C\) are prefixes of the same
+intersection order, hence are nested. Consider each orientation (A's
+prefix shorter or B's prefix shorter). Every intersection item is either
+selected by both, selected only by the longer prefix, or by neither.
+A dynamic program tracks the counts assigned to the first two groups
+and the min/max integer correctness-gap contribution for each state.
+The remaining quotas are filled from the disjoint outside-boundary sets;
+their correct-count extrema are directly determined by their correct and
+incorrect inventories. Cases strictly above the boundary contribute a
+fixed gap. Conversely, every feasible assignment can be realized by
+ordering the selected outside items first, then the intersection groups
+(both, longer only, neither), then the unselected outside items. Thus
+each extremum has a common total priority witness. No such witness IDs
+are exposed or recommended as a policy.
+
+For the same five actual held-out 90% quota rosters:
+
+| Split seed | Gap observed in 34 label-blind priorities | Exact common-priority gap |
+| --- | --- | --- |
+| 11 | -3 to -2 | -3 to 0 |
+| 22 | -3 to 0 | -3 to +2 |
+| 33 | -1 to +1 | -2 to +1 |
+| 44 | -1 to 0 | -1 to +2 |
+| 55 | -2 to 0 | -2 to +2 |
+
+The bounded finite solver establishes that strict opposing winners are
+attainable in four of the five rosters, versus one observed among the
+34 trial priorities at this quota. Here independent extrema coincide
+with exact common extrema, but need not do so generally. The exactness
+is verified by brute-force enumeration of all common priorities for
+25 four-row and 20 six-row small fixture rosters under multiple quotas.
+This is an exposure of the tie-breaking ambiguity, **not** permission to
+choose a label-informed ordering, a sampling confidence interval, or a
+new model ranking protocol. Use a fixed declared priority established
+without access to held-out labels if a deployment requires exact quota.
