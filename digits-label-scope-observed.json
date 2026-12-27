@@ -1,0 +1,196 @@
+{
+  "changes": [
+    {
+      "a": [
+        478,
+        485,
+        478,
+        482
+      ],
+      "a_k": 1,
+      "b": [
+        478,
+        485,
+        478,
+        483
+      ],
+      "b_k": 5,
+      "matrix_winner": "a",
+      "omitted": 1,
+      "truth_winner": "tie"
+    },
+    {
+      "a": [
+        478,
+        485,
+        478,
+        482
+      ],
+      "a_k": 3,
+      "b": [
+        478,
+        485,
+        478,
+        483
+      ],
+      "b_k": 5,
+      "matrix_winner": "a",
+      "omitted": 1,
+      "truth_winner": "tie"
+    },
+    {
+      "a": [
+        478,
+        485,
+        478,
+        484
+      ],
+      "a_k": 1,
+      "b": [
+        478,
+        485,
+        478,
+        485
+      ],
+      "b_k": 3,
+      "matrix_winner": "a",
+      "omitted": 3,
+      "truth_winner": "tie"
+    },
+    {
+      "a": [
+        478,
+        485,
+        478,
+        485
+      ],
+      "a_k": 3,
+      "b": [
+        478,
+        485,
+        478,
+        484
+      ],
+      "b_k": 5,
+      "matrix_winner": "b",
+      "omitted": 3,
+      "truth_winner": "tie"
+    },
+    {
+      "a": [
+        479,
+        486,
+        479,
+        486
+      ],
+      "a_k": 1,
+      "b": [
+        479,
+        486,
+        479,
+        485
+      ],
+      "b_k": 3,
+      "matrix_winner": "b",
+      "omitted": 6,
+      "truth_winner": "tie"
+    },
+    {
+      "a": [
+        479,
+        486,
+        479,
+        485
+      ],
+      "a_k": 3,
+      "b": [
+        479,
+        486,
+        479,
+        486
+      ],
+      "b_k": 5,
+      "matrix_winner": "a",
+      "omitted": 6,
+      "truth_winner": "tie"
+    },
+    {
+      "a": [
+        479,
+        486,
+        479,
+        486
+      ],
+      "a_k": 1,
+      "b": [
+        479,
+        486,
+        479,
+        485
+      ],
+      "b_k": 5,
+      "matrix_winner": "b",
+      "omitted": 7,
+      "truth_winner": "tie"
+    },
+    {
+      "a": [
+        479,
+        486,
+        479,
+        486
+      ],
+      "a_k": 3,
+      "b": [
+        479,
+        486,
+        479,
+        485
+      ],
+      "b_k": 5,
+      "matrix_winner": "b",
+      "omitted": 7,
+      "truth_winner": "tie"
+    }
+  ],
+  "excluded_truth_selected_prediction_instances": 42,
+  "numpy": "2.3.5",
+  "pair_checks": 100,
+  "sklearn": "1.8.0",
+  "synthetic": {
+    "a": {
+      "all_rows_accuracy": "4/5",
+      "all_rows_correct": 8,
+      "matrix_accuracy": "4/5",
+      "matrix_rows": 10,
+      "matrix_trace": 8,
+      "truth_outside_prediction_inside": 0,
+      "truth_selected_accuracy": "4/5",
+      "truth_selected_correct": 8,
+      "truth_selected_prediction_outside": 0,
+      "truth_selected_rows": 10
+    },
+    "b": {
+      "all_rows_accuracy": "1/2",
+      "all_rows_correct": 5,
+      "matrix_accuracy": "1",
+      "matrix_rows": 5,
+      "matrix_trace": 5,
+      "truth_outside_prediction_inside": 0,
+      "truth_selected_accuracy": "1/2",
+      "truth_selected_correct": 5,
+      "truth_selected_prediction_outside": 5,
+      "truth_selected_rows": 10
+    },
+    "both_matrix_populations_cover_truth_cohort": false,
+    "matrix_winner": "b",
+    "scope": "paired_truth_selected_cohort_vs_both_axes_selected",
+    "total_rows": 10,
+    "truth_outside_rows": 0,
+    "truth_selected_rows": 10,
+    "truth_selected_winner": "a",
+    "winner_differs": true
+  },
+  "test_ids_sha256": "4a993c8ab8ebdb5d7cd80611109ea8de0cab1be52e2da368bfebe3dff33a7610",
+  "test_rows": 540
+}

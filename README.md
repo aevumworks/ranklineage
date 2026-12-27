@@ -1031,3 +1031,53 @@ actually invokes the existing CLI under both policies. Source IDs are
 known authored lineage here, not writer identifiers. An absent or wrong
 source ID cannot be recovered by this exact-key receipt. Neither disjoint
 IDs nor disjoint exact feature hashes rule out every form of leakage.
+
+## A label-filtered confusion matrix is not the accuracy of a truth-selected cohort
+
+[scikit-learn confusion_matrix](https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.confusion_matrix.html)
+supports selecting a subset of labels. Its two-axis selected matrix excludes
+a row with an out-of-scope prediction even if its truth is in scope. If
+an analyst divides its trace by the sum and reads that as accuracy on
+the entire truth-selected subset, the denominator can differ by model.
+
+```sh
+python -S -B label_scope_receipt.py paired.json --label yes --label no --require-equal-population
+```
+
+The input is up to 10,000 unique paired JSON rows
+`{"id":"sample-1","truth":"yes","a":"yes","b":"other"}` with literal
+strings, and explicit selected labels. The receipt separates all-row
+accuracy, accuracy on the fixed truth-selected cohort (including
+out-of-label prediction errors), and the trace/sum of the two-axis matrix.
+It returns exact fractional scores, actual denominators, excluded counts,
+and ranking differences, without exposing row IDs or prediction values.
+Zero matrix rows yield an unavailable conditional score, not zero error.
+Exit 0 means the diagnostic ran, or 1 under the explicit population gate
+if either matrix omits a truth-selected row; 2 means review unavailable.
+This is not a claim which cohort an evaluator should select, nor a
+scikit-learn defect or a measure of statistical uncertainty.
+
+[Actual Digits experiment](digits-label-scope-observed.json):
+on the same stratified 540-case test split (seed 42), five fixed KNN
+models (1,3,5,7,9) are compared for every leave-one-label-out scope and
+every unordered pair (100 comparisons). The native confusion matrix and
+native truth-subset accuracy agree with the corresponding two receipt
+quantities. Eight truth-cohort ties become apparent winners under matrix
+trace/sum; no strict reversal occurs in this actual model grid. For
+example, after omitting digit 1, KNN1 and KNN5 each get 478/485 correct,
+but different omitted erroneous predictions yield 478/482 and 478/483.
+The selected-label populations differ; those apparent winners are not
+evidence of superior accuracy on the same cohort.
+
+A separate invented ten-row control gives A 8/10 correct and B 5/10;
+B's five out-of-label predictions are omitted from the matrix so its
+conditional 5/5 appears higher than A's 8/10. That is a deliberate
+strict reversal example, not a real model performance claim.
+
+```sh
+python -B digits_label_scope_replay.py
+```
+
+Native replay dependencies: scikit-learn 1.8.0, NumPy 2.3.5. Training is
+local on the built-in Digits dataset; no API calls or new benchmark
+leaderboard claims.
