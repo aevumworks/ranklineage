@@ -1081,3 +1081,49 @@ python -B digits_label_scope_replay.py
 Native replay dependencies: scikit-learn 1.8.0, NumPy 2.3.5. Training is
 local on the built-in Digits dataset; no API calls or new benchmark
 leaderboard claims.
+
+## Score export precision can change AUC without changing model predictions
+
+A fixed held-out prediction matrix from two actual classifiers trained on
+scikit-learn's bundled [Digits dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)
+was projected to NumPy float32, float16, and three decimal places.
+The reference float64 scores and the class identities were retained.
+For each one-vs-rest class, an exact independent positive-versus-negative
+pair count measures loss/tie/win transitions; the rational AUC is verified
+against native `roc_auc_score` in all 60 comparisons.
+
+[Local observations](digits-score-precision-observed.json), sklearn 1.8.0,
+NumPy 2.3.5, stratified 540-row split (seed 42):
+
+| Model | Representation | Classes with exact AUC changes | Newly tied cross-label pairs |
+| --- | --- | ---: | ---: |
+| Gaussian NB | float32 | 10/10 | 4,948 |
+| Gaussian NB | float16 | 10/10 | 21,120 |
+| Gaussian NB | round to 3 decimal places | 10/10 | 31,582 |
+| Logistic regression | float32 / float16 | 0/10 each | 0 each |
+| Logistic regression | round to 3 decimal places | 2/10 | 4 |
+
+The pair counts aggregate across ten separate one-vs-rest comparisons,
+not unique records. No strict reversals or broken ties occurred under
+these particular monotonic projections, but AUC can increase or decrease
+as distinct scores coalesce. A deliberately constructed pair control
+shows that two opposite transitions can cancel in AUC even when the
+individual comparisons change. Floating point metric rounding alone
+is not counted as a change: compare exact rational counts.
+
+```sh
+python -B score_order_receipt.py original.csv delivered.csv
+python -B -m unittest test_score_order_receipt -v
+python -B digits_score_precision.py
+```
+
+Both CSV exports require exact headers `id,label,score`, unique IDs, the
+same truth labels (0/1) and decimal probabilities from 0 to 1. Row order
+may differ. Exit 0 means the tested cross-label order—including ties—is
+unchanged; 1 means a changed comparison even if aggregate AUC matches;
+2 means unavailable evidence. Bound: 5,000 rows, 2 million cross-label
+pairs, 8 MiB per UTF-8 CSV. No instance IDs or score values are echoed.
+This is not magnitude fidelity, calibration, same-class ordering,
+unweighted multilabel equivalence, ranking causality or model improvement.
+The native test checks the actual metric against exact counts and
+requires a measured effect, not cross-platform bit-identical training.

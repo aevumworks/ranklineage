@@ -1,0 +1,1849 @@
+{
+  "groups": {
+    "gaussian_nb_float16": {
+      "cases": [
+        {
+          "auc_delta": "-127/17496",
+          "broken_ties": 0,
+          "candidate_auc": "50053/52488",
+          "changed_pairs": 589,
+          "class": 0,
+          "negatives": 486,
+          "new_ties": 589,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "25217/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              5,
+              104,
+              0
+            ],
+            [
+              0,
+              1836,
+              0
+            ],
+            [
+              0,
+              485,
+              23814
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-251/10670",
+          "broken_ties": 0,
+          "candidate_auc": "24578/26675",
+          "changed_pairs": 2851,
+          "class": 1,
+          "negatives": 485,
+          "new_ties": 2851,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "50411/53350",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              543,
+              798,
+              0
+            ],
+            [
+              0,
+              257,
+              0
+            ],
+            [
+              0,
+              2053,
+              23024
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-792/25811",
+          "broken_ties": 0,
+          "candidate_auc": "23679/25811",
+          "changed_pairs": 3756,
+          "class": 2,
+          "negatives": 487,
+          "new_ties": 3756,
+          "pairs": 25811,
+          "positives": 53,
+          "reference_auc": "24471/25811",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              140,
+              1086,
+              0
+            ],
+            [
+              0,
+              228,
+              0
+            ],
+            [
+              0,
+              2670,
+              21687
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-378/26675",
+          "broken_ties": 0,
+          "candidate_auc": "25427/26675",
+          "changed_pairs": 2400,
+          "class": 3,
+          "negatives": 485,
+          "new_ties": 2400,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "5161/5335",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              48,
+              822,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1578,
+              24227
+            ]
+          ]
+        },
+        {
+          "auc_delta": "29/52488",
+          "broken_ties": 0,
+          "candidate_auc": "1847/1944",
+          "changed_pairs": 1657,
+          "class": 4,
+          "negatives": 486,
+          "new_ties": 1657,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "6230/6561",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              71,
+              843,
+              0
+            ],
+            [
+              0,
+              820,
+              0
+            ],
+            [
+              0,
+              814,
+              23696
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-366/26675",
+          "broken_ties": 0,
+          "candidate_auc": "51729/53350",
+          "changed_pairs": 1490,
+          "class": 5,
+          "negatives": 485,
+          "new_ties": 1490,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "52461/53350",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              57,
+              379,
+              0
+            ],
+            [
+              0,
+              17,
+              0
+            ],
+            [
+              0,
+              1111,
+              25111
+            ]
+          ]
+        },
+        {
+          "auc_delta": "20/6561",
+          "broken_ties": 0,
+          "candidate_auc": "51995/52488",
+          "changed_pairs": 160,
+          "class": 6,
+          "negatives": 486,
+          "new_ties": 160,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "51835/52488",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              7,
+              160,
+              0
+            ],
+            [
+              0,
+              319,
+              0
+            ],
+            [
+              0,
+              0,
+              25758
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-28/2187",
+          "broken_ties": 0,
+          "candidate_auc": "25615/26244",
+          "changed_pairs": 922,
+          "class": 7,
+          "negatives": 486,
+          "new_ties": 922,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "25951/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              30,
+              125,
+              0
+            ],
+            [
+              0,
+              276,
+              0
+            ],
+            [
+              0,
+              797,
+              25016
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-49/25376",
+          "broken_ties": 0,
+          "candidate_auc": "11775/12688",
+          "changed_pairs": 1738,
+          "class": 8,
+          "negatives": 488,
+          "new_ties": 1738,
+          "pairs": 25376,
+          "positives": 52,
+          "reference_auc": "23599/25376",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              891,
+              820,
+              0
+            ],
+            [
+              0,
+              132,
+              0
+            ],
+            [
+              0,
+              918,
+              22615
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-3719/52488",
+          "broken_ties": 0,
+          "candidate_auc": "1925/2187",
+          "changed_pairs": 5557,
+          "class": 9,
+          "negatives": 486,
+          "new_ties": 5557,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "49919/52488",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              342,
+              919,
+              0
+            ],
+            [
+              0,
+              47,
+              0
+            ],
+            [
+              0,
+              4638,
+              20298
+            ]
+          ]
+        }
+      ],
+      "changed_auc_classes": 10,
+      "changed_pair_classes": 10,
+      "new_ties": 21120
+    },
+    "gaussian_nb_float32": {
+      "cases": [
+        {
+          "auc_delta": "7/4374",
+          "broken_ties": 0,
+          "candidate_auc": "25259/26244",
+          "changed_pairs": 84,
+          "class": 0,
+          "negatives": 486,
+          "new_ties": 84,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "25217/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              25,
+              84,
+              0
+            ],
+            [
+              0,
+              1836,
+              0
+            ],
+            [
+              0,
+              0,
+              24299
+            ]
+          ]
+        },
+        {
+          "auc_delta": "27/4850",
+          "broken_ties": 0,
+          "candidate_auc": "25354/26675",
+          "changed_pairs": 489,
+          "class": 1,
+          "negatives": 485,
+          "new_ties": 489,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "50411/53350",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              948,
+              393,
+              0
+            ],
+            [
+              0,
+              257,
+              0
+            ],
+            [
+              0,
+              96,
+              24981
+            ]
+          ]
+        },
+        {
+          "auc_delta": "43/51622",
+          "broken_ties": 0,
+          "candidate_auc": "48985/51622",
+          "changed_pairs": 887,
+          "class": 2,
+          "negatives": 487,
+          "new_ties": 887,
+          "pairs": 25811,
+          "positives": 53,
+          "reference_auc": "24471/25811",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              761,
+              465,
+              0
+            ],
+            [
+              0,
+              228,
+              0
+            ],
+            [
+              0,
+              422,
+              23935
+            ]
+          ]
+        },
+        {
+          "auc_delta": "46/26675",
+          "broken_ties": 0,
+          "candidate_auc": "25851/26675",
+          "changed_pairs": 570,
+          "class": 3,
+          "negatives": 485,
+          "new_ties": 570,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "5161/5335",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              539,
+              331,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              239,
+              25566
+            ]
+          ]
+        },
+        {
+          "auc_delta": "5/2187",
+          "broken_ties": 0,
+          "candidate_auc": "6245/6561",
+          "changed_pairs": 712,
+          "class": 4,
+          "negatives": 486,
+          "new_ties": 712,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "6230/6561",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              498,
+              416,
+              0
+            ],
+            [
+              0,
+              820,
+              0
+            ],
+            [
+              0,
+              296,
+              24214
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-7/10670",
+          "broken_ties": 0,
+          "candidate_auc": "2383/2425",
+          "changed_pairs": 277,
+          "class": 5,
+          "negatives": 485,
+          "new_ties": 277,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "52461/53350",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              315,
+              121,
+              0
+            ],
+            [
+              0,
+              17,
+              0
+            ],
+            [
+              0,
+              156,
+              26066
+            ]
+          ]
+        },
+        {
+          "auc_delta": "65/26244",
+          "broken_ties": 0,
+          "candidate_auc": "51965/52488",
+          "changed_pairs": 130,
+          "class": 6,
+          "negatives": 486,
+          "new_ties": 130,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "51835/52488",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              37,
+              130,
+              0
+            ],
+            [
+              0,
+              319,
+              0
+            ],
+            [
+              0,
+              0,
+              25758
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-22/2187",
+          "broken_ties": 0,
+          "candidate_auc": "25687/26244",
+          "changed_pairs": 642,
+          "class": 7,
+          "negatives": 486,
+          "new_ties": 642,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "25951/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              98,
+              57,
+              0
+            ],
+            [
+              0,
+              276,
+              0
+            ],
+            [
+              0,
+              585,
+              25228
+            ]
+          ]
+        },
+        {
+          "auc_delta": "229/50752",
+          "broken_ties": 0,
+          "candidate_auc": "47427/50752",
+          "changed_pairs": 513,
+          "class": 8,
+          "negatives": 488,
+          "new_ties": 513,
+          "pairs": 25376,
+          "positives": 52,
+          "reference_auc": "23599/25376",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              1340,
+              371,
+              0
+            ],
+            [
+              0,
+              132,
+              0
+            ],
+            [
+              0,
+              142,
+              23391
+            ]
+          ]
+        },
+        {
+          "auc_delta": "17/26244",
+          "broken_ties": 0,
+          "candidate_auc": "16651/17496",
+          "changed_pairs": 644,
+          "class": 9,
+          "negatives": 486,
+          "new_ties": 644,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "49919/52488",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              922,
+              339,
+              0
+            ],
+            [
+              0,
+              47,
+              0
+            ],
+            [
+              0,
+              305,
+              24631
+            ]
+          ]
+        }
+      ],
+      "changed_auc_classes": 10,
+      "changed_pair_classes": 10,
+      "new_ties": 4948
+    },
+    "gaussian_nb_rounded_3": {
+      "cases": [
+        {
+          "auc_delta": "-127/17496",
+          "broken_ties": 0,
+          "candidate_auc": "50053/52488",
+          "changed_pairs": 589,
+          "class": 0,
+          "negatives": 486,
+          "new_ties": 589,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "25217/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              5,
+              104,
+              0
+            ],
+            [
+              0,
+              1836,
+              0
+            ],
+            [
+              0,
+              485,
+              23814
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-1193/53350",
+          "broken_ties": 0,
+          "candidate_auc": "24609/26675",
+          "changed_pairs": 2997,
+          "class": 1,
+          "negatives": 485,
+          "new_ties": 2997,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "50411/53350",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              439,
+              902,
+              0
+            ],
+            [
+              0,
+              257,
+              0
+            ],
+            [
+              0,
+              2095,
+              22982
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-4925/51622",
+          "broken_ties": 0,
+          "candidate_auc": "44017/51622",
+          "changed_pairs": 7157,
+          "class": 2,
+          "negatives": 487,
+          "new_ties": 7157,
+          "pairs": 25811,
+          "positives": 53,
+          "reference_auc": "24471/25811",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              110,
+              1116,
+              0
+            ],
+            [
+              0,
+              228,
+              0
+            ],
+            [
+              0,
+              6041,
+              18316
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-1808/26675",
+          "broken_ties": 0,
+          "candidate_auc": "23997/26675",
+          "changed_pairs": 5324,
+          "class": 3,
+          "negatives": 485,
+          "new_ties": 5324,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "5161/5335",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              16,
+              854,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4470,
+              21335
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-77/4374",
+          "broken_ties": 0,
+          "candidate_auc": "12229/13122",
+          "changed_pairs": 2624,
+          "class": 4,
+          "negatives": 486,
+          "new_ties": 2624,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "6230/6561",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              64,
+              850,
+              0
+            ],
+            [
+              0,
+              820,
+              0
+            ],
+            [
+              0,
+              1774,
+              22736
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-703/53350",
+          "broken_ties": 0,
+          "candidate_auc": "25879/26675",
+          "changed_pairs": 1519,
+          "class": 5,
+          "negatives": 485,
+          "new_ties": 1519,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "52461/53350",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              28,
+              408,
+              0
+            ],
+            [
+              0,
+              17,
+              0
+            ],
+            [
+              0,
+              1111,
+              25111
+            ]
+          ]
+        },
+        {
+          "auc_delta": "1/324",
+          "broken_ties": 0,
+          "candidate_auc": "51997/52488",
+          "changed_pairs": 162,
+          "class": 6,
+          "negatives": 486,
+          "new_ties": 162,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "51835/52488",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              5,
+              162,
+              0
+            ],
+            [
+              0,
+              319,
+              0
+            ],
+            [
+              0,
+              0,
+              25758
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-665/52488",
+          "broken_ties": 0,
+          "candidate_auc": "5693/5832",
+          "changed_pairs": 929,
+          "class": 7,
+          "negatives": 486,
+          "new_ties": 929,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "25951/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              23,
+              132,
+              0
+            ],
+            [
+              0,
+              276,
+              0
+            ],
+            [
+              0,
+              797,
+              25016
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-433/12688",
+          "broken_ties": 0,
+          "candidate_auc": "22733/25376",
+          "changed_pairs": 3562,
+          "class": 8,
+          "negatives": 488,
+          "new_ties": 3562,
+          "pairs": 25376,
+          "positives": 52,
+          "reference_auc": "23599/25376",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              796,
+              915,
+              0
+            ],
+            [
+              0,
+              132,
+              0
+            ],
+            [
+              0,
+              2647,
+              20886
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-4439/52488",
+          "broken_ties": 0,
+          "candidate_auc": "1895/2187",
+          "changed_pairs": 6719,
+          "class": 9,
+          "negatives": 486,
+          "new_ties": 6719,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "49919/52488",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              121,
+              1140,
+              0
+            ],
+            [
+              0,
+              47,
+              0
+            ],
+            [
+              0,
+              5579,
+              19357
+            ]
+          ]
+        }
+      ],
+      "changed_auc_classes": 10,
+      "changed_pair_classes": 10,
+      "new_ties": 31582
+    },
+    "logistic_float16": {
+      "cases": [
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 0,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26244
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26574/26675",
+          "changed_pairs": 0,
+          "class": 1,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "26574/26675",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              101,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26574
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 2,
+          "negatives": 487,
+          "new_ties": 0,
+          "pairs": 25811,
+          "positives": 53,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              25811
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 3,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26675
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26233/26244",
+          "changed_pairs": 0,
+          "class": 4,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "26233/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26233
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26657/26675",
+          "changed_pairs": 0,
+          "class": 5,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "26657/26675",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26657
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "4373/4374",
+          "changed_pairs": 0,
+          "class": 6,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "4373/4374",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26238
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 7,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26244
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "25287/25376",
+          "changed_pairs": 0,
+          "class": 8,
+          "negatives": 488,
+          "new_ties": 0,
+          "pairs": 25376,
+          "positives": 52,
+          "reference_auc": "25287/25376",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              89,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              25287
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26231/26244",
+          "changed_pairs": 0,
+          "class": 9,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "26231/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              13,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26231
+            ]
+          ]
+        }
+      ],
+      "changed_auc_classes": 0,
+      "changed_pair_classes": 0,
+      "new_ties": 0
+    },
+    "logistic_float32": {
+      "cases": [
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 0,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26244
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26574/26675",
+          "changed_pairs": 0,
+          "class": 1,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "26574/26675",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              101,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26574
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 2,
+          "negatives": 487,
+          "new_ties": 0,
+          "pairs": 25811,
+          "positives": 53,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              25811
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 3,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26675
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26233/26244",
+          "changed_pairs": 0,
+          "class": 4,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "26233/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26233
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26657/26675",
+          "changed_pairs": 0,
+          "class": 5,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "26657/26675",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26657
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "4373/4374",
+          "changed_pairs": 0,
+          "class": 6,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "4373/4374",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26238
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 7,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26244
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "25287/25376",
+          "changed_pairs": 0,
+          "class": 8,
+          "negatives": 488,
+          "new_ties": 0,
+          "pairs": 25376,
+          "positives": 52,
+          "reference_auc": "25287/25376",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              89,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              25287
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26231/26244",
+          "changed_pairs": 0,
+          "class": 9,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "26231/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              13,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26231
+            ]
+          ]
+        }
+      ],
+      "changed_auc_classes": 0,
+      "changed_pair_classes": 0,
+      "new_ties": 0
+    },
+    "logistic_rounded_3": {
+      "cases": [
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 0,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26244
+            ]
+          ]
+        },
+        {
+          "auc_delta": "-1/53350",
+          "broken_ties": 0,
+          "candidate_auc": "53147/53350",
+          "changed_pairs": 3,
+          "class": 1,
+          "negatives": 485,
+          "new_ties": 3,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "26574/26675",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              100,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              26572
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 2,
+          "negatives": 487,
+          "new_ties": 0,
+          "pairs": 25811,
+          "positives": 53,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              25811
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 3,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26675
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26233/26244",
+          "changed_pairs": 0,
+          "class": 4,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "26233/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26233
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26657/26675",
+          "changed_pairs": 0,
+          "class": 5,
+          "negatives": 485,
+          "new_ties": 0,
+          "pairs": 26675,
+          "positives": 55,
+          "reference_auc": "26657/26675",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26657
+            ]
+          ]
+        },
+        {
+          "auc_delta": "1/52488",
+          "broken_ties": 0,
+          "candidate_auc": "52477/52488",
+          "changed_pairs": 1,
+          "class": 6,
+          "negatives": 486,
+          "new_ties": 1,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "4373/4374",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              5,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26238
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "1",
+          "changed_pairs": 0,
+          "class": 7,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "1",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26244
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "25287/25376",
+          "changed_pairs": 0,
+          "class": 8,
+          "negatives": 488,
+          "new_ties": 0,
+          "pairs": 25376,
+          "positives": 52,
+          "reference_auc": "25287/25376",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              89,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              25287
+            ]
+          ]
+        },
+        {
+          "auc_delta": "0",
+          "broken_ties": 0,
+          "candidate_auc": "26231/26244",
+          "changed_pairs": 0,
+          "class": 9,
+          "negatives": 486,
+          "new_ties": 0,
+          "pairs": 26244,
+          "positives": 54,
+          "reference_auc": "26231/26244",
+          "strict_reversals": 0,
+          "transitions_loss_tie_win": [
+            [
+              13,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              26231
+            ]
+          ]
+        }
+      ],
+      "changed_auc_classes": 2,
+      "changed_pair_classes": 2,
+      "new_ties": 4
+    }
+  },
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "test_rows": 540
+}
