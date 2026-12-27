@@ -1,0 +1,278 @@
+{
+  "cases": [
+    {
+      "seed": 11,
+      "test_ids_sha256": "f0faf4c6698c603b7d6e934b425f637dbd14946d9247ea2b7632c4bc71a2cfda",
+      "test_rows": 540,
+      "variants": {
+        "disjoint_sources": {
+          "correct": {
+            "1": 533,
+            "9": 532
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 0,
+          "source_test_overlap_rows": 0,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        },
+        "shared_sources": {
+          "correct": {
+            "1": 540,
+            "9": 538
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 540,
+          "source_test_overlap_rows": 540,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "test_ids_sha256": "021c124baf6dbb2dd7acc84c5c18d6de543166a0caba638f091c7258cf2a9481",
+      "test_rows": 540,
+      "variants": {
+        "disjoint_sources": {
+          "correct": {
+            "1": 534,
+            "9": 533
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 0,
+          "source_test_overlap_rows": 0,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        },
+        "shared_sources": {
+          "correct": {
+            "1": 540,
+            "9": 537
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 540,
+          "source_test_overlap_rows": 540,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "test_ids_sha256": "bb56ad2519955bcad041f1bfb006569e57ee1478b652d73ff9ade2d4107cf72d",
+      "test_rows": 540,
+      "variants": {
+        "disjoint_sources": {
+          "correct": {
+            "1": 535,
+            "9": 533
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 0,
+          "source_test_overlap_rows": 0,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        },
+        "shared_sources": {
+          "correct": {
+            "1": 540,
+            "9": 536
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 540,
+          "source_test_overlap_rows": 540,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "test_ids_sha256": "67c53714d10c9d9b3d13150a8401514a813eea12f1ee33abe08245795e093b92",
+      "test_rows": 540,
+      "variants": {
+        "disjoint_sources": {
+          "correct": {
+            "1": 532,
+            "9": 530
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 0,
+          "source_test_overlap_rows": 0,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        },
+        "shared_sources": {
+          "correct": {
+            "1": 540,
+            "9": 532
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 540,
+          "source_test_overlap_rows": 540,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        }
+      }
+    },
+    {
+      "seed": 55,
+      "test_ids_sha256": "685f2932229bfdf823a4bab11f46f7d5ed99aaee7b9a1b385076f82c97169d0d",
+      "test_rows": 540,
+      "variants": {
+        "disjoint_sources": {
+          "correct": {
+            "1": 531,
+            "9": 530
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 0,
+          "source_test_overlap_rows": 0,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        },
+        "shared_sources": {
+          "correct": {
+            "1": 540,
+            "9": 534
+          },
+          "exact_feature_shared_keys": 0,
+          "exact_feature_test_overlap_rows": 0,
+          "source_shared_keys": 540,
+          "source_test_overlap_rows": 540,
+          "train_class_counts": [
+            178,
+            182,
+            177,
+            183,
+            181,
+            182,
+            181,
+            179,
+            174,
+            180
+          ],
+          "train_rows": 1797
+        }
+      }
+    }
+  ],
+  "dataset": "sklearn bundled Digits",
+  "neighbors": [
+    1,
+    9
+  ],
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "source_rows": 1797,
+  "transformation": "scale original pixels by 0.99"
+}

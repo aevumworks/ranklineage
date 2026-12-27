@@ -50,3 +50,5 @@ jobs:
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_threshold_selection_receipt.ThresholdSelectionTests.test_native_fixed_digit_thresholds'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require actual selective coverage replay
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_coverage_receipt.CoverageReceiptTests.test_native_digits_coverage'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require actual fixed-test augmentation lineage replay
+        run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_digits_lineage_leakage.DigitsLineageTests.test_native_lineage_overlap_and_fixed_test_accuracy'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"

@@ -971,3 +971,63 @@ python -m unittest test_coverage_receipt -v
 This measures supplied correctness and confidence, not calibration,
 identity provenance, valid confidence scores, generalization or a
 recommendation to deploy an abstention policy. No external model calls.
+
+### Exact feature disjointness does not establish source-lineage disjointness
+
+A transformed sample can be numerically different from its source and
+still disclose the held-out example to training. This controlled
+[Digits replay](digits_lineage_leakage_replay.py) uses the native bundled
+1,797-row scikit-learn dataset, with five preselected stratified 70/30
+splits (seeds 11, 22, 33, 44, 55), 1- and 9-nearest-neighbor classifiers
+and one authored transformation: multiply pixels by 0.99. It is a
+deliberate sensitivity experiment, not an allegation that the original
+Digits dataset is contaminated.
+
+For each fixed 540-original test panel, both training variants share the
+same 1,257 original training rows and add 540 scaled variants. The
+disjoint-source control samples distinct training-side source rows within
+each class to match the added test-side class counts; the shared-source
+variant deliberately uses the held-out originals as the source of the
+added variants. Both variants therefore have 1,797 training rows with
+identical class histograms and the same test IDs.
+
+```sh
+OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B digits_lineage_leakage_replay.py
+```
+
+Actual scikit-learn 1.8.0 / NumPy 2.3.5, [recorded result](digits-lineage-leakage-observed.json):
+
+| Seed | 1-NN clean | 1-NN shared | 9-NN clean | 9-NN shared |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 533/540 | 540/540 | 532/540 | 538/540 |
+| 22 | 534/540 | 540/540 | 533/540 | 537/540 |
+| 33 | 535/540 | 540/540 | 533/540 | 536/540 |
+| 44 | 532/540 | 540/540 | 530/540 | 532/540 |
+| 55 | 531/540 | 540/540 | 530/540 | 534/540 |
+
+The exact feature-key audit found **zero shared keys in every variant**
+across all five splits; explicit source-ID overlap was 0 in the clean
+variant and 540 in every deliberately contaminated variant. 1-NN gained
+5–9 correct predictions and appeared perfect in all five contaminated
+panels; there was no rank reversal between these two classifiers.
+This small, artificial perturbation is intentionally favorable to local
+nearest-neighbor matching, and does not estimate real-world leakage rates
+or general model performance.
+
+**Check your own pre-processing lineage.** Keep a stable source ID from
+before augmentation and split its descendants as a group. For the exact
+seed-11 fixture, export the generated row IDs, source IDs and little-endian
+float64 feature SHA-256 values (no images) to a new directory:
+
+```sh
+python -B digits_lineage_leakage_replay.py --export-lineage lineage-demo
+python -S -B split_overlap_csv.py lineage-demo/shared_sources.csv lineage-demo/test.csv --column feature_sha256
+python -S -B split_overlap_csv.py lineage-demo/shared_sources.csv lineage-demo/test.csv --column source_id
+python -S -B split_overlap_csv.py lineage-demo/disjoint_sources.csv lineage-demo/test.csv --column source_id
+```
+
+Expect exits 0, 1, 0 respectively for the three checks. The native test
+actually invokes the existing CLI under both policies. Source IDs are
+known authored lineage here, not writer identifiers. An absent or wrong
+source ID cannot be recovered by this exact-key receipt. Neither disjoint
+IDs nor disjoint exact feature hashes rule out every form of leakage.
