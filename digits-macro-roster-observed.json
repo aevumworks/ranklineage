@@ -1,0 +1,582 @@
+{
+  "changed_winners": [
+    {
+      "cohort_rows": 106,
+      "eligible_pairs": 21,
+      "fixed_winners": [
+        "knn3"
+      ],
+      "models": {
+        "centroid": {
+          "fixed_denominator": 2,
+          "fixed_macro_f1": "8373/9373",
+          "fixed_unobserved_labels": [],
+          "observed_denominator": 6,
+          "observed_labels": [
+            "1",
+            "2",
+            "4",
+            "5",
+            "7",
+            "8"
+          ],
+          "observed_macro_f1": "2791/9373",
+          "observed_only_labels": [
+            "1",
+            "2",
+            "5",
+            "7"
+          ],
+          "outside_predictions": 18
+        },
+        "dummy": {
+          "fixed_denominator": 2,
+          "fixed_macro_f1": "0",
+          "fixed_unobserved_labels": [],
+          "observed_denominator": 3,
+          "observed_labels": [
+            "3",
+            "4",
+            "8"
+          ],
+          "observed_macro_f1": "0",
+          "observed_only_labels": [
+            "3"
+          ],
+          "outside_predictions": 106
+        },
+        "forest": {
+          "fixed_denominator": 2,
+          "fixed_macro_f1": "5058/5243",
+          "fixed_unobserved_labels": [],
+          "observed_denominator": 5,
+          "observed_labels": [
+            "1",
+            "3",
+            "4",
+            "7",
+            "8"
+          ],
+          "observed_macro_f1": "10116/26215",
+          "observed_only_labels": [
+            "1",
+            "3",
+            "7"
+          ],
+          "outside_predictions": 7
+        },
+        "gaussian_nb": {
+          "fixed_denominator": 2,
+          "fixed_macro_f1": "439/506",
+          "fixed_unobserved_labels": [],
+          "observed_denominator": 7,
+          "observed_labels": [
+            "1",
+            "2",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "observed_macro_f1": "439/1771",
+          "observed_only_labels": [
+            "1",
+            "2",
+            "5",
+            "6",
+            "7"
+          ],
+          "outside_predictions": 21
+        },
+        "knn3": {
+          "fixed_denominator": 2,
+          "fixed_macro_f1": "49/50",
+          "fixed_unobserved_labels": [],
+          "observed_denominator": 4,
+          "observed_labels": [
+            "1",
+            "4",
+            "6",
+            "8"
+          ],
+          "observed_macro_f1": "49/100",
+          "observed_only_labels": [
+            "1",
+            "6"
+          ],
+          "outside_predictions": 4
+        },
+        "linear_svc": {
+          "fixed_denominator": 2,
+          "fixed_macro_f1": "551/583",
+          "fixed_unobserved_labels": [],
+          "observed_denominator": 4,
+          "observed_labels": [
+            "1",
+            "4",
+            "6",
+            "8"
+          ],
+          "observed_macro_f1": "551/1166",
+          "observed_only_labels": [
+            "1",
+            "6"
+          ],
+          "outside_predictions": 7
+        },
+        "logistic": {
+          "fixed_denominator": 2,
+          "fixed_macro_f1": "10649/10914",
+          "fixed_unobserved_labels": [],
+          "observed_denominator": 3,
+          "observed_labels": [
+            "1",
+            "4",
+            "8"
+          ],
+          "observed_macro_f1": "10649/16371",
+          "observed_only_labels": [
+            "1"
+          ],
+          "outside_predictions": 3
+        }
+      },
+      "observed_winners": [
+        "logistic"
+      ],
+      "reversals": [
+        [
+          "forest",
+          "linear_svc"
+        ],
+        [
+          "knn3",
+          "logistic"
+        ]
+      ],
+      "scope": "same_truth_cohort_fixed_vs_model_dependent_macro_f1_zero_division_0",
+      "selected_labels": [
+        "4",
+        "8"
+      ],
+      "ties_broken": [],
+      "ties_formed": [],
+      "truth_counts": {
+        "4": 54,
+        "8": 52
+      },
+      "winner_differs": true
+    }
+  ],
+  "cohort_reversals": [
+    {
+      "labels": [
+        "0",
+        "3"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "dummy"
+        ],
+        [
+          "dummy",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "0",
+        "5"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "0",
+        "9"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "forest"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "1",
+        "2"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "1",
+        "3"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "dummy"
+        ],
+        [
+          "dummy",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "1",
+        "5"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "1",
+        "6"
+      ],
+      "pairs": [
+        [
+          "gaussian_nb",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "1",
+        "8"
+      ],
+      "pairs": [
+        [
+          "forest",
+          "logistic"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "1",
+        "9"
+      ],
+      "pairs": [
+        [
+          "gaussian_nb",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "2",
+        "3"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "dummy"
+        ],
+        [
+          "dummy",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "2",
+        "6"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "2",
+        "9"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ],
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "3",
+        "4"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "dummy"
+        ],
+        [
+          "dummy",
+          "gaussian_nb"
+        ],
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "3",
+        "5"
+      ],
+      "pairs": [
+        [
+          "dummy",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "3",
+        "6"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "dummy"
+        ],
+        [
+          "dummy",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "3",
+        "7"
+      ],
+      "pairs": [
+        [
+          "dummy",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "3",
+        "8"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "dummy"
+        ],
+        [
+          "dummy",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "3",
+        "9"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "dummy"
+        ],
+        [
+          "dummy",
+          "gaussian_nb"
+        ],
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "4",
+        "5"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "4",
+        "7"
+      ],
+      "pairs": [
+        [
+          "forest",
+          "logistic"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "4",
+        "8"
+      ],
+      "pairs": [
+        [
+          "forest",
+          "linear_svc"
+        ],
+        [
+          "knn3",
+          "logistic"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "5",
+        "7"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ],
+        [
+          "centroid",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "5",
+        "8"
+      ],
+      "pairs": [
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "5",
+        "9"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ],
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "6",
+        "8"
+      ],
+      "pairs": [
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "6",
+        "9"
+      ],
+      "pairs": [
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "7",
+        "9"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "linear_svc"
+        ],
+        [
+          "forest",
+          "linear_svc"
+        ]
+      ]
+    },
+    {
+      "labels": [
+        "8",
+        "9"
+      ],
+      "pairs": [
+        [
+          "centroid",
+          "gaussian_nb"
+        ]
+      ]
+    }
+  ],
+  "cohorts": 45,
+  "eligible_pairs": 945,
+  "native_score_checks": 630,
+  "numpy": "2.3.5",
+  "prediction_sha256": {
+    "centroid": "371276fa2132817da41a35a5bb6d62052428aad68308789147d3f69b591ce3be",
+    "dummy": "67318a88756b276b6e5e772b18e4f4afde3e75b1c12f81548943150422d960af",
+    "forest": "b8b676fb4beb6f5625844763f37ffe82d783feb1fed63d2e82b60dc41d20fdb1",
+    "gaussian_nb": "008665b8474094b9f07dfc43b62483fceb60fe771ec89cfe43c415a5b36a2ba9",
+    "knn3": "454febafe0ce679e700c81969c4d341f180d51ca13b8d2f33c2c9c1d76e6d3ce",
+    "linear_svc": "2a5b20234fc583b1b4a70e04d6ee3f07d71e3050437918706a10d279dc84fc13",
+    "logistic": "a3c21a69a6ef6c6d0de0b57c028fd491628cc3c9dadd7f99685975ec184d81a9"
+  },
+  "sklearn": "1.8.0",
+  "strict_reversals": 42,
+  "test_index_sha256": "4fc7ec3d08ec573eb9cd4a4261606f993e2f7906694806a7e4dfb4ba60237922"
+}

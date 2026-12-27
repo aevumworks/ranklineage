@@ -56,3 +56,5 @@ jobs:
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_label_scope_receipt.LabelScopeTests.test_native_digits_label_scope'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require actual score-precision and exact cross-label ranking replay
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_score_order_receipt.ScoreOrderTests.test_native_precision_changes_auc'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require actual fixed versus observed macro-F1 label replay
+        run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_macro_roster_receipt.MacroRosterTests.test_native_digits_macro_roster'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"

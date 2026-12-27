@@ -1127,3 +1127,14 @@ This is not magnitude fidelity, calibration, same-class ordering,
 unweighted multilabel equivalence, ranking causality or model improvement.
 The native test checks the actual metric against exact counts and
 requires a measured effect, not cross-platform bit-identical training.
+
+
+## Macro-F1 can change winners when each model receives a different class roster
+
+[Explicit macro-F1 roster receipt](DIGITS-MACRO-ROSTER.md) uses the
+same truth-selected cohort and same paired predictions, but compares
+a fixed class list with the per-model union of true/predicted labels.
+Actual fixed Digits predictions yield 42 strict reversals across 945
+model-pair comparisons, with one changed winner. All 630 scores match
+native scikit-learn. The four-row counterexample and offline CLI make
+the denominator choice directly inspectable.
