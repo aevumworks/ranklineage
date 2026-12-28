@@ -1,0 +1,46 @@
+{
+  "channel": "content",
+  "choices": [
+    {
+      "index": 0,
+      "tokens": [
+        {
+          "bytes": [
+            65
+          ],
+          "logprob_hex": "-0x1.0000000000000p-2",
+          "token": "A"
+        },
+        {
+          "bytes": [
+            65
+          ],
+          "logprob_hex": "-0x1.0000000000000p-2",
+          "token": "A"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "tokens": [
+        {
+          "bytes": [
+            66
+          ],
+          "logprob_hex": "-0x1.8000000000000p-2",
+          "token": "B"
+        },
+        {
+          "bytes": [
+            66
+          ],
+          "logprob_hex": "-0x1.8000000000000p-2",
+          "token": "B"
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "request_id": "fixture-response",
+  "schema": "ranklineage.logprob-roster.v1"
+}

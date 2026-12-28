@@ -2,6 +2,7 @@
 import asyncio
 import json
 import math
+from logprob_roster_receipt import from_roster, review
 
 import httpx2
 from openai import AsyncOpenAI, OpenAI, __version__ as sdk_version
@@ -107,6 +108,10 @@ async def run():
             for mode in ("sync", "async"):
                 result = sync_result(frames) if mode == "sync" else await async_result(frames)
                 actual = capture(result, channel)
+                receipt = review(from_roster(frames[0]["id"], channel, approved),
+                                 from_roster(result.id, channel, actual))
+                if receipt["matches"] != (actual == approved):
+                    raise RuntimeError("independent receipt disagrees")
                 expected_text = ["AA", "BB" if layout == "late_repeated" else "B"]
                 if [getattr(c.message, channel) for c in result.choices] != expected_text:
                     raise RuntimeError("final text changed")

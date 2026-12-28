@@ -1,1 +1,2 @@
 digits-topk-votes.json -text
+examples/logprob-approved.json text eol=lf

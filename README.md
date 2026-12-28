@@ -1825,3 +1825,35 @@ the original ordered fictional wire-frame records by choice and channel,
 not the SDK completion. The mock transport refuses other hosts. No model,
 paid API or live endpoint is used. This is a controlled score-lineage
 study, not a model ranking, production failure rate or upstream fix.
+
+#### Verify the selected-token roster before calculating a score
+
+The [dependency-free receiver](logprob_roster_receipt.py) compares an
+independent complete selected-channel capture against a completion capture.
+It matches by explicit request identity, channel, choice index and ordered
+token occurrences, including UTF-8 token text, nullable token-byte array
+and the canonical binary64 logprob hex string. The order of distinct
+choices is presentation-only; all occurrences inside each choice remain
+ordered, including legitimate duplicates.
+
+```sh
+python -S -B logprob_roster_receipt.py examples/logprob-approved.json examples/logprob-duplicated.json --require-approved-sha256 534de47ce471dbb7071728466955c1cb90433ecd83958c9085e760d399466436
+python -S -B -m unittest test_logprob_roster_receipt -v
+```
+
+Expected exit 1: the example contains a duplicated occurrence; compare the
+approved file against itself for exit 0. A malformed or unapproved capture
+returns 2. The independently approved digest binds exact file bytes.
+Reports are counts and equality flags only; no token values or scores are
+printed. The twenty native SDK replay cases also exercise this receiver;
+all twelve score-roster mismatches are rejected, and the eight controls
+are accepted without removing legitimate repeated tokens.
+
+Apply it before score aggregation, not as a repair or replay mechanism.
+The caller must independently capture the selected channel's complete
+ordered wire occurrence roster and associate it with the same response.
+A declared `complete: true` is not proof that a stream ended; the tool
+does not parse SSE, validate a server's identity, infer missing scores,
+evaluate top-logprob alternatives, authorize dispatch or decide which
+ranking metric to use. Null token bytes differ from empty bytes. Each
+capture is bounded to 4 MiB, 128 choices and 50,000 token entries.
