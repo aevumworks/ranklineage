@@ -1437,3 +1437,50 @@ data. No raw image features are included in the score fixture.
 The native CI checks a fresh export against the frozen vote tables
 as well as rerunning the actual shared-priority extrema through
 sklearn's metric. The offline CI checks the one-command replay.
+
+## Benchmark evidence: a first match is not an object-creation policy
+
+An existing [Linger benchmark issue #2026](https://github.com/simplexai-labs/linger/issues/2026)
+notes that the M7 Notes verification reads the first exact title match.
+We independently evaluated just the Boolean predicate from the pinned
+public revision `baa163388559024af299922798d278209efe9f49`, with a
+synthetic exact-target roster; **no Notes application or user data was
+accessed**. The helper source is also pinned and checked for the first
+match behavior. Across 1,364 combinations (zero to four objects, two
+token-presence booleans per object, two guard booleans), 126 decisions
+change when order is reversed; 216 are sensitive to some ordering.
+Two explicit policies are invariant: exactly one complete object or
+at least one complete object. The maintainer must decide which is
+appropriate for the real benchmark; this is not an upstream patch.
+
+```sh
+python -S -B object_result_policy_receipt.py approved.json observed.json --require-plan-sha256 HEX
+```
+
+The approved JSON holds `run_id`, `target_sha256`, `policy`
+(`exactly_one` or `any_complete`), and `before_non_eval_count`.
+The independent observation holds the same run and target, an opaque
+`snapshot_id`, `coverage_complete: true`, `ui_used`,
+`after_non_eval_count` and `matches`: a roster of unique
+`object_id`, `has_a` and `has_b` Boolean declarations. The receipt
+refuses stale identities, partial declared coverage, duplicate object
+IDs, invalid types and wrong plan pins. It reports match and complete
+counts, both policy results and the first-match order diagnostic.
+No raw object IDs, contents, titles or token strings are printed.
+
+This checks a **declared** complete roster, not the truth of the
+observer, actual app behavior, or previously existing note contents.
+Equal non-evaluation counts are not a proof of intact notes. It cannot
+authorize deletion or retry.
+
+To independently reproduce the source-predicate experiment, obtain
+the two public pinned files (with the SHA-256 pins embedded in the
+script) and run:
+
+```sh
+node linger_m7_order_replay.mjs macos_daily.mjs macos_fixtures.mjs
+```
+
+Only the explicitly admitted Boolean expression is executed; the
+macOS suite is never imported. The Python tests also exhaust both
+guard and selection policies and reverse each synthetic roster.

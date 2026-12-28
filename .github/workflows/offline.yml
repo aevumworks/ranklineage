@@ -27,6 +27,15 @@ jobs:
         run: python -S -B -m unittest discover -v
       - name: Execute both documented CLI examples
         run: python -S -B -m unittest test_quickstart test_split_overlap_csv -v
+      - name: Require exact object-result policy controls
+        run: python -S -B -m unittest test_object_result_policy_receipt -v
+      - name: Replay pinned Linger evaluation predicate without app access
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/baa163388559024af299922798d278209efe9f49/apps/computer/benchmarks/real-app-eval/suites/macos_daily.mjs -o fixture-daily.mjs
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/baa163388559024af299922798d278209efe9f49/apps/computer/benchmarks/real-app-eval/lib/macos_fixtures.mjs -o fixture-helper.mjs
+          node linger_m7_order_replay.mjs fixture-daily.mjs fixture-helper.mjs > observed-linger-m7.json
+          python -c "import json; assert json.load(open('observed-linger-m7.json')) == json.load(open('linger-m7-order-observed.json'))"
   native-digits:
     name: Native Digits class identity
     runs-on: ubuntu-latest
