@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "cutoff": 122,
+      "fold": 1,
+      "gap_rows": 0,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 39,
+      "test_rows": 12,
+      "train_rows": 42,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 154,
+      "fold": 2,
+      "gap_rows": 0,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 51,
+      "test_rows": 12,
+      "train_rows": 54,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 185,
+      "fold": 3,
+      "gap_rows": 0,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 62,
+      "test_rows": 12,
+      "train_rows": 66,
+      "unavailable_training_labels": 4
+    },
+    {
+      "cutoff": 221,
+      "fold": 4,
+      "gap_rows": 0,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 74,
+      "test_rows": 12,
+      "train_rows": 78,
+      "unavailable_training_labels": 4
+    },
+    {
+      "cutoff": 122,
+      "fold": 1,
+      "gap_rows": 2,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 37,
+      "test_rows": 12,
+      "train_rows": 40,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 154,
+      "fold": 2,
+      "gap_rows": 2,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 49,
+      "test_rows": 12,
+      "train_rows": 52,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 185,
+      "fold": 3,
+      "gap_rows": 2,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 60,
+      "test_rows": 12,
+      "train_rows": 64,
+      "unavailable_training_labels": 4
+    },
+    {
+      "cutoff": 221,
+      "fold": 4,
+      "gap_rows": 2,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 73,
+      "test_rows": 12,
+      "train_rows": 76,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 122,
+      "fold": 1,
+      "gap_rows": 5,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 34,
+      "test_rows": 12,
+      "train_rows": 37,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 154,
+      "fold": 2,
+      "gap_rows": 5,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 46,
+      "test_rows": 12,
+      "train_rows": 49,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 185,
+      "fold": 3,
+      "gap_rows": 5,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 58,
+      "test_rows": 12,
+      "train_rows": 61,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 221,
+      "fold": 4,
+      "gap_rows": 5,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 70,
+      "test_rows": 12,
+      "train_rows": 73,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 122,
+      "fold": 1,
+      "gap_rows": 10,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 30,
+      "test_rows": 12,
+      "train_rows": 32,
+      "unavailable_training_labels": 2
+    },
+    {
+      "cutoff": 154,
+      "fold": 2,
+      "gap_rows": 10,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 42,
+      "test_rows": 12,
+      "train_rows": 44,
+      "unavailable_training_labels": 2
+    },
+    {
+      "cutoff": 185,
+      "fold": 3,
+      "gap_rows": 10,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 53,
+      "test_rows": 12,
+      "train_rows": 56,
+      "unavailable_training_labels": 3
+    },
+    {
+      "cutoff": 221,
+      "fold": 4,
+      "gap_rows": 10,
+      "original_matched": false,
+      "ready_roster_matched": true,
+      "ready_training_rows": 66,
+      "test_rows": 12,
+      "train_rows": 68,
+      "unavailable_training_labels": 2
+    }
+  ],
+  "sklearn": "1.8.0",
+  "source_rows": 90
+}

@@ -1,0 +1,3 @@
+sample_id,prediction_tick,feature_ready_tick,label_ready_tick
+C,200,200,250
+D,205,205,260

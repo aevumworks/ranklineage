@@ -108,6 +108,11 @@ jobs:
           python-version: '3.12'
       - name: Install pinned native replay dependencies
         run: python -m pip install scikit-learn==1.8.0 numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0 pandas==2.2.3
+      - name: Require actual forward-split label availability replay
+        run: |
+          python -B temporal_fit_replay.py > actual-temporal-fit.json
+          cmp actual-temporal-fit.json temporal-fit-observed.json
+          python -S -B -m unittest test_temporal_fit_receipt -v
       - name: Require actual TF-IDF document versus chunk-slot retrieval replay
         run: |
           python -B retrieval_document_replay.py > actual-retrieval-document.json

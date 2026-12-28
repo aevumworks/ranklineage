@@ -61,6 +61,19 @@ for why this can change model rankings. The offline test workflow runs both
 quickstarts on Linux and Windows, Python 3.10 and 3.12; optional scikit-learn
 replays are separate from the dependency-free suite. The [first hosted run](https://github.com/aevumworks/ranklineage/actions/runs/51988559246) verified all four matrix jobs: 85 passing tests and two explicitly optional skips in each, plus five successful CLI tests without skips.
 
+## Check forecasting labels at the actual fit time
+
+[Temporal fit receipt](TEMPORAL-FIT-RECEIPT.md): 16 real scikit-learn forward
+splits on an irregular synthetic time series all retain some unavailable
+training labels, even with a ten-row gap. The dependency-free gate checks
+independently recorded availability timestamps rather than row order.
+
+```sh
+python -S temporal_fit_receipt.py temporal-train.csv temporal-test.csv --fit-cutoff 200
+```
+
+Expect exit 1: one label was not yet available at fit time.
+
 ## Bind probability scores to class identity before ranking
 
 A model's probability columns may be emitted in a different order from
