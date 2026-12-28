@@ -1701,3 +1701,35 @@ The output contains counts only; missing/duplicate/unexpected rows and
 changed fields fail. Exit 0 match, 1 mismatch, 2 unavailable. This is
 field/association acceptance, not a judgment of answer quality or the
 provider's actual interpretation. No raw dataset text is published.
+
+### One-command judge audit: bind first, score second
+
+```sh
+python -S -B try_judge_audit.py
+```
+
+The no-install trial exercises nine actual CLI verdicts. The combined
+`judge_audit.py CONTRACT CAPTURED --require-contract-sha256 SHA256` gates
+every row by the independently approved request-field digests *before*
+computing any numeric result. A missing, duplicated or changed request
+withholds the entire numeric summary (not a misleading score on the
+remaining rows). A correctly associated but numerically wrong answer
+still fails. Unsupported scalar evidence is counted separately.
+
+Each contract row contains `gold`, `evidence_value` (independently
+annotated scalar value of the pinned citation), and `request_fields`
+(the four expected SHA-256 string digests produced from approved fields).
+The gold text must match its approved correct-answer digest. Observations
+are captured row IDs and exact decoded user payloads, as in the request
+receipt. The CLI requires the independently pinned contract file hash.
+
+On the same real annotated SQuAD slice, the actual upstream mock requests
+withhold all 648 scores due to missing questions. An idealized corrected
+projection of gold-as-predictions passes 648, while a fully bound
+deliberately corrupted leading-digit projection fails all 648. Neither
+projection represents an actual model prediction or an upstream patch.
+The audit cannot independently infer evidence or semantic meaning.
+
+```sh
+python -B squad_judge_request_replay.py dev-v1.1.json /path/to/pinned/scalar-source --combined
+```

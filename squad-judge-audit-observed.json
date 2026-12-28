@@ -1,0 +1,44 @@
+{
+  "actual_missing_question": {
+    "matched": false,
+    "numeric": null,
+    "request": {
+      "expected_rows": 648,
+      "findings": {
+        "question": 648
+      },
+      "matched": false,
+      "matching_rows": 0
+    }
+  },
+  "bound_corrupted_projection": {
+    "matched": false,
+    "numeric": {
+      "fail": 648,
+      "pass": 0,
+      "rows": 648,
+      "unsupported": 0
+    },
+    "request": {
+      "expected_rows": 648,
+      "findings": {},
+      "matched": true,
+      "matching_rows": 648
+    }
+  },
+  "corrected_projection": {
+    "matched": true,
+    "numeric": {
+      "fail": 0,
+      "pass": 648,
+      "rows": 648,
+      "unsupported": 0
+    },
+    "request": {
+      "expected_rows": 648,
+      "findings": {},
+      "matched": true,
+      "matching_rows": 648
+    }
+  }
+}

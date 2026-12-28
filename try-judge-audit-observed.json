@@ -1,0 +1,127 @@
+{
+  "duplicate_row": {
+    "exit": 1,
+    "output": {
+      "matched": false,
+      "numeric": null,
+      "request": {
+        "expected_rows": 2,
+        "findings": {
+          "duplicate": 1
+        },
+        "matched": false,
+        "matching_rows": 2
+      }
+    }
+  },
+  "exact": {
+    "exit": 0,
+    "output": {
+      "matched": true,
+      "numeric": {
+        "fail": 0,
+        "pass": 2,
+        "rows": 2,
+        "unsupported": 0
+      },
+      "request": {
+        "expected_rows": 2,
+        "findings": {},
+        "matched": true,
+        "matching_rows": 2
+      }
+    }
+  },
+  "inconsistent_gold_contract": {
+    "exit": 2,
+    "output": null
+  },
+  "lost_question": {
+    "exit": 1,
+    "output": {
+      "matched": false,
+      "numeric": null,
+      "request": {
+        "expected_rows": 2,
+        "findings": {
+          "question": 1
+        },
+        "matched": false,
+        "matching_rows": 1
+      }
+    }
+  },
+  "missing_row": {
+    "exit": 1,
+    "output": {
+      "matched": false,
+      "numeric": null,
+      "request": {
+        "expected_rows": 2,
+        "findings": {
+          "missing": 1
+        },
+        "matched": false,
+        "matching_rows": 1
+      }
+    }
+  },
+  "unsupported_annotation": {
+    "exit": 1,
+    "output": {
+      "matched": false,
+      "numeric": {
+        "fail": 0,
+        "pass": 1,
+        "rows": 2,
+        "unsupported": 1
+      },
+      "request": {
+        "expected_rows": 2,
+        "findings": {},
+        "matched": true,
+        "matching_rows": 2
+      }
+    }
+  },
+  "wrong_contract_pin": {
+    "exit": 2,
+    "output": null
+  },
+  "wrong_evidence_annotation": {
+    "exit": 1,
+    "output": {
+      "matched": false,
+      "numeric": {
+        "fail": 1,
+        "pass": 1,
+        "rows": 2,
+        "unsupported": 0
+      },
+      "request": {
+        "expected_rows": 2,
+        "findings": {},
+        "matched": true,
+        "matching_rows": 2
+      }
+    }
+  },
+  "wrong_numeric_answer": {
+    "exit": 1,
+    "output": {
+      "matched": false,
+      "numeric": {
+        "fail": 1,
+        "pass": 1,
+        "rows": 2,
+        "unsupported": 0
+      },
+      "request": {
+        "expected_rows": 2,
+        "findings": {},
+        "matched": true,
+        "matching_rows": 2
+      }
+    }
+  }
+}

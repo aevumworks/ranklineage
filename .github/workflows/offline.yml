@@ -51,6 +51,11 @@ jobs:
         run: |
           python -B squad_judge_request_replay.py dev-v1.1.json scalar-source > observed-squad-judge-request.json
           cmp observed-squad-judge-request.json squad-judge-request-observed.json
+      - name: Require combined bound-versus-corrupted annotated judge audit
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B squad_judge_request_replay.py dev-v1.1.json scalar-source --combined > observed-squad-judge-audit.json
+          cmp observed-squad-judge-audit.json squad-judge-audit-observed.json
       - name: Replay pinned Linger evaluation predicate without app access
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |
