@@ -108,6 +108,11 @@ jobs:
           python-version: '3.12'
       - name: Install pinned native replay dependencies
         run: python -m pip install scikit-learn==1.8.0 numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0 pandas==2.2.3
+      - name: Require actual TF-IDF document versus chunk-slot retrieval replay
+        run: |
+          python -B retrieval_document_replay.py > actual-retrieval-document.json
+          cmp actual-retrieval-document.json retrieval-document-observed.json
+          python -S -B -m unittest test_retrieval_document_receipt -v
       - name: Require pinned actual MLE-Bench binary mask grader and existing candidate
         run: |
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/tgs-salt-identification-challenge/grade.py -o salt-base.py

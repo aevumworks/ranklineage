@@ -1897,3 +1897,44 @@ logprobs, HTTP status, finish reason semantics or actual remote effects),
 and returns counts rather than token content. The caller must supply
 an independently observed response identity, expected choice count and
 source body. Do not treat a self-generated capture as independent proof.
+
+## Retrieval: relevant chunks do not imply distinct-document coverage
+
+In retrieval-augmented workflows, repeated windows from one document
+can consume the first K returned chunk slots. In a real sklearn 1.8.0
+TF-IDF/cosine retrieval experiment on a fictional maintenance corpus,
+the relevant source roster is the same three documents, A/B/C, and
+the query is unchanged. Only the number of identical chunks from
+source A varies. The vectorizer and ranking run natively for each case,
+with deterministic chunk-ID tie ordering.
+
+| Copies of source A | Relevant chunks among first 3 | Distinct relevant source recall among first 3 chunks | First 3 distinct sources from full ranking |
+| --- | ---: | ---: | ---: |
+| 1 | 3/3 | 3/3 | 3/3 |
+| 2 | 3/3 | 2/3 | 3/3 |
+| 4 | 3/3 | 1/3 | 3/3 |
+| 8 | 3/3 | 1/3 | 3/3 |
+
+When only the first three chunk results are delivered in the last
+three cases, evidence is insufficient for a three-distinct-document
+budget; the receipt does not invent that recall.
+
+```sh
+python -m pip install scikit-learn==1.8.0
+python -B retrieval_document_replay.py
+python -S -B retrieval_document_receipt.py approved.json observed.json --require-approved-sha256 APPROVED_SHA256
+```
+
+The approved contract contains `k`, `chunks` (unique chunk ID and
+source ID) and `queries` (unique query ID and relevant source IDs).
+The observed object contains a `queries` array, each with the
+matching ID and ordered `ranked_chunk_ids`. Pin the independent
+ground truth before inspecting candidates. The report retains only
+ordinal counts and exact rational recall; the two retrieval budgets
+are separately qualified. Invalid/missing identities and repeated
+chunk IDs fail closed. Exit 0 means budgets have adequate evidence,
+not that the quality score is high; 1 means at least one budget
+is incomplete, 2 evidence invalid. Neither a universal deduplication
+policy nor retrieval quality for any external benchmark is claimed.
+No live model, corpus, or service was accessed. This is a native
+synthetic workload, not a claim about document relevance judgments.
