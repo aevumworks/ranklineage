@@ -1570,3 +1570,32 @@ rational aggregate throughput without a floating threshold, returns
 0 if the threshold is met, 1 if below, 2 if metrics are invalid or
 incomparable. It does not prove identical workload, latency fairness,
 scheduler behavior or permission to raise concurrency.
+
+A separate [local exact-predicate candidate](linger_batch_gain_candidate.mjs)
+retains the raw output-token and wall-time observations in the baseline.
+When all four metrics are safe JavaScript integers it compares integer
+cross-products against the same 11/10 threshold; noninteger metrics use
+the original floating path. The source pin and exact edit sites are
+required. Replaying the 199,290 actual class cases against the candidate
+produces zero mismatches with the integer oracle, changes only the
+27,189 first-probe exact-boundary rejections, and leaves all 12 fractional
+fallback controls unchanged. This does not lower the 10% threshold,
+alter cooldowns, bypass overload handling or demonstrate a production
+scheduler speedup.
+
+```sh
+node linger_batch_gain_candidate.mjs pinned-adaptive-limit.ts
+```
+
+[Candidate replay report](linger-batch-gain-candidate-observed.json).
+The candidate applies in memory (an explicit optional second file
+argument writes a new local file without overwriting). It has not been
+submitted upstream; integrated repository checks and actual queue
+behavior remain separate.
+
+As an additional focused check, Vitest 4.1.9 on Node 24.24.0 ran
+the exact pinned upstream `adaptive-limit.test.ts` file (6 tests).
+Three new integer-threshold regressions give 2/3 passes on the original
+class (only the equality case fails), then 9/9 total on the local
+candidate. This is an isolated source-path test, not the upstream
+repository's full required checks or a submitted patch.

@@ -1,0 +1,28 @@
+{
+  "source_pinned": true,
+  "model_called": false,
+  "cases": [
+    {
+      "trial_wall_delta_ms": -1,
+      "tested": 66430,
+      "mismatches": 0,
+      "promoted": 66430,
+      "original_disagreement": 0
+    },
+    {
+      "trial_wall_delta_ms": 0,
+      "tested": 66430,
+      "mismatches": 0,
+      "promoted": 66430,
+      "original_disagreement": 27189
+    },
+    {
+      "trial_wall_delta_ms": 1,
+      "tested": 66430,
+      "mismatches": 0,
+      "promoted": 0,
+      "original_disagreement": 0
+    }
+  ],
+  "fractional_fallback_matches": 12
+}

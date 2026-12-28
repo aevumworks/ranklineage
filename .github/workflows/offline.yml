@@ -46,6 +46,11 @@ jobs:
           curl -fsSL --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/6c9a28db36a3394cad64e1fa189e501288a3698c/apps/node-services/src/agent/runner-gateway/adaptive-limit.ts -o fixture-adaptive-limit.ts
           node linger_batch_gain_replay.mjs fixture-adaptive-limit.ts > observed-linger-gain.json
           python -c "import json; assert json.load(open('observed-linger-gain.json')) == json.load(open('linger-batch-gain-observed.json'))"
+      - name: Require native exact-predicate candidate replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          node linger_batch_gain_candidate.mjs fixture-adaptive-limit.ts > observed-linger-gain-candidate.json
+          python -c "import json; assert json.load(open('observed-linger-gain-candidate.json')) == json.load(open('linger-batch-gain-candidate-observed.json'))"
   native-digits:
     name: Native Digits class identity
     runs-on: ubuntu-latest
