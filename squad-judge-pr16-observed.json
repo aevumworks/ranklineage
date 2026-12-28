@@ -1,0 +1,32 @@
+{
+  "base": {
+    "actual_requests": 644,
+    "first_two_overlap": true,
+    "receipt": {
+      "expected_rows": 644,
+      "findings": {
+        "question": 644
+      },
+      "matched": false,
+      "matching_rows": 0
+    },
+    "returned_question_answer_matches": 644
+  },
+  "candidate": {
+    "actual_requests": 644,
+    "first_two_overlap": true,
+    "receipt": {
+      "expected_rows": 644,
+      "findings": {},
+      "matched": true,
+      "matching_rows": 644
+    },
+    "returned_question_answer_matches": 644
+  },
+  "candidate_file_sha256": "2b0b039bbc484261f63a50546faa085d46b22c3e11d4118576ec0758654b885c",
+  "candidate_head": "a2b764d86aa225e2e9b1cc6c2dbb1a9a6ff04bc5",
+  "excluded_duplicate_question_rows": 4,
+  "initial_rows": 648,
+  "roster_sha256": "cc8e85b10c5e3f128820bf4c242c5a49a4b2ce486921742cfa105b715da1fa8e",
+  "unique_question_rows": 644
+}

@@ -1770,3 +1770,29 @@ the prior/candidate heuristic ASTs with unchanged base canonicalizer
 and schema; PR #14 modifies only the heuristic file and adds a test.
 The span evaluator runs natively in Python against the filtered actual
 dataset. No duplicate upstream PR or contribution claim.
+
+### Existing question-passthrough candidate verified through the actual call site
+
+[OpenAI knowledge-retrieval PR #16](https://github.com/openai/openai-knowledge-retrieval/pull/16)
+already addresses the missing question. The exact head
+`a2b764d86aa225e2e9b1cc6c2dbb1a9a6ff04bc5` is now tested through the actual
+`run_local_judge` and its real Python ThreadPoolExecutor, not just an
+idealized corrected payload. The same annotated 648-row numeric slice
+excludes four rows with repeated question strings (the fictional
+retrieval mock maps a unique query to its row). The first two mock
+requests synchronize at a barrier to guarantee overlapping calls.
+
+Both original and candidate return the correct question and synthetic
+gold-as-prediction for all 644 rows. The independently captured request
+receipt rejects every original request for an empty question; the actual
+PR head matches all 644 four-field row contracts. The store, dataset loader,
+retrieval, constant system prompt and Responses transport are fictional;
+the source functions/threadpool and approved human question roster are
+real. No model quality, merge, deployment or upstream contribution claim.
+
+```sh
+# Save the pinned PR file evals/runners/local_judge.py as pr16.py.
+python -B squad_judge_pr16_replay.py dev-v1.1.json scalar-source pr16.py
+```
+
+[Exact observed baseline and candidate counts](squad-judge-pr16-observed.json).

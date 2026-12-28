@@ -63,6 +63,12 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/allenai/bi-att-flow/49004549e9a88b78c359b31481afa7792dbb3f4a/squad/evaluate-v1.1.py -o squad.py
           python -B squad_scorer_matrix.py dev-v1.1.json scalar-source pr14.py squad.py > observed-scorer-matrix.json
           cmp observed-scorer-matrix.json squad-scorer-matrix-observed.json
+      - name: Require actual question passthrough candidate and threaded callsite
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/Yassinekraiem08/openai-knowledge-retrieval/a2b764d86aa225e2e9b1cc6c2dbb1a9a6ff04bc5/evals/runners/local_judge.py -o pr16.py
+          python -B squad_judge_pr16_replay.py dev-v1.1.json scalar-source pr16.py > observed-squad-pr16.json
+          cmp observed-squad-pr16.json squad-judge-pr16-observed.json
       - name: Replay pinned Linger evaluation predicate without app access
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |
