@@ -40,6 +40,12 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 "$base/evals/graders/schema.py" -o scalar-source/schema.py
           python -B scalar_judge_replay.py scalar-source > observed-scalar-judge.json
           cmp observed-scalar-judge.json scalar-judge-observed.json
+      - name: Require real human-annotated SQuAD numeric corruption replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json -o dev-v1.1.json
+          python -B squad_scalar_replay.py dev-v1.1.json scalar-source > observed-squad-scalar.json
+          cmp observed-squad-scalar.json squad-scalar-observed.json
       - name: Replay pinned Linger evaluation predicate without app access
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |

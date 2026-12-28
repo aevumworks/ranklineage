@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "all_questions": 10570,
+    "eligible": 648,
+    "first_answer_not_positive_integer": 9774,
+    "unanimity_failed": 145,
+    "under_two_annotators": 3
+  },
+  "data_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "groups": {
+    "decimal_equivalent": {
+      "cases": 648,
+      "expected_pass": 648,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 0,
+      "legacy_pass": 648,
+      "typed_mismatch": 0
+    },
+    "empty": {
+      "cases": 648,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 648,
+      "legacy_pass": 648,
+      "typed_mismatch": 0
+    },
+    "exact": {
+      "cases": 648,
+      "expected_pass": 648,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 0,
+      "legacy_pass": 648,
+      "typed_mismatch": 0
+    },
+    "prefix_absent_from_passage": {
+      "cases": 647,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 647,
+      "legacy_pass": 647,
+      "typed_mismatch": 0
+    },
+    "prefix_digit": {
+      "cases": 648,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 648,
+      "legacy_pass": 648,
+      "typed_mismatch": 0
+    },
+    "suffix_digit": {
+      "cases": 648,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 648,
+      "legacy_pass": 648,
+      "typed_mismatch": 0
+    }
+  },
+  "note": "Synthetic answer perturbations against exact unanimous human-annotated spans; no model inference.",
+  "roster_sha256": "4a4e0136f5b07351bff19db66ed7594ec20ee91a5b37a2919659a21bee00dac4"
+}

@@ -1631,3 +1631,41 @@ Native replay: download the three pinned files
 `evals/graders/schema.py` into a temporary folder, install Pydantic 2.13.4,
 and run `python -B scalar_judge_replay.py /path/to/folder`. It verifies all
 three source hashes before execution and uses no credentials or API calls.
+
+### Real human-annotated QA slice: numeric corruption still passes
+
+The previous synthetic controls now have a separate
+[SQuAD v1.1 development-set](https://rajpurkar.github.io/SQuAD-explorer/)
+replay. Of 10,570 questions, 648 meet the predeclared slice:
+at least two annotations, identical positive integer answer strings,
+and all annotated character offsets match the actual passage. The
+dataset checksum and selected question-ID roster checksum are retained;
+no questions, passages or predictions are published.
+
+Run the same pinned upstream heuristic on each real passage and the
+five fixed *synthetic answer variants* (3,240 distinct evaluations):
+
+| Variant | Expected passes | Actual heuristic passes |
+|---|---:|---:|
+| Unanimous annotated answer | 648 | 648 |
+| Same number with decimal .0 | 648 | 648 |
+| Leading digit changes value | 0 | 648 |
+| Trailing digit changes value | 0 | 648 |
+| Empty answer | 0 | 648 |
+
+Among the 648 leading-digit perturbations, 647 wrong values do not even
+occur as a complete digit sequence in the real passage; all still pass.
+This is a subset, not additional distinct evaluations. The independently
+annotated scalar receipt has zero mismatches in this restricted slice.
+The experiment assesses the scorer's response to explicit corruptions,
+not a model's actual capabilities, SQuAD-wide accuracy, or a new leaderboard.
+The positive integer filter deliberately excludes ambiguous text and
+non-unanimous responses, and the original human answer span is the
+evidence annotation.
+
+```sh
+curl -fsSL https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json -o dev-v1.1.json
+python -B squad_scalar_replay.py dev-v1.1.json /path/to/pinned/scalar-source
+```
+It verifies the dataset hash and all upstream source hashes. See
+[squad-scalar-observed.json](squad-scalar-observed.json) for exact counts.
