@@ -1,0 +1,304 @@
+{
+  "baseline_accepts_malformed": 8,
+  "candidate_accepts_malformed": 8,
+  "candidate_accepts_structural": 6,
+  "candidate_malformed_full_credit": 8,
+  "cases": 18,
+  "guarded_accepts_malformed": 0,
+  "malformed_count": 12,
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "rows": [
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "empty_control",
+      "strict_guarded_candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "strict_valid": true
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "last_pixel_control",
+      "strict_guarded_candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "strict_valid": true
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "two_runs_control",
+      "strict_guarded_candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "strict_valid": true
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "adjacent_runs_control",
+      "strict_guarded_candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "strict_valid": true
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 4
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 4
+      },
+      "case": "partial_control",
+      "strict_guarded_candidate": {
+        "accepted": true,
+        "score_tenths": 4
+      },
+      "strict_valid": true
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 0
+      },
+      "case": "empty_prediction_control",
+      "strict_guarded_candidate": {
+        "accepted": true,
+        "score_tenths": 0
+      },
+      "strict_valid": true
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "odd_single_token",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "odd_broadcast",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "starts_after_raster",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "last_pixel_overrun",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "large_start_overrun",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "oversized_length",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "underscore_integer",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "candidate": {
+        "accepted": true,
+        "score_tenths": 10
+      },
+      "case": "signed_integer",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "case": "unsorted",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "case": "overlap",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "case": "zero_length",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    },
+    {
+      "baseline": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "case": "negative_start",
+      "strict_guarded_candidate": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "strict_valid": false
+    }
+  ],
+  "stricter_decimal_policy_controls": 2,
+  "structural_count": 10,
+  "utils_sha256": "70f903a5f4eb3bd4500f402cd9817ae06b858c9ca332c607cdd735bfcb09e60a"
+}
