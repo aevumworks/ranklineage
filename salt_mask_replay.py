@@ -11,6 +11,8 @@ import json
 from pathlib import Path
 import warnings
 import numpy as np
+from binary_mask_score import score as interval_score
+from strict_binary_rle import intervals
 
 BASE_SHA="3e4ca332f8c61281ebc3457c7fb5503401e32e9a103fed7c4baeb0467bc44b44"
 CANDIDATE_SHA="adc1c5fd5c6584e61587aa652820be5ed6f1aec94d765dc2cb3dafdcf675be83"
@@ -57,6 +59,14 @@ def counts(y,p):
             int(np.count_nonzero(y&~p)),int(np.count_nonzero(~y&~p)))
 
 
+def rle_from_mask(mask):
+    # Independent column-major encoding for the new no-raster scorer.
+    flat=mask.ravel(order="F")
+    starts=np.flatnonzero(flat & ~np.r_[False,flat[:-1]])
+    ends=np.flatnonzero(flat & ~np.r_[flat[1:],False])+1
+    return " ".join(f"{a+1} {b-a}" for a,b in zip(starts,ends))
+
+
 def replay(base,candidate):
     before=load_score(base,BASE_SHA);after=load_score(candidate,CANDIDATE_SHA)
     panels=defaultdict(list)
@@ -85,6 +95,12 @@ def replay(base,candidate):
         mismatches=Counter()
         for (tp,fp,fn,tn),y,p in fixtures:
             expected=truth_score(tp,fp,fn)
+            h,w=y.shape
+            independent=interval_score(intervals(rle_from_mask(y),h,w),
+                                       intervals(rle_from_mask(p),h,w),h*w)
+            if (independent["tp"],independent["fp"],independent["fn"],independent["tn"],
+                    independent["score_tenths"])!=(tp,fp,fn,tn,expected):
+                raise ValueError("independent interval scorer disagrees with mask counts")
             old,new=score_tenths(before,y,p),score_tenths(after,y,p)
             for label,observed in (("baseline",old),("candidate",new)):
                 if observed!=expected:

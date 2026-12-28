@@ -1,0 +1,23 @@
+{
+  "schema": "ranklineage.binary-mask-prediction.v1",
+  "rows": [
+    {
+      "id": "left",
+      "height": 2,
+      "width": 3,
+      "rle": "5 2"
+    },
+    {
+      "id": "right",
+      "height": 2,
+      "width": 3,
+      "rle": "1 2"
+    },
+    {
+      "id": "empty",
+      "height": 2,
+      "width": 3,
+      "rle": ""
+    }
+  ]
+}

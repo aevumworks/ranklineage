@@ -20,7 +20,7 @@ Kaggle data, or model accuracy claim.
 The [full grader/RLE replay](SALT-RLE-REPLAY.md) separately verifies six
 structurally invalid submissions that both the original and existing
 candidate accept at full credit. An explicit bounded RLE preflight rejects
-them before scoring.
+them before scoring. For a user-supplied batch try the [Python-only strict RLE score receipt](BINARY-MASK-SCORE.md): independent pinned truth, exact image joins, integer interval scoring without allocating the raster.
 
 ## Try it offline
 
