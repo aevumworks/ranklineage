@@ -1484,3 +1484,54 @@ node linger_m7_order_replay.mjs macos_daily.mjs macos_fixtures.mjs
 Only the explicitly admitted Boolean expression is executed; the
 macOS suite is never imported. The Python tests also exhaust both
 guard and selection policies and reverse each synthetic roster.
+
+### Mixed-precision metric tolerances can silently pass
+
+[pytest #15767](https://github.com/pytest-dev/pytest/issues/15767) reports
+that a NumPy float16 array containing exactly 1.0 passes
+`pytest.approx(1.0004)` with default tolerance on NumPy 2. A Python float
+of the same observed value fails.
+
+The [native replay](numpy_float_band_replay.py) compares 252 synthetic
+finite pairs per NumPy version, varying binary16/32/64, six reference
+magnitudes, seven offsets, and two relative tolerances with absolute
+tolerance fixed to 10⁻¹². It runs actual pytest 9.2.0 and checks an
+independent exact rational comparison of the original IEEE values.
+
+| NumPy | dtype | rel | array false accepts (42 cases) |
+|---|---|---:|---:|
+| 1.26.4 | all tested | both | 0 |
+| 2.5.5 | binary16 | 10⁻⁶ | 15 |
+| 2.5.5 | binary16 | 10⁻⁹ | 21 |
+| 2.5.5 | binary32 | 10⁻⁹ | 10 |
+| 2.5.5 | remaining | tested | 0 |
+
+No false rejects or scalar mismatches in this bounded sweep. See
+[actual 1.x results](observed-numpy-float-band-v1.json) and
+[actual 2.x results](observed-numpy-float-band-v2.json).
+
+The standalone [mixed-float band receipt](mixed_float_band_receipt.py)
+accepts exact finite IEEE bits in big-endian hexadecimal, not projected
+decimal displays. The approved reference controls the relative/absolute
+tolerance as exact decimal strings. The comparison is
+`abs(actual-reference) <= max(abs(reference)*rel, abs)`,
+without casting one operand into the other's dtype. A pinned independent
+plan and unique row identities are required.
+
+```json
+{"schema":"ranklineage.mixed-float-band.v1","rows":[{"id":"metric-a","dtype":"binary64","bits":"3ff001a36e2eb1c4","rel":"0.000001","abs":"0.000000000001"}]}
+```
+
+The corresponding observed row has the same ID and its original dtype
+and bits, e.g. `"dtype":"binary16","bits":"3c00"`.
+
+```sh
+python -S -B -m mixed_float_band_receipt approved.json observed.json --require-approved-sha256 PIN
+```
+
+Exit 0 = all within exact bounds, 1 = missing/extra/out-of-band rows,
+2 = malformed or unavailable evidence, including nonfinite bit patterns.
+No NumPy or pytest dependency is needed for the verifier. All 65,536
+binary16 encodings are checked against an independent field formula or
+explicit nonfinite refusal. The receipt is not a tolerance recommendation,
+model-accuracy guarantee or recovery of precision lost before observation.

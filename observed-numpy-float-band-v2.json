@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "array_false_accept": 15,
+      "array_false_reject": 0,
+      "cases": 42,
+      "dtype": "binary16",
+      "relative": "0.000001",
+      "scalar_false_accept": 0,
+      "scalar_false_reject": 0
+    },
+    {
+      "array_false_accept": 21,
+      "array_false_reject": 0,
+      "cases": 42,
+      "dtype": "binary16",
+      "relative": "0.000000001",
+      "scalar_false_accept": 0,
+      "scalar_false_reject": 0
+    },
+    {
+      "array_false_accept": 0,
+      "array_false_reject": 0,
+      "cases": 42,
+      "dtype": "binary32",
+      "relative": "0.000001",
+      "scalar_false_accept": 0,
+      "scalar_false_reject": 0
+    },
+    {
+      "array_false_accept": 10,
+      "array_false_reject": 0,
+      "cases": 42,
+      "dtype": "binary32",
+      "relative": "0.000000001",
+      "scalar_false_accept": 0,
+      "scalar_false_reject": 0
+    },
+    {
+      "array_false_accept": 0,
+      "array_false_reject": 0,
+      "cases": 42,
+      "dtype": "binary64",
+      "relative": "0.000001",
+      "scalar_false_accept": 0,
+      "scalar_false_reject": 0
+    },
+    {
+      "array_false_accept": 0,
+      "array_false_reject": 0,
+      "cases": 42,
+      "dtype": "binary64",
+      "relative": "0.000000001",
+      "scalar_false_accept": 0,
+      "scalar_false_reject": 0
+    }
+  ],
+  "numpy": "2.5.5",
+  "pytest": "9.2.0",
+  "reported_control": true
+}

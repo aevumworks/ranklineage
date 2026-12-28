@@ -87,3 +87,14 @@ jobs:
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_paired_topk_priority_receipt.PairedTopKPriorityTests.test_native_fixed_grid_shared_witnesses'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require fresh exact native vote export
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_try_paired_topk_priority.TopKTrialTests.test_native_vote_export_exact'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require native mixed precision tolerance replay across NumPy versions
+        run: |
+          python -S -B -m unittest test_mixed_float_band_receipt -v
+          python -m venv .float-band-v1
+          .float-band-v1/bin/pip install numpy==1.26.4 pytest==9.2.0
+          .float-band-v1/bin/python -B numpy_float_band_replay.py > observed-numpy-band-v1-run.json
+          python -c "import json;assert json.load(open('observed-numpy-band-v1-run.json'))==json.load(open('observed-numpy-float-band-v1.json'))"
+          python -m venv .float-band-v2
+          .float-band-v2/bin/pip install numpy==2.5.5 pytest==9.2.0
+          .float-band-v2/bin/python -B numpy_float_band_replay.py > observed-numpy-band-v2-run.json
+          python -c "import json;assert json.load(open('observed-numpy-band-v2-run.json'))==json.load(open('observed-numpy-float-band-v2.json'))"
