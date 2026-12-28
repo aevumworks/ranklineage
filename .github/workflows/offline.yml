@@ -36,6 +36,16 @@ jobs:
           curl -fsSL --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/baa163388559024af299922798d278209efe9f49/apps/computer/benchmarks/real-app-eval/lib/macos_fixtures.mjs -o fixture-helper.mjs
           node linger_m7_order_replay.mjs fixture-daily.mjs fixture-helper.mjs > observed-linger-m7.json
           python -c "import json; assert json.load(open('observed-linger-m7.json')) == json.load(open('linger-m7-order-observed.json'))"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        with:
+          node-version: '24.24.0'
+      - name: Require native Linger aggregate throughput threshold replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/simplexai-labs/linger/6c9a28db36a3394cad64e1fa189e501288a3698c/apps/node-services/src/agent/runner-gateway/adaptive-limit.ts -o fixture-adaptive-limit.ts
+          node linger_batch_gain_replay.mjs fixture-adaptive-limit.ts > observed-linger-gain.json
+          python -c "import json; assert json.load(open('observed-linger-gain.json')) == json.load(open('linger-batch-gain-observed.json'))"
   native-digits:
     name: Native Digits class identity
     runs-on: ubuntu-latest

@@ -1535,3 +1535,38 @@ No NumPy or pytest dependency is needed for the verifier. All 65,536
 binary16 encodings are checked against an independent field formula or
 explicit nonfinite refusal. The receipt is not a tolerance recommendation,
 model-accuracy guarantee or recovery of precision lost before observation.
+
+### Exact aggregate throughput at a declared gain threshold
+
+[Linger #1972](https://github.com/simplexai-labs/linger/issues/1972)
+reports a BYOK endpoint that never promotes its concurrency. A separate
+isolated boundary experiment runs the actual public `AdaptiveLimit`
+class at commit 6c9a28db36a3394cad64e1fa189e501288a3698c. Two identical
+synthetic workloads contain two samples, fixed input/output token
+counts, and durations in the ratio 11:10. Their mathematical throughput
+gain is exactly 10%, so the inclusive 1.1 rule should qualify them.
+Across 66,430 exact-boundary combinations, 27,189 fail the native first
+probe due to floating-point evaluation; the same 27,189 cannot start
+the immediate second probe. 39,241 promote after two wins. The one-ms
+faster and slower grids (66,430 each) agree with the exact integer
+comparison. This is an isolated synthetic class replay, not a
+diagnosis of the reporter's production queue or a recommendation
+to change concurrency/admission limits.
+
+[Native report](linger-batch-gain-observed.json) uses Node24.24.0
+transform of the exact pinned public source. No endpoint, model,
+account or queue service is called.
+
+```sh
+python -S -B batch_gain_receipt.py metrics.json
+```
+
+Provide a JSON object with `baseline` and `trial` records each containing
+nonnegative integer `samples`, `input_tokens`, `output_tokens`, `wall_ms`,
+and a decimal-string `minimum_gain` such as `"1.1"`. The check requires
+positive durations, at least 32 output tokens per sample and explicit
+average input/output comparable within [1/2, 2]. It compares exact
+rational aggregate throughput without a floating threshold, returns
+0 if the threshold is met, 1 if below, 2 if metrics are invalid or
+incomparable. It does not prove identical workload, latency fairness,
+scheduler behavior or permission to raise concurrency.

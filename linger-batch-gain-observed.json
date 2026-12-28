@@ -1,0 +1,38 @@
+{
+  "source_pinned": true,
+  "model_called": false,
+  "cases": [
+    {
+      "trial_wall_delta_ms": -1,
+      "total": 66430,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "promoted": 66430,
+      "blocked_after_first": 0,
+      "first": null
+    },
+    {
+      "trial_wall_delta_ms": 0,
+      "total": 66430,
+      "false_rejections": 27189,
+      "false_acceptances": 0,
+      "promoted": 39241,
+      "blocked_after_first": 27189,
+      "first": {
+        "base_ms": 1001,
+        "trial_ms": 910,
+        "output_tokens": 64,
+        "outcome": "failed"
+      }
+    },
+    {
+      "trial_wall_delta_ms": 1,
+      "total": 66430,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "promoted": 0,
+      "blocked_after_first": 66430,
+      "first": null
+    }
+  ]
+}
