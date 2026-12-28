@@ -1,0 +1,30 @@
+{
+  "corrected_projection_collisions": {
+    "different_question_collision_groups": 0,
+    "distinct_payloads": 646,
+    "largest_distinct_question_group": 1
+  },
+  "corrected_projection_receipt": {
+    "expected_rows": 648,
+    "findings": {},
+    "matched": true,
+    "matching_rows": 648
+  },
+  "dataset_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "legacy_collisions": {
+    "different_question_collision_groups": 31,
+    "distinct_payloads": 607,
+    "largest_distinct_question_group": 4
+  },
+  "legacy_receipt": {
+    "expected_rows": 648,
+    "findings": {
+      "question": 648
+    },
+    "matched": false,
+    "matching_rows": 0
+  },
+  "mock_calls": 648,
+  "rows": 648,
+  "source_sha256": "4fad43c881f7dbeaef6d72e567824d1a79e61adbb6dc6e37e3c7e2edad21f8b6"
+}

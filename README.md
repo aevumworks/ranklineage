@@ -1669,3 +1669,35 @@ python -B squad_scalar_replay.py dev-v1.1.json /path/to/pinned/scalar-source
 ```
 It verifies the dataset hash and all upstream source hashes. See
 [squad-scalar-observed.json](squad-scalar-observed.json) for exact counts.
+
+### Judge input can collapse distinct human questions
+
+[OpenAI knowledge-retrieval #15](https://github.com/openai/openai-knowledge-retrieval/issues/15)
+reports a missing question in local LLM-judge requests. On the same
+648-question SQuAD numeric slice, the exact pinned `_llm_judge` is
+executed in isolation, with a mock Responses client that captures
+the actual user payload and returns a fixed fictional output. A constant
+fictional system rubric replaces the loaded prompt. No provider call,
+retrieval, scoring of actual answers or production model is involved.
+
+The independent approved field-digest receipt rejects all 648 actual
+requests: the question field is empty while the other three fields match.
+With gold answers used as controlled predictions and the real passage
+held as evidence, 31 groups contain distinct questions with identical
+user payloads (largest group: four distinct questions). An idealized
+projection adding the actual question eliminates all distinct-question
+collisions and matches all 648 row contracts. This projection is not an
+upstream patch or second real model run; two truly identical payloads
+remain valid when the intended fields are themselves identical.
+
+```sh
+python -B squad_judge_request_replay.py dev-v1.1.json /path/to/pinned/scalar-source
+python -S -B -m unittest test_judge_request_receipt
+```
+The standalone `judge_request_receipt.py` compares independently approved
+row IDs with digests of four exact string fields (question, model_answer,
+correct_answer, citation_text) against captured user payload objects.
+The output contains counts only; missing/duplicate/unexpected rows and
+changed fields fail. Exit 0 match, 1 mismatch, 2 unavailable. This is
+field/association acceptance, not a judgment of answer quality or the
+provider's actual interpretation. No raw dataset text is published.

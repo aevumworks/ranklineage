@@ -46,6 +46,11 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json -o dev-v1.1.json
           python -B squad_scalar_replay.py dev-v1.1.json scalar-source > observed-squad-scalar.json
           cmp observed-squad-scalar.json squad-scalar-observed.json
+      - name: Require actual judge request assembly on annotated SQuAD rows
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B squad_judge_request_replay.py dev-v1.1.json scalar-source > observed-squad-judge-request.json
+          cmp observed-squad-judge-request.json squad-judge-request-observed.json
       - name: Replay pinned Linger evaluation predicate without app access
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |
