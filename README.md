@@ -1857,3 +1857,30 @@ does not parse SSE, validate a server's identity, infer missing scores,
 evaluate top-logprob alternatives, authorize dispatch or decide which
 ranking metric to use. Null token bytes differ from empty bytes. Each
 capture is bounded to 4 MiB, 128 choices and 50,000 token entries.
+
+#### Use a captured raw SSE body directly
+
+For the narrow Chat Completions `data:` SSE body format, an independent
+adapter can require the terminal marker and expected finished-choice
+roster before comparing selected logprobs:
+
+```sh
+python -S -B sse_logprob_receipt.py examples/logprob-wire.sse examples/logprob-wire-duplicated.json --response-id fixture --channel content --choices 2 --require-sse-sha256 fa7637f9419e513870b2ca785fd12a50cddc7e1fefea8ece786ce36274bc611e
+```
+
+This fictional example exits 1 for a duplicated selected occurrence.
+It accepts LF or CRLF, comments, and joined data lines, requires the
+independently declared response id/count, one finish per choice and
+a blank-line-terminated `[DONE]` event. Missing terminal or choice,
+unexpected response, duplicate choice, post-finish data for that
+choice or data after DONE returns 2. The exact approved body hash
+is checked before parsing. The adapter uses the original SSE body in
+all twenty native SDK replay cases, not the SDK's parsed final snapshot.
+
+This is deliberately not a general SSE transport or server-authenticity
+check: it reads an already captured bounded UTF-8 body with no network,
+checks selected token occurrences (not text tokenization, alternative
+logprobs, HTTP status, finish reason semantics or actual remote effects),
+and returns counts rather than token content. The caller must supply
+an independently observed response identity, expected choice count and
+source body. Do not treat a self-generated capture as independent proof.

@@ -3,6 +3,7 @@ import asyncio
 import json
 import math
 from logprob_roster_receipt import from_roster, review
+from sse_logprob_receipt import capture as capture_sse
 
 import httpx2
 from openai import AsyncOpenAI, OpenAI, __version__ as sdk_version
@@ -108,7 +109,7 @@ async def run():
             for mode in ("sync", "async"):
                 result = sync_result(frames) if mode == "sync" else await async_result(frames)
                 actual = capture(result, channel)
-                receipt = review(from_roster(frames[0]["id"], channel, approved),
+                receipt = review(capture_sse(body(frames), frames[0]["id"], channel, 2),
                                  from_roster(result.id, channel, actual))
                 if receipt["matches"] != (actual == approved):
                     raise RuntimeError("independent receipt disagrees")

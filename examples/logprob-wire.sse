@@ -1,0 +1,8 @@
+data: {"id": "fixture", "object": "chat.completion.chunk", "choices": [{"index": 0, "finish_reason": null, "logprobs": {"content": [{"token": "\u6c49", "bytes": [230, 177, 137], "logprob": -0.5}, {"token": "\u6c49", "bytes": [230, 177, 137], "logprob": -0.5}]}}]}
+
+data: {"id": "fixture", "object": "chat.completion.chunk", "choices": [{"index": 0, "finish_reason": "stop", "logprobs": null}, {"index": 1, "finish_reason": "length", "logprobs": null}]}
+
+data: {"id": "fixture", "object": "chat.completion.chunk", "choices": []}
+
+data: [DONE]
+

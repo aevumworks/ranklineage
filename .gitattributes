@@ -1,2 +1,3 @@
 digits-topk-votes.json -text
 examples/logprob-approved.json text eol=lf
+examples/logprob-wire.sse text eol=lf whitespace=-blank-at-eof
