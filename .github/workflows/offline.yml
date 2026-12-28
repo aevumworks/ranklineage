@@ -29,6 +29,17 @@ jobs:
         run: python -S -B -m unittest test_quickstart test_split_overlap_csv -v
       - name: Require exact object-result policy controls
         run: python -S -B -m unittest test_object_result_policy_receipt -v
+      - name: Require pinned native scalar judge qualification
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -m pip install pydantic==2.13.4
+          mkdir scalar-source
+          base=https://raw.githubusercontent.com/openai/openai-knowledge-retrieval/f62c5dd49955d2bc793e0a55989863dca61f1ead
+          curl -fsSL --retry 2 --max-time 30 "$base/evals/runners/local_judge.py" -o scalar-source/local_judge.py
+          curl -fsSL --retry 2 --max-time 30 "$base/evals/generator/canonicalize.py" -o scalar-source/canonicalize.py
+          curl -fsSL --retry 2 --max-time 30 "$base/evals/graders/schema.py" -o scalar-source/schema.py
+          python -B scalar_judge_replay.py scalar-source > observed-scalar-judge.json
+          cmp observed-scalar-judge.json scalar-judge-observed.json
       - name: Replay pinned Linger evaluation predicate without app access
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |

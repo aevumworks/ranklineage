@@ -1,0 +1,84 @@
+{
+  "case_groups": {
+    "alias_evidence": {
+      "cases": 30,
+      "exact_mismatch": 0,
+      "expected_pass": 30,
+      "legacy_false_fail": 30,
+      "legacy_false_pass": 0,
+      "legacy_pass": 0
+    },
+    "decimal_equivalent": {
+      "cases": 60,
+      "exact_mismatch": 0,
+      "expected_pass": 60,
+      "legacy_false_fail": 30,
+      "legacy_false_pass": 0,
+      "legacy_pass": 30
+    },
+    "empty_answer": {
+      "cases": 60,
+      "exact_mismatch": 0,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 60,
+      "legacy_pass": 60
+    },
+    "exact": {
+      "cases": 60,
+      "exact_mismatch": 0,
+      "expected_pass": 60,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 0,
+      "legacy_pass": 60
+    },
+    "padded_wrong_answer": {
+      "cases": 30,
+      "exact_mismatch": 0,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 30,
+      "legacy_pass": 30
+    },
+    "prefix_wrong": {
+      "cases": 60,
+      "exact_mismatch": 0,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 60,
+      "legacy_pass": 60
+    },
+    "wrong_evidence": {
+      "cases": 60,
+      "exact_mismatch": 0,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 60,
+      "legacy_pass": 60
+    },
+    "wrong_unit": {
+      "cases": 60,
+      "exact_mismatch": 0,
+      "expected_pass": 0,
+      "legacy_false_fail": 0,
+      "legacy_false_pass": 30,
+      "legacy_pass": 30
+    }
+  },
+  "cases": 420,
+  "paired_systems": {
+    "A": {
+      "exact": 30,
+      "legacy": 0
+    },
+    "B": {
+      "exact": 0,
+      "legacy": 30
+    }
+  },
+  "source_sha256": {
+    "canonicalize.py": "caed31d5e5bf41f01f6b062af22254631c9db5e8031987f434a59bba2102a296",
+    "local_judge.py": "4fad43c881f7dbeaef6d72e567824d1a79e61adbb6dc6e37e3c7e2edad21f8b6",
+    "schema.py": "fc19a55d78bf0534df887095e0ac339d8e373e14768a8575b71d69e3c1b7e27b"
+  }
+}

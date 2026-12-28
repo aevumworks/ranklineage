@@ -1599,3 +1599,35 @@ Three new integer-threshold regressions give 2/3 passes on the original
 class (only the equality case fails), then 9/9 total on the local
 candidate. This is an isolated source-path test, not the upstream
 repository's full required checks or a submitted patch.
+
+### Scalar answer grading can reverse a ranking
+
+[420 deterministic numeric/unit controls](scalar-judge-observed.json) execute
+the exact pinned OpenAI knowledge-retrieval heuristic, canonicalizer and
+Pydantic JudgeDecision from revision f62c5dd49955d2bc793e0a55989863dca61f1ead
+(the isolated function, not retrieval or model calls). Related reports
+[#13](https://github.com/openai/openai-knowledge-retrieval/issues/13) and
+[#15](https://github.com/openai/openai-knowledge-retrieval/issues/15) already
+document adjacent judge problems.
+
+In this strictly synthetic typed task, substring acceptance and inconsistent
+unit normalization produce 240 false passes and 60 false failures. Across
+30 matched fictional tasks, system A answers and cites the exact number in
+years (legacy 0/30, typed 30/30); system B pads the number with a leading
+digit and cites the approved value in compact units (legacy 30/30, typed
+0/30). The evidence values are independently annotated by construction.
+This is not a real model leaderboard or a general natural-language judge.
+
+Use `python -S -B scalar_answer_receipt.py approved.json observed.json`
+for explicit JSON dictionaries keyed by the same item IDs. The approved
+map contains scalar strings; each observed row contains `prediction` and
+an independently annotated `evidence_value`. The bounded decimal + unit
+alias policy does not infer evidence from free text, convert different
+units, or accept unsupported prose/ambiguous answers. Exit 0 all match,
+1 mismatch, 2 invalid/unavailable. Unsupported approved values are refused.
+
+Native replay: download the three pinned files
+`evals/runners/local_judge.py`, `evals/generator/canonicalize.py`, and
+`evals/graders/schema.py` into a temporary folder, install Pydantic 2.13.4,
+and run `python -B scalar_judge_replay.py /path/to/folder`. It verifies all
+three source hashes before execution and uses no credentials or API calls.
