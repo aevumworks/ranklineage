@@ -1,0 +1,568 @@
+{
+  "cases": [
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "together",
+      "mode": "sync",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "together",
+      "mode": "async",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late",
+      "mode": "sync",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late",
+      "mode": "async",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "early_role",
+      "mode": "sync",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "early_role",
+      "mode": "async",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_order",
+      "mode": "sync",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_order",
+      "mode": "async",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        4
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        2
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_repeated",
+      "mode": "sync",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        4
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "content",
+      "expected_counts": [
+        2,
+        2
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_repeated",
+      "mode": "async",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "together",
+      "mode": "sync",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "together",
+      "mode": "async",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late",
+      "mode": "sync",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late",
+      "mode": "async",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "early_role",
+      "mode": "sync",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        1
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.375
+      ],
+      "actual_winners": [
+        1
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "early_role",
+      "mode": "async",
+      "roster_matches": true
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_order",
+      "mode": "sync",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        2
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        1
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_order",
+      "mode": "async",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        4
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        2
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_repeated",
+      "mode": "sync",
+      "roster_matches": false
+    },
+    {
+      "actual_counts": [
+        2,
+        4
+      ],
+      "actual_scores": [
+        -0.5,
+        -0.75
+      ],
+      "actual_winners": [
+        0
+      ],
+      "channel": "refusal",
+      "expected_counts": [
+        2,
+        2
+      ],
+      "expected_scores": [
+        -0.5,
+        -0.375
+      ],
+      "expected_winners": [
+        1
+      ],
+      "layout": "late_repeated",
+      "mode": "async",
+      "roster_matches": false
+    }
+  ],
+  "httpx2": "2.18.2",
+  "ranking_reversals": 12,
+  "roster_mismatches": 12,
+  "sdk": "3.76.1"
+}

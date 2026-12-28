@@ -153,3 +153,19 @@ jobs:
           .float-band-v2/bin/pip install numpy==2.5.5 pytest==9.2.0
           .float-band-v2/bin/python -B numpy_float_band_replay.py > observed-numpy-band-v2-run.json
           python -c "import json;assert json.load(open('observed-numpy-band-v2-run.json'))==json.load(open('observed-numpy-float-band-v2.json'))"
+  sdk-logprob-layout:
+    name: Native SDK logprob layout and rank replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - name: Verify native synthetic stream layouts without provider calls
+        run: |
+          python -m pip install openai==3.76.1 httpx2==2.18.2
+          python -B sdk_logprob_layout_replay.py > actual-logprob.json
+          python -c "import json; a=json.load(open('actual-logprob.json')); b=json.load(open('sdk-logprob-layout-observed.json')); assert a==b and a['ranking_reversals']==12 and len(a['cases'])==20"

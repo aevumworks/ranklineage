@@ -1796,3 +1796,32 @@ python -B squad_judge_pr16_replay.py dev-v1.1.json scalar-source pr16.py
 ```
 
 [Exact observed baseline and candidate counts](squad-judge-pr16-observed.json).
+
+### SDK stream layout can reverse a declared sum-of-logprobs ranking
+
+[OpenAI Python issue #4563](https://github.com/openai/openai-python/issues/4563)
+reports first-logprob duplication when a later choice is introduced.
+This independent native replay measures its consequence for one explicit
+experimental scoring rule (sum of the received token log probabilities).
+
+With OpenAI Python 3.76.1 and HTTPX2 2.18.2, five fictional chunk layouts
+times two channels (content and refusal) times sync/async produce twenty
+actual SDK completions through mock SSE. The intended scores are
+-0.5 for A and -0.375 for B. In twelve late-choice cases, final text
+is unchanged but B's first logprob list is duplicated, giving -0.75;
+the ranking reverses to A. The eight controls preserve both rosters and
+ranking. An explicit repeated-token case proves that deduplicating by
+token text or identical values cannot safely repair the result: A's two
+identical entries and B's two identical entries are legitimate.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2
+python -B sdk_logprob_layout_replay.py
+```
+
+[Recorded native observations](sdk-logprob-layout-observed.json) contain
+per-choice occurrence counts, scores and winners. The reference traverses
+the original ordered fictional wire-frame records by choice and channel,
+not the SDK completion. The mock transport refuses other hosts. No model,
+paid API or live endpoint is used. This is a controlled score-lineage
+study, not a model ranking, production failure rate or upstream fix.
