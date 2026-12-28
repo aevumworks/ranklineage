@@ -56,6 +56,13 @@ jobs:
         run: |
           python -B squad_judge_request_replay.py dev-v1.1.json scalar-source --combined > observed-squad-judge-audit.json
           cmp observed-squad-judge-audit.json squad-judge-audit-observed.json
+      - name: Require actual before-after and span scorer compatibility matrix
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/Harshitranjan07/openai-knowledge-retrieval/8bca91e89be998dc2f789d4ec5a30fd630e484c5/evals/runners/local_judge.py -o pr14.py
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/allenai/bi-att-flow/49004549e9a88b78c359b31481afa7792dbb3f4a/squad/evaluate-v1.1.py -o squad.py
+          python -B squad_scorer_matrix.py dev-v1.1.json scalar-source pr14.py squad.py > observed-scorer-matrix.json
+          cmp observed-scorer-matrix.json squad-scorer-matrix-observed.json
       - name: Replay pinned Linger evaluation predicate without app access
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |

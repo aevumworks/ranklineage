@@ -1733,3 +1733,40 @@ The audit cannot independently infer evidence or semantic meaning.
 ```sh
 python -B squad_judge_request_replay.py dev-v1.1.json /path/to/pinned/scalar-source --combined
 ```
+
+### Before/after compatibility matrix: three scoring objectives
+
+A native replay of the exact existing [upstream PR #14](https://github.com/openai/openai-knowledge-retrieval/pull/14)
+head `8bca91e89be998dc2f789d4ec5a30fd630e484c5` (not our PR), compared with
+its base and the linked [SQuAD v1.1 official string evaluator mirror](https://github.com/allenai/bi-att-flow/blob/49004549e9a88b78c359b31481afa7792dbb3f4a/squad/evaluate-v1.1.py).
+The same independently pinned 648-row human-annotated positive-integer
+slice and five synthetic response variants are unchanged.
+
+| Variant | Base heuristic pass | PR #14 pass | SQuAD EM / full token F1 | Typed numeric pass |
+|---|---:|---:|---:|---:|
+| Exact | 648 | 648 | 648 / 648 | 648 |
+| Equivalent decimal .0 | 648 | 648 | 0 / 0 | 648 |
+| Wrong leading digit | 648 | 648 | 0 / 0 | 0 |
+| Wrong trailing digit | 648 | 648 | 0 / 0 | 0 |
+| Empty | 648 | 0 | 0 / 0 | 0 |
+
+The candidate actually fixes all 648 empty false passes; 1,296 added-digit
+false passes remain on the typed objective. The official span scorer
+normalizes both the equivalent decimal and added trailing digit to the
+same string in this slice, rejecting both against the integer gold. That
+is correct for its specified extractive normalization, not a defect
+claim about SQuAD. A numerical-equivalence evaluation has a different
+objective. The actual full span evaluator aggregates agree with the
+per-row exact match/token F1 counts; neither scorer output is a live
+model result. See [the native matrix](squad-scorer-matrix-observed.json).
+
+To replay, use the pinned data/base files above plus the two pinned
+source files from the links, saved locally as pr14.py and squad.py:
+```sh
+python -B squad_scorer_matrix.py dev-v1.1.json scalar-source pr14.py squad.py
+```
+The replay checks exact source hashes and roster identity. It executes
+the prior/candidate heuristic ASTs with unchanged base canonicalizer
+and schema; PR #14 modifies only the heuristic file and adds a test.
+The span evaluator runs natively in Python against the filtered actual
+dataset. No duplicate upstream PR or contribution claim.
