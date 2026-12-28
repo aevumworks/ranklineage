@@ -12,7 +12,7 @@ from pathlib import Path
 import warnings
 import numpy as np
 from binary_mask_score import score as interval_score
-from strict_binary_rle import intervals
+from strict_binary_rle import iter_intervals
 
 BASE_SHA="3e4ca332f8c61281ebc3457c7fb5503401e32e9a103fed7c4baeb0467bc44b44"
 CANDIDATE_SHA="adc1c5fd5c6584e61587aa652820be5ed6f1aec94d765dc2cb3dafdcf675be83"
@@ -96,8 +96,8 @@ def replay(base,candidate):
         for (tp,fp,fn,tn),y,p in fixtures:
             expected=truth_score(tp,fp,fn)
             h,w=y.shape
-            independent=interval_score(intervals(rle_from_mask(y),h,w),
-                                       intervals(rle_from_mask(p),h,w),h*w)
+            independent=interval_score(iter_intervals(rle_from_mask(y),h,w),
+                                       iter_intervals(rle_from_mask(p),h,w),h*w)
             if (independent["tp"],independent["fp"],independent["fn"],independent["tn"],
                     independent["score_tenths"])!=(tp,fp,fn,tn,expected):
                 raise ValueError("independent interval scorer disagrees with mask counts")

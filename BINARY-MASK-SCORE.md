@@ -8,8 +8,9 @@ independently pinned truth roster, rejects missing/extra/duplicate rows
 or conflicting dimensions, and never drops a malformed row to produce a
 partial average.
 
-It sweeps half-open linear foreground intervals rather than allocating
-height × width arrays. Every pixel is interpreted according to the
+It streams half-open linear foreground intervals rather than allocating
+height × width arrays or materializing all run pairs. It must consume both
+inputs completely: a malformed trailing run still prevents any score. Every pixel is interpreted according to the
 explicit top-down, left-right, 1-indexed RLE convention. The score is
 ten equally weighted strict IoU thresholds, 0.50 to 0.95. Two empty masks
 score 1. The calculation uses integer arithmetic, and the mean is
@@ -51,3 +52,38 @@ masks against the interval scorer, including 101×101 threshold boundaries.
 The existing upstream candidate and interval scorer agree in every
 tested case. The benchmark source and the data are separately scoped:
 the 608 cases are invented, not actual model predictions.
+
+## Sparse and fragmented inputs
+
+The [local benchmark](mask_stream_benchmark.py) compares the same
+validated decimal parser with streaming versus a materialized interval
+list, plus a dense NumPy reference. All three independently agree on all
+six output counts/scores; the two-pass measurement does not impose a
+speed or memory threshold in CI.
+
+In one actual Linux CPython 3.12.16 / NumPy 2.3.5 run the input text was
+already present and excluded from the measurement. The elapsed values
+are the median of three untraced calls; the peak is a separate Python
+`tracemalloc` measurement, not total process RSS.
+
+| Fixture | Streaming auxiliary peak | Materialized list peak | Dense peak |
+| --- | ---: | ---: | ---: |
+| Sparse 2048×2048 | 5,920 B | 21,806 B | 12,583,638 B |
+| Fragmented 512×512 | 5,919 B | 16,736,725 B | 787,158 B |
+| Empty vs sparse 2048×2048 | 3,966 B | 12,607 B | 12,583,638 B |
+
+The fragmented fixture has about 1.12 MB of pre-existing RLE text.
+Streaming took 227 ms and the dense reference 232 ms here, so there is no
+claim of a universal speedup. The sparse values were approximately 0.39
+ms and 3.13 ms respectively. The score sweep needs constant auxiliary
+run-pair state for valid inputs; the batch CLI still loads bounded JSON,
+input strings and the per-image report into memory.
+
+```sh
+python -B mask_stream_benchmark.py
+python -B mask_stream_benchmark.py --measure
+```
+
+The first command reproduces [deterministic score controls](mask-stream-observed.json);
+the second returns fresh measurements (not expected to match the
+[recorded local sample](mask-stream-local-measurement.json)).

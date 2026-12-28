@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "case": "sparse_2048",
+      "pixels": 4194304,
+      "rle_text_bytes": 2736,
+      "score": {
+        "fn": 256,
+        "fp": 256,
+        "score_tenths": 4,
+        "tn": 4192768,
+        "tp": 1024,
+        "union": 1536
+      }
+    },
+    {
+      "case": "fragmented_512",
+      "pixels": 262144,
+      "rle_text_bytes": 1124091,
+      "score": {
+        "fn": 65536,
+        "fp": 65536,
+        "score_tenths": 0,
+        "tn": 65536,
+        "tp": 65536,
+        "union": 196608
+      }
+    },
+    {
+      "case": "empty_2048",
+      "pixels": 4194304,
+      "rle_text_bytes": 1368,
+      "score": {
+        "fn": 0,
+        "fp": 1280,
+        "score_tenths": 0,
+        "tn": 4193024,
+        "tp": 0,
+        "union": 1280
+      }
+    }
+  ],
+  "numpy": "2.3.5"
+}

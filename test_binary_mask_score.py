@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 from binary_mask_score import review,score
-from strict_binary_rle import intervals
+from strict_binary_rle import intervals,iter_intervals
 
 def raw(kind,data):
     return json.dumps({"schema":f"ranklineage.binary-mask-{kind}.v1","rows":data}).encode()
@@ -44,6 +44,14 @@ class ScoreTest(unittest.TestCase):
         b=raw("prediction",[row("a","1 1"),row("b","6 1")])
         with self.assertRaises(ValueError):review(a,b,"0"*64)
         with self.assertRaises(ValueError):review(a,b,sha(a),"0"*64)
+    def test_stream_drain_rejects_trailing_invalid_runs(self):
+        for a,b in (("1 1 6 2",""),("", "1 1 6 2"),("1 1","1 1 6 2"),("1 1 6 2","1 1"),
+                    ("1 1 4","1 1"),("","1")):
+            with self.subTest(a=a,b=b),self.assertRaises(ValueError):
+                score(iter_intervals(a,2,3),iter_intervals(b,2,3),6)
+        a=raw("truth",[row("a","1 1"),row("b","6 2")])
+        b=raw("prediction",[row("a","1 1"),row("b","")])
+        with self.assertRaises(ValueError):review(a,b,sha(a))
     def test_documented_cli_pin_and_reordered_rows(self):
         root=Path(__file__).resolve().parent
         args=[sys.executable,"-S","-B",str(root/"binary_mask_score.py"),

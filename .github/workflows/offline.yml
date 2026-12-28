@@ -114,6 +114,10 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/alibb007/mle-bench/43ff59fc570ab4e63a8021dc37edc39f55a61a11/mlebench/competitions/tgs-salt-identification-challenge/grade.py -o salt-pr184.py
           python -B salt_mask_replay.py salt-base.py salt-pr184.py > actual-salt-mask.json
           cmp actual-salt-mask.json salt-mask-observed.json
+      - name: Require exact streaming/list/dense binary mask count agreement
+        run: |
+          python -B mask_stream_benchmark.py > actual-mask-stream.json
+          cmp actual-mask-stream.json mask-stream-observed.json
       - name: Require actual full mask grader and shared RLE validation replay
         run: |
           curl -fsSL --retry 2 --max-time 30 'https://raw.githubusercontent.com/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/utils.py?raw=1' -o salt-utils.py

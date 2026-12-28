@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "case": "sparse_2048",
+      "measurements": {
+        "dense_numpy": {
+          "median_elapsed_ns": 3130801,
+          "traced_peak_bytes": 12583638
+        },
+        "interval_list": {
+          "median_elapsed_ns": 392902,
+          "traced_peak_bytes": 21806
+        },
+        "interval_stream": {
+          "median_elapsed_ns": 388711,
+          "traced_peak_bytes": 5920
+        }
+      },
+      "pixels": 4194304,
+      "rle_text_bytes": 2736,
+      "score": {
+        "fn": 256,
+        "fp": 256,
+        "score_tenths": 4,
+        "tn": 4192768,
+        "tp": 1024,
+        "union": 1536
+      }
+    },
+    {
+      "case": "fragmented_512",
+      "measurements": {
+        "dense_numpy": {
+          "median_elapsed_ns": 232332473,
+          "traced_peak_bytes": 787158
+        },
+        "interval_list": {
+          "median_elapsed_ns": 243653896,
+          "traced_peak_bytes": 16736725
+        },
+        "interval_stream": {
+          "median_elapsed_ns": 226867595,
+          "traced_peak_bytes": 5919
+        }
+      },
+      "pixels": 262144,
+      "rle_text_bytes": 1124091,
+      "score": {
+        "fn": 65536,
+        "fp": 65536,
+        "score_tenths": 0,
+        "tn": 65536,
+        "tp": 65536,
+        "union": 196608
+      }
+    },
+    {
+      "case": "empty_2048",
+      "measurements": {
+        "dense_numpy": {
+          "median_elapsed_ns": 3261929,
+          "traced_peak_bytes": 12583638
+        },
+        "interval_list": {
+          "median_elapsed_ns": 149273,
+          "traced_peak_bytes": 12607
+        },
+        "interval_stream": {
+          "median_elapsed_ns": 149621,
+          "traced_peak_bytes": 3966
+        }
+      },
+      "pixels": 4194304,
+      "rle_text_bytes": 1368,
+      "score": {
+        "fn": 0,
+        "fp": 1280,
+        "score_tenths": 0,
+        "tn": 4193024,
+        "tp": 0,
+        "union": 1280
+      }
+    }
+  ],
+  "measurement_scope": "input RLE text already present; median of three untraced local calls; separate tracemalloc peak, not RSS",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16"
+}

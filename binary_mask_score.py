@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from strict_binary_rle import intervals
+from strict_binary_rle import iter_intervals,validate_shape
 
 MAX_BYTES=8*1024*1024
 MAX_ROWS=4096
@@ -54,20 +54,31 @@ def rows(obj,kind):
         if not isinstance(ident,str) or not ID.fullmatch(ident) or ident in result:
             raise ValueError("invalid or duplicate row identity")
         h,w=row["height"],row["width"]
-        result[ident]=(h,w,intervals(row["rle"],h,w))
+        validate_shape(row["rle"],h,w)
+        result[ident]=(h,w,row["rle"])
     return result
 
 
 def score(truth,prediction,pixels):
     """Sweep sorted half-open intervals; no raster allocation or floating point."""
-    i=j=intersection=0
-    while i<len(truth) and j<len(prediction):
-        a,b=truth[i];c,d=prediction[j]
-        intersection+=max(0,min(b,d)-max(a,c))
-        if b<=d:i+=1
-        if d<=b:j+=1
-    true_area=sum(b-a for a,b in truth)
-    pred_area=sum(b-a for a,b in prediction)
+    # Consume each validated source completely, even when its counterpart
+    # is empty or ends earlier. A late malformed pair must not yield a score.
+    truth=iter(truth);prediction=iter(prediction)
+    true_area=pred_area=intersection=0
+    a=next(truth,None);b=next(prediction,None)
+    if a is not None:true_area+=a[1]-a[0]
+    if b is not None:pred_area+=b[1]-b[0]
+    while a is not None and b is not None:
+        intersection+=max(0,min(a[1],b[1])-max(a[0],b[0]))
+        a_end,b_end=a[1],b[1]
+        if a_end<=b_end:
+            a=next(truth,None)
+            if a is not None:true_area+=a[1]-a[0]
+        if b_end<=a_end:
+            b=next(prediction,None)
+            if b is not None:pred_area+=b[1]-b[0]
+    for lo,hi in truth:true_area+=hi-lo
+    for lo,hi in prediction:pred_area+=hi-lo
     union=true_area+pred_area-intersection
     tenths=10 if union==0 else sum(20*intersection>k*union for k in range(10,20))
     return {"tp":intersection,"fp":pred_area-intersection,"fn":true_area-intersection,
@@ -84,7 +95,7 @@ def review(reference_raw,prediction_raw,reference_pin,prediction_pin=None):
     for idx,(ident,(h,w,runs)) in enumerate(truth.items()):
         ph,pw,pred=prediction[ident]
         if (h,w)!=(ph,pw):raise ValueError("raster dimensions differ")
-        outcomes.append({"ordinal":idx,"id":ident,**score(runs,pred,h*w)})
+        outcomes.append({"ordinal":idx,"id":ident,**score(iter_intervals(runs,h,w),iter_intervals(pred,h,w),h*w)})
     total=sum(r["score_tenths"] for r in outcomes)
     return {"scope":"strict_binary_mask_threshold_score","reference_sha256":reference_pin,
             "prediction_sha256":digest(prediction_raw),"rows":outcomes,
