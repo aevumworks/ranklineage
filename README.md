@@ -9,6 +9,15 @@ and reports ties rather than breaking them by name.
 
 [SWE-bench case study: the same results, different repository-weight leaders](SWE-REPO-MIX.md).
 
+## Binary segmentation score can reverse a ranking
+
+[Actual MLE-Bench mask grader replay](SALT-MASK-REPLAY.md) independently runs
+the pinned upstream `iou_metric` and existing PR #184 on 608 invented binary
+mask cases. The baseline disagrees with exact strict rational IoU threshold
+scoring in 60 cases and reverses 18 of 1,099 strict within-truth-area rankings;
+the existing candidate agrees in every tested case. No leaderboard, real
+Kaggle data, or model accuracy claim.
+
 ## Try it offline
 
 From a fresh checkout, use Python 3.10+ (standard library only; on Windows,

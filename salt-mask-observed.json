@@ -1,0 +1,68 @@
+{
+  "baseline_source_sha256": "3e4ca332f8c61281ebc3457c7fb5503401e32e9a103fed7c4baeb0467bc44b44",
+  "candidate_source_sha256": "adc1c5fd5c6584e61587aa652820be5ed6f1aec94d765dc2cb3dafdcf675be83",
+  "first_baseline_reversal": {
+    "a": {
+      "baseline": 4,
+      "candidate": 0,
+      "counts": [
+        0,
+        0,
+        6,
+        3
+      ],
+      "reference": 0
+    },
+    "b": {
+      "baseline": 2,
+      "candidate": 2,
+      "counts": [
+        4,
+        1,
+        2,
+        2
+      ],
+      "reference": 2
+    },
+    "truth_foreground": 6
+  },
+  "numpy": "2.3.5",
+  "panels": {
+    "all_2x2_pairs": {
+      "baseline_empty_prediction_mismatches": 5,
+      "baseline_mismatches": 5,
+      "candidate_empty_prediction_mismatches": 0,
+      "candidate_mismatches": 0,
+      "cases": 256
+    },
+    "all_3x3_contingencies": {
+      "baseline_empty_prediction_mismatches": 5,
+      "baseline_mismatches": 5,
+      "candidate_empty_prediction_mismatches": 0,
+      "candidate_mismatches": 0,
+      "cases": 220
+    },
+    "native_shape_empty_prediction": {
+      "baseline_empty_prediction_mismatches": 50,
+      "baseline_mismatches": 50,
+      "candidate_empty_prediction_mismatches": 0,
+      "candidate_mismatches": 0,
+      "cases": 102
+    },
+    "native_shape_thresholds": {
+      "baseline_empty_prediction_mismatches": 0,
+      "baseline_mismatches": 0,
+      "candidate_empty_prediction_mismatches": 0,
+      "candidate_mismatches": 0,
+      "cases": 30
+    }
+  },
+  "score_unit": "tenths",
+  "within_same_truth_area_pairs": {
+    "baseline_reversed": 18,
+    "baseline_ties_instead": 9,
+    "candidate_reversed": 0,
+    "candidate_ties_instead": 0,
+    "strict_reference_pairs": 1099
+  }
+}

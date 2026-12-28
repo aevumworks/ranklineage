@@ -108,6 +108,12 @@ jobs:
           python-version: '3.12'
       - name: Install pinned native replay dependencies
         run: python -m pip install scikit-learn==1.8.0 numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0 pandas==2.2.3
+      - name: Require pinned actual MLE-Bench binary mask grader and existing candidate
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/tgs-salt-identification-challenge/grade.py -o salt-base.py
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/alibb007/mle-bench/43ff59fc570ab4e63a8021dc37edc39f55a61a11/mlebench/competitions/tgs-salt-identification-challenge/grade.py -o salt-pr184.py
+          python -B salt_mask_replay.py salt-base.py salt-pr184.py > actual-salt-mask.json
+          cmp actual-salt-mask.json salt-mask-observed.json
       - name: Require actual class identity replay
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_class_probability_receipt.ClassProbabilityTests.test_native_digits_probability_columns'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require actual preprocessing fit-roster replay
