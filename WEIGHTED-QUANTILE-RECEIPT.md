@@ -45,3 +45,34 @@ python -B weighted_quantile_replay.py
 
 The first command uses only Python standard library. The second requires
 the pinned SciPy and NumPy packages.
+
+## Check independently captured values without installing SciPy
+
+The approved plan contains literal `values`, `weights`, and an ordered
+list of rational `probabilities` as numerator/denominator pairs.
+The captured output is an ordered JSON list of exact integers,
+explicit signed infinities, or null (an unavailable observation
+that never matches). The plan SHA-256 is independently required,
+and the returned receipt includes the captured bytes' SHA-256.
+
+```sh
+python -S -B -m weighted_quantile_receipt plan.json capture.json --plan-sha256 APPROVED_PLAN_HEX
+```
+
+Exit 0 means exact ordered decisions match, 1 means at least one
+decision or count differs, and 2 means the evidence is unavailable.
+The receipt does not prove that the captured results actually came
+from a particular implementation.
+
+To verify real SciPy 1.17.0 output examples without installing it:
+
+```sh
+python -S -B try_weighted_quantile.py
+```
+
+The native, reordered, filtered and expanded captures are rejected;
+only the direct-rank capture matches every expected quantile. A
+stale plan digest is refused. The original files remain unchanged.
+The native capture fixture can separately be regenerated with
+`python -B capture_weighted_quantile_demo.py OUTPUT_DIRECTORY`
+using the pinned SciPy and NumPy versions.

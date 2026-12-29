@@ -1,9 +1,9 @@
 name: Native weighted inverse CDF boundaries
 on:
   push:
-    paths: ['.github/workflows/weighted-quantile.yml','weighted_quantile_receipt.py','weighted_quantile_replay.py','test_weighted_quantile_receipt.py','weighted-quantile-*-observed.json','WEIGHTED-QUANTILE-RECEIPT.md']
+    paths: ['.github/workflows/weighted-quantile.yml','weighted_quantile_receipt.py','weighted_quantile_replay.py','test_weighted_quantile_receipt.py','weighted-quantile-*-observed.json','WEIGHTED-QUANTILE-RECEIPT.md','capture_weighted_quantile_demo.py','try_weighted_quantile.py','try-weighted-quantile-observed.json','studies/weighted-quantile/**']
   pull_request:
-    paths: ['.github/workflows/weighted-quantile.yml','weighted_quantile_receipt.py','weighted_quantile_replay.py','test_weighted_quantile_receipt.py','weighted-quantile-*-observed.json','WEIGHTED-QUANTILE-RECEIPT.md']
+    paths: ['.github/workflows/weighted-quantile.yml','weighted_quantile_receipt.py','weighted_quantile_replay.py','test_weighted_quantile_receipt.py','weighted-quantile-*-observed.json','WEIGHTED-QUANTILE-RECEIPT.md','capture_weighted_quantile_demo.py','try_weighted_quantile.py','try-weighted-quantile-observed.json','studies/weighted-quantile/**']
 permissions:
   contents: read
 jobs:
@@ -27,3 +27,10 @@ jobs:
       - run: |
           python -B weighted_quantile_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('weighted-quantile-${{ matrix.report }}-observed.json'))"
+      - run: |
+          python -S -B try_weighted_quantile.py > trial.json
+          python -c "import json;assert json.load(open('trial.json'))==json.load(open('try-weighted-quantile-observed.json'))"
+      - if: matrix.report == '117'
+        run: |
+          python -B capture_weighted_quantile_demo.py actual-captures
+          python -c "from pathlib import Path; root=Path('studies/weighted-quantile'); got=Path('actual-captures'); assert set(x.name for x in root.iterdir())==set(x.name for x in got.iterdir()); assert all(x.read_bytes()==(root/x.name).read_bytes() for x in got.iterdir())"

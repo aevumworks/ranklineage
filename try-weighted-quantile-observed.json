@@ -1,0 +1,1 @@
+{"cases": [{"case": "native", "exit": 1, "mismatch_indices": [1, 2]}, {"case": "reordered", "exit": 1, "mismatch_indices": [2]}, {"case": "filtered", "exit": 1, "mismatch_indices": [2]}, {"case": "expanded", "exit": 1, "mismatch_indices": [2]}, {"case": "direct_rank", "exit": 0, "mismatch_indices": []}], "stale_pin_refused": true, "unchanged_inputs": true}
