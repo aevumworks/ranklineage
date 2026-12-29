@@ -1,0 +1,144 @@
+{
+  "capture_sha256": "3cdeeeba86a2761b0b4ad9f60d867e7af2e717bfa6a8c0f7e537d3a3f8a551ae",
+  "cases": [
+    {
+      "case": "pool-ceil-only",
+      "engine": "cpu",
+      "receipt": {
+        "different_indexes": [],
+        "expected_count": 2,
+        "matched": true,
+        "observed_count": 2,
+        "window_denominators": [
+          2,
+          1
+        ]
+      },
+      "status": "matched"
+    },
+    {
+      "case": "pool-ceil-only",
+      "engine": "reference",
+      "receipt": {
+        "different_indexes": [
+          1
+        ],
+        "expected_count": 2,
+        "matched": false,
+        "observed_count": 2,
+        "window_denominators": [
+          2,
+          1
+        ]
+      },
+      "status": "different"
+    },
+    {
+      "case": "pool-declared",
+      "engine": "cpu",
+      "receipt": {
+        "different_indexes": [],
+        "expected_count": 2,
+        "matched": true,
+        "observed_count": 2,
+        "window_denominators": [
+          2,
+          2
+        ]
+      },
+      "status": "matched"
+    },
+    {
+      "case": "pool-declared",
+      "engine": "reference",
+      "receipt": {
+        "different_indexes": [],
+        "expected_count": 2,
+        "matched": true,
+        "observed_count": 2,
+        "window_denominators": [
+          2,
+          2
+        ]
+      },
+      "status": "matched"
+    },
+    {
+      "case": "attention-broadcast",
+      "engine": "cpu",
+      "status": "unavailable"
+    },
+    {
+      "case": "attention-broadcast",
+      "engine": "reference",
+      "receipt": {
+        "different_queries": [
+          1
+        ],
+        "expected_queries": 2,
+        "expected_shape": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "matched": false,
+        "observed_queries": 2,
+        "observed_shape": [
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "status": "different"
+    },
+    {
+      "case": "attention-explicit",
+      "engine": "cpu",
+      "receipt": {
+        "different_queries": [],
+        "expected_queries": 2,
+        "expected_shape": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "matched": true,
+        "observed_queries": 2,
+        "observed_shape": [
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "status": "matched"
+    },
+    {
+      "case": "attention-explicit",
+      "engine": "reference",
+      "receipt": {
+        "different_queries": [],
+        "expected_queries": 2,
+        "expected_shape": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "matched": true,
+        "observed_queries": 2,
+        "observed_shape": [
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "status": "matched"
+    }
+  ],
+  "demo_ok": true
+}

@@ -47,14 +47,33 @@ def review(plan,observed):
             "different_flat_indexes":[i for i,(a,b) in enumerate(zip(expected["values"],observed["values"])) if a!=b],
             "expected_cells":len(expected["values"]),"observed_cells":len(observed["values"])}
 
+def review_uniform(plan,observed):
+    if type(plan) is not dict or set(plan)!={"mask","value_vector"}:
+        raise ValueError("explicit mask and value vector")
+    expected=uniform_values(plan["mask"],plan["value_vector"])
+    if type(observed) is not dict or set(observed)!={"shape","values"} or type(observed["shape"]) is not list or any(type(x) is not int for x in observed["shape"]):
+        raise ValueError("explicit observed output shape")
+    values=observed["values"]
+    if type(values) is not list or len(values)>MAX_AXIS:raise ValueError("observed rational vector")
+    fractions=[]
+    for pair in values:
+        if type(pair) is not list or len(pair)!=2 or any(type(v) is not int for v in pair) or not -(2**63)<=pair[0]<=2**63-1 or not 1<=pair[1]<=2**63-1:
+            raise ValueError("observed rational pair")
+        fractions.append(Fraction(*pair))
+    shape=[1,1,len(expected),1]
+    wrong=[i for i,(a,b) in enumerate(zip(expected,fractions)) if Fraction(*a)!=b]
+    return {"matched":observed["shape"]==shape and len(fractions)==len(expected) and not wrong,
+            "expected_shape":shape,"observed_shape":observed["shape"],"different_queries":wrong,
+            "expected_queries":len(expected),"observed_queries":len(fractions)}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("plan",type=Path);p.add_argument("observed",type=Path);p.add_argument("--plan-sha256",required=True)
-    a=p.parse_args()
+    p.add_argument("--uniform-output",action="store_true");a=p.parse_args()
     try:
         raw,plan=_read(a.plan)
         if hashlib.sha256(raw).hexdigest()!=a.plan_sha256:raise ValueError("plan pin")
-        _,observed=_read(a.observed);r=review(plan,observed)
+        _,observed=_read(a.observed);r=(review_uniform if a.uniform_output else review)(plan,observed)
     except (OSError,ValueError,TypeError,RecursionError):p.exit(2,"mask evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matched"])
 if __name__=="__main__":raise SystemExit(main())

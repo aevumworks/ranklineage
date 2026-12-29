@@ -16,3 +16,10 @@ class CausalMaskTests(unittest.TestCase):
         self.assertFalse(review(p,{"shape":[2,2],"values":[True,False]*2})["matched"])
         with self.assertRaises(ValueError):expand(dict(p,shape=[2,1,2,2]))
         with self.assertRaises(ValueError):expand(dict(p,values=[1,False,False,True]))
+    def test_uniform_output_shape_and_values(self):
+        from causal_mask_receipt import review_uniform
+        mask={"queries":2,"keys":4,"shape":[4],"values":[False,True,True,True]}
+        p={"mask":mask,"value_vector":[0,6,12,18]}
+        self.assertTrue(review_uniform(p,{"shape":[1,1,2,1],"values":[[0,1],[6,1]]})["matched"])
+        self.assertFalse(review_uniform(p,{"shape":[1,1,2,1],"values":[[0,1],[0,1]]})["matched"])
+        self.assertFalse(review_uniform(p,{"shape":[2],"values":[[0,1],[6,1]]})["matched"])

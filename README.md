@@ -1,5 +1,7 @@
 # RankLineage
 
+**ONNX deployment QA:** [Try captured real pool/attention outputs](OPERATOR-RECEIPTS-DEMO.md) with Python only, without installing a model runtime.
+
 [![Offline receipts](https://github.com/aevumworks/ranklineage/actions/workflows/offline.yml/badge.svg)](https://github.com/aevumworks/ranklineage/actions/workflows/offline.yml)
 
 **The leaderboard winner changed. Did the runs, the formula, or the roster change?**

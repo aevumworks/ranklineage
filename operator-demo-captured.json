@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "case": "pool-ceil-only",
+      "kind": "pool",
+      "model_sha256": "0f16f6ba171c0a59a1ba446c68a5408b3677ea349502d99143ea34a4c5de5e6c",
+      "outputs": {
+        "cpu": {
+          "shape": [
+            1,
+            1,
+            2
+          ],
+          "status": "observed",
+          "values": [
+            [
+              3,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        "reference": {
+          "shape": [
+            1,
+            1,
+            2
+          ],
+          "status": "observed",
+          "values": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "plan": {
+        "ceil_mode": true,
+        "count_include_pad": true,
+        "kernel": 2,
+        "pads": [
+          0,
+          0
+        ],
+        "stride": 2,
+        "values": [
+          2,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "case": "pool-declared",
+      "kind": "pool",
+      "model_sha256": "b68a9a6ce6c5637a6c0c072542f988de5be55da759fc673fa9aedd1dd2370c66",
+      "outputs": {
+        "cpu": {
+          "shape": [
+            1,
+            1,
+            2
+          ],
+          "status": "observed",
+          "values": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        "reference": {
+          "shape": [
+            1,
+            1,
+            2
+          ],
+          "status": "observed",
+          "values": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "plan": {
+        "ceil_mode": true,
+        "count_include_pad": true,
+        "kernel": 2,
+        "pads": [
+          0,
+          1
+        ],
+        "stride": 2,
+        "values": [
+          2,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "case": "attention-broadcast",
+      "kind": "attention",
+      "model_sha256": "9aa1ccc33d5cda463089afb7189dfe94e6a537f534e105e9d7b4772ca2e57f0b",
+      "outputs": {
+        "cpu": {
+          "status": "unavailable"
+        },
+        "reference": {
+          "shape": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "status": "observed",
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "plan": {
+        "mask": {
+          "keys": 4,
+          "queries": 2,
+          "shape": [
+            1,
+            4
+          ],
+          "values": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        "value_vector": [
+          0,
+          6,
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "case": "attention-explicit",
+      "kind": "attention",
+      "model_sha256": "890fb9b733f4fd42a3668efbfce5b86f84cb0b70037d90dbe06287a9869813e6",
+      "outputs": {
+        "cpu": {
+          "shape": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "status": "observed",
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        "reference": {
+          "shape": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "status": "observed",
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        }
+      },
+      "plan": {
+        "mask": {
+          "keys": 4,
+          "queries": 2,
+          "shape": [
+            1,
+            4
+          ],
+          "values": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        "value_vector": [
+          0,
+          6,
+          12,
+          18
+        ]
+      }
+    }
+  ],
+  "numpy": "2.6.0",
+  "onnx": "1.24.0",
+  "ort": "1.31.0"
+}

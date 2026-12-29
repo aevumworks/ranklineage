@@ -43,3 +43,6 @@ correctness. Only the stated shape subset is admitted.
 Native replay: install `onnx==1.24.0 onnxruntime==1.31.0 numpy==2.6.0`
 and run `python causal_mask_replay.py`. For a separate denominator
 boundary check, see [AveragePool receipt](AVERAGE-POOL-RECEIPT.md).
+
+For exact captured output verification, including the uniform-value CLI mode,
+see [operator receipts demo](OPERATOR-RECEIPTS-DEMO.md).
