@@ -1,0 +1,1067 @@
+{
+  "contract": {
+    "cases": {
+      "grader_invalid_1": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "grader_invalid_2": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "grader_invalid_3": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "grader_invalid_4": {
+        "accepted": false,
+        "exception": "InvalidSubmissionError"
+      },
+      "invalid_arg_1": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_arg_2": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_arg_3": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_1": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_10": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_11": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_12": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_2": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_3": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_4": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_5": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_6": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_7": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_8": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "invalid_pair_9": {
+        "accepted": false,
+        "exception": "AssertionError"
+      },
+      "valid_mask_1": {
+        "accepted": true,
+        "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+      },
+      "valid_mask_2": {
+        "accepted": true,
+        "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+      },
+      "valid_mask_3": {
+        "accepted": true,
+        "result_sha256": "cf6e552fd641c0516fc557a73c7a03abd5893bbbef5b8918eb9d32f512e16fad"
+      },
+      "valid_mask_4": {
+        "accepted": true,
+        "result_sha256": "7a9b1d537e8f8ad74dc6947498d38b9a813ff57b146c12026dbfb43e29fd5ac4"
+      },
+      "valid_mask_5": {
+        "accepted": true,
+        "result_sha256": "3bf6eaeea964c5b21ff0d9d89c50d0f5497019363d1925b41f9f7acc398d3c27"
+      },
+      "valid_mask_6": {
+        "accepted": true,
+        "result_sha256": "c614ec4d6f0ee774e57c9aca3474fd5dadc53c3d0614ef20526197e4e9de0961"
+      }
+    },
+    "version": 1
+  },
+  "contract_sha256": "62254d80151ee42b99f0f2111b367f05d6a61863c4e6156b9b412b53f525e757",
+  "datasets_downloaded": 0,
+  "live_api_calls": 0,
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "variants": {
+    "baseline": {
+      "observations": [
+        {
+          "case": "invalid_pair_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "d3f9582f85045c50038bc4696d1e2150bcf54d6d898d906e133c5ca4e839bb41"
+          }
+        },
+        {
+          "case": "invalid_pair_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "7a9b1d537e8f8ad74dc6947498d38b9a813ff57b146c12026dbfb43e29fd5ac4"
+          }
+        },
+        {
+          "case": "invalid_pair_4",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_5",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "c614ec4d6f0ee774e57c9aca3474fd5dadc53c3d0614ef20526197e4e9de0961"
+          }
+        },
+        {
+          "case": "invalid_pair_6",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_7",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_8",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_9",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_10",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_11",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_12",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "valid_mask_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "cf6e552fd641c0516fc557a73c7a03abd5893bbbef5b8918eb9d32f512e16fad"
+          }
+        },
+        {
+          "case": "valid_mask_4",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "7a9b1d537e8f8ad74dc6947498d38b9a813ff57b146c12026dbfb43e29fd5ac4"
+          }
+        },
+        {
+          "case": "valid_mask_5",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "3bf6eaeea964c5b21ff0d9d89c50d0f5497019363d1925b41f9f7acc398d3c27"
+          }
+        },
+        {
+          "case": "valid_mask_6",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "c614ec4d6f0ee774e57c9aca3474fd5dadc53c3d0614ef20526197e4e9de0961"
+          }
+        },
+        {
+          "case": "grader_invalid_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6955b946a06ad2d27d9834e5afbf4d29b628e8367c8b3a5a4219dc4068eb876e"
+          }
+        },
+        {
+          "case": "grader_invalid_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6955b946a06ad2d27d9834e5afbf4d29b628e8367c8b3a5a4219dc4068eb876e"
+          }
+        },
+        {
+          "case": "grader_invalid_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "grader_invalid_4",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "invalid_pair_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "d3f9582f85045c50038bc4696d1e2150bcf54d6d898d906e133c5ca4e839bb41"
+          }
+        },
+        {
+          "case": "invalid_pair_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "7a9b1d537e8f8ad74dc6947498d38b9a813ff57b146c12026dbfb43e29fd5ac4"
+          }
+        },
+        {
+          "case": "invalid_pair_4",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_5",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "c614ec4d6f0ee774e57c9aca3474fd5dadc53c3d0614ef20526197e4e9de0961"
+          }
+        },
+        {
+          "case": "invalid_pair_6",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_7",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "5cbf39858d7a82a0599d15858def321c45adc01d60884db5b97bd3084c5604fa"
+          }
+        },
+        {
+          "case": "invalid_pair_8",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "5cbf39858d7a82a0599d15858def321c45adc01d60884db5b97bd3084c5604fa"
+          }
+        },
+        {
+          "case": "invalid_pair_9",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_10",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "invalid_pair_11",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "aaa1422a26df70ea556c6b1a31a27ebe48a2db16677d2e2aa6ab4b6179f3cbd3"
+          }
+        },
+        {
+          "case": "invalid_pair_12",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "7650a9314d82436f4d9dbfcd4636aeed80afd448e8d80608f5f055e2918716a7"
+          }
+        },
+        {
+          "case": "invalid_arg_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AttributeError"
+          }
+        },
+        {
+          "case": "invalid_arg_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "TypeError"
+          }
+        },
+        {
+          "case": "invalid_arg_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "TypeError"
+          }
+        },
+        {
+          "case": "valid_mask_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "cf6e552fd641c0516fc557a73c7a03abd5893bbbef5b8918eb9d32f512e16fad"
+          }
+        },
+        {
+          "case": "valid_mask_4",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "7a9b1d537e8f8ad74dc6947498d38b9a813ff57b146c12026dbfb43e29fd5ac4"
+          }
+        },
+        {
+          "case": "valid_mask_5",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "3bf6eaeea964c5b21ff0d9d89c50d0f5497019363d1925b41f9f7acc398d3c27"
+          }
+        },
+        {
+          "case": "valid_mask_6",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "c614ec4d6f0ee774e57c9aca3474fd5dadc53c3d0614ef20526197e4e9de0961"
+          }
+        },
+        {
+          "case": "grader_invalid_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6955b946a06ad2d27d9834e5afbf4d29b628e8367c8b3a5a4219dc4068eb876e"
+          }
+        },
+        {
+          "case": "grader_invalid_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6955b946a06ad2d27d9834e5afbf4d29b628e8367c8b3a5a4219dc4068eb876e"
+          }
+        },
+        {
+          "case": "grader_invalid_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "b4545b3f70d1287d61c0cf7322ee8e2c8fbbedaf64a050e6232c7888d4c313f0"
+          }
+        },
+        {
+          "case": "grader_invalid_4",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6955b946a06ad2d27d9834e5afbf4d29b628e8367c8b3a5a4219dc4068eb876e"
+          }
+        }
+      ],
+      "receipt": {
+        "cases": 25,
+        "contract_sha256": "62254d80151ee42b99f0f2111b367f05d6a61863c4e6156b9b412b53f525e757",
+        "failed_observations": [
+          {
+            "case": "grader_invalid_1",
+            "mode": "normal"
+          },
+          {
+            "case": "grader_invalid_1",
+            "mode": "optimized"
+          },
+          {
+            "case": "grader_invalid_2",
+            "mode": "normal"
+          },
+          {
+            "case": "grader_invalid_2",
+            "mode": "optimized"
+          },
+          {
+            "case": "grader_invalid_3",
+            "mode": "optimized"
+          },
+          {
+            "case": "grader_invalid_4",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_arg_1",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_arg_2",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_arg_3",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_1",
+            "mode": "normal"
+          },
+          {
+            "case": "invalid_pair_1",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_10",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_11",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_12",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_2",
+            "mode": "normal"
+          },
+          {
+            "case": "invalid_pair_2",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_3",
+            "mode": "normal"
+          },
+          {
+            "case": "invalid_pair_3",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_4",
+            "mode": "normal"
+          },
+          {
+            "case": "invalid_pair_4",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_5",
+            "mode": "normal"
+          },
+          {
+            "case": "invalid_pair_5",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_6",
+            "mode": "normal"
+          },
+          {
+            "case": "invalid_pair_6",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_7",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_8",
+            "mode": "optimized"
+          },
+          {
+            "case": "invalid_pair_9",
+            "mode": "optimized"
+          }
+        ],
+        "matched": false,
+        "matched_by_mode": {
+          "normal": 17,
+          "optimized": 6
+        },
+        "mode_divergent_cases": [
+          "grader_invalid_3",
+          "grader_invalid_4",
+          "invalid_arg_1",
+          "invalid_arg_2",
+          "invalid_arg_3",
+          "invalid_pair_10",
+          "invalid_pair_11",
+          "invalid_pair_12",
+          "invalid_pair_7",
+          "invalid_pair_8",
+          "invalid_pair_9"
+        ],
+        "scope": "admitted outcomes only; not proof of execution or evaluation validity"
+      }
+    },
+    "explicit_guard_candidate": {
+      "observations": [
+        {
+          "case": "invalid_pair_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_4",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_5",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_6",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_7",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_8",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_9",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_10",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_11",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_12",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "valid_mask_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "cf6e552fd641c0516fc557a73c7a03abd5893bbbef5b8918eb9d32f512e16fad"
+          }
+        },
+        {
+          "case": "valid_mask_4",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "7a9b1d537e8f8ad74dc6947498d38b9a813ff57b146c12026dbfb43e29fd5ac4"
+          }
+        },
+        {
+          "case": "valid_mask_5",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "3bf6eaeea964c5b21ff0d9d89c50d0f5497019363d1925b41f9f7acc398d3c27"
+          }
+        },
+        {
+          "case": "valid_mask_6",
+          "mode": "normal",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "c614ec4d6f0ee774e57c9aca3474fd5dadc53c3d0614ef20526197e4e9de0961"
+          }
+        },
+        {
+          "case": "grader_invalid_1",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "grader_invalid_2",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "grader_invalid_3",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "grader_invalid_4",
+          "mode": "normal",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "invalid_pair_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_4",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_5",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_6",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_7",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_8",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_9",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_10",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_11",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_pair_12",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "invalid_arg_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "AssertionError"
+          }
+        },
+        {
+          "case": "valid_mask_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "6f002e21b92607bbabee7ceb595ff85d3a69294c4a1044c7652cc6afd05d1f57"
+          }
+        },
+        {
+          "case": "valid_mask_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "cf6e552fd641c0516fc557a73c7a03abd5893bbbef5b8918eb9d32f512e16fad"
+          }
+        },
+        {
+          "case": "valid_mask_4",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "7a9b1d537e8f8ad74dc6947498d38b9a813ff57b146c12026dbfb43e29fd5ac4"
+          }
+        },
+        {
+          "case": "valid_mask_5",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "3bf6eaeea964c5b21ff0d9d89c50d0f5497019363d1925b41f9f7acc398d3c27"
+          }
+        },
+        {
+          "case": "valid_mask_6",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": true,
+            "result_sha256": "c614ec4d6f0ee774e57c9aca3474fd5dadc53c3d0614ef20526197e4e9de0961"
+          }
+        },
+        {
+          "case": "grader_invalid_1",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "grader_invalid_2",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "grader_invalid_3",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        },
+        {
+          "case": "grader_invalid_4",
+          "mode": "optimized",
+          "outcome": {
+            "accepted": false,
+            "exception": "InvalidSubmissionError"
+          }
+        }
+      ],
+      "receipt": {
+        "cases": 25,
+        "contract_sha256": "62254d80151ee42b99f0f2111b367f05d6a61863c4e6156b9b412b53f525e757",
+        "failed_observations": [],
+        "matched": true,
+        "matched_by_mode": {
+          "normal": 25,
+          "optimized": 25
+        },
+        "mode_divergent_cases": [],
+        "scope": "admitted outcomes only; not proof of execution or evaluation validity"
+      }
+    }
+  }
+}

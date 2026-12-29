@@ -17,6 +17,8 @@ mask cases. The baseline disagrees with exact strict rational IoU threshold
 scoring in 60 cases and reverses 18 of 1,099 strict within-truth-area rankings;
 the existing candidate agrees in every tested case. No leaderboard, real
 Kaggle data, or model accuracy claim.
+[Execution-mode invariance replay](SALT-RLE-MODE-REPLAY.md): 25 independently specified cases of the actual pinned decoder and grader functions expose 11 changes under Python optimization. Explicit validation retains the intended outcomes in both modes; a separate dependency-free receipt checks admitted result hashes and exception classes.
+
 The [full grader/RLE replay](SALT-RLE-REPLAY.md) separately verifies six
 structurally invalid submissions that both the original and existing
 candidate accept at full credit. An explicit bounded RLE preflight rejects

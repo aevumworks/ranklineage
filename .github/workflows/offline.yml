@@ -145,6 +145,12 @@ jobs:
           curl -fsSL --retry 2 --max-time 30 'https://raw.githubusercontent.com/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/utils.py?raw=1' -o salt-utils.py
           python -B salt_rle_replay.py salt-base.py salt-pr184.py salt-utils.py > actual-salt-rle.json
           cmp actual-salt-rle.json salt-rle-observed.json
+      - name: Require actual execution-mode invariant RLE validation
+        run: |
+          python -B salt_rle_mode_replay.py salt-utils.py salt-base.py > actual-rle-mode.json
+          cmp actual-rle-mode.json salt-rle-mode-observed.json
+          python -S -B -m unittest test_execution_mode_receipt -v
+          python -O -S -B -m unittest test_execution_mode_receipt -v
       - name: Require actual class identity replay
         run: python -c "import unittest; s=unittest.defaultTestLoader.loadTestsFromName('test_class_probability_receipt.ClassProbabilityTests.test_native_digits_probability_columns'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require actual preprocessing fit-roster replay
