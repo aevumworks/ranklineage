@@ -1,0 +1,29 @@
+name: Native binary64 scale-invariant moments
+on:
+  push:
+    paths: ['.github/workflows/scale-moments.yml','scale_moments_receipt.py','scale_moments_replay.py','scale-moments-*-observed.json','test_scale_moments_receipt.py','SCALE-MOMENTS-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/scale-moments.yml','scale_moments_receipt.py','scale_moments_replay.py','scale-moments-*-observed.json','test_scale_moments_receipt.py','SCALE-MOMENTS-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - {version: '1.17.0', report: '117'}
+          - {version: '1.18.1', report: '118'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_scale_moments_receipt
+      - run: python -m pip install numpy==2.3.5 scipy==${{ matrix.version }}
+      - run: |
+          python -B scale_moments_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('scale-moments-${{ matrix.report }}-observed.json'))"

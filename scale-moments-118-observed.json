@@ -1,0 +1,594 @@
+{
+  "numpy": "2.3.5",
+  "rows": [
+    {
+      "exponent": -700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "nonfinite"
+      },
+      "pattern": 0,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "matched"
+      },
+      "pattern": 0,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 0,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 0,
+      "native": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 0,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 0,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 0,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 0,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "nonfinite"
+      },
+      "pattern": 1,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "matched"
+      },
+      "pattern": 1,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 1,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 0,
+      "native": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 1,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 1,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 1,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 1,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "nonfinite"
+      },
+      "pattern": 2,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "matched"
+      },
+      "pattern": 2,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 2,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 0,
+      "native": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 2,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 2,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 2,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 2,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "nonfinite"
+      },
+      "pattern": 3,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 3,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 3,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 0,
+      "native": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 3,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 3,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 3,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 3,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "nonfinite"
+      },
+      "pattern": 4,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "matched"
+      },
+      "pattern": 4,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 4,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 0,
+      "native": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 4,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 4,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 4,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 4,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "nonfinite"
+      },
+      "pattern": 5,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 5,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": -300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 5,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 0,
+      "native": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 5,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 300,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "matched",
+        "zscore": "matched"
+      },
+      "pattern": 5,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 530,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 5,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    },
+    {
+      "exponent": 700,
+      "native": {
+        "kurtosis": "nonfinite",
+        "skew": "nonfinite",
+        "zscore": "different"
+      },
+      "pattern": 5,
+      "scaled": {
+        "kurtosis": "matched",
+        "skew": "matched",
+        "zscore": "matched"
+      }
+    }
+  ],
+  "scipy": "1.18.1"
+}
