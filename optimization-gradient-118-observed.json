@@ -1,0 +1,14 @@
+{
+  "count": 54,
+  "numpy": "2.3.5",
+  "scipy": "1.18.1",
+  "summary": {
+    "short/guarded/rejected/no_receipt": 9,
+    "short/native/rejected/no_receipt": 3,
+    "short/native/success/refused": 6,
+    "valid/guarded/success/accepted": 9,
+    "valid/native/success/accepted": 9,
+    "zero_last/guarded/success/refused": 9,
+    "zero_last/native/success/refused": 9
+  }
+}
