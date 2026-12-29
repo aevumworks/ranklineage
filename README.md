@@ -239,6 +239,12 @@ python -B exact_rank_intervals.py runs.csv
 python -B playbench_rank_interval_replay.py score.py runs.csv
 ```
 
+An independent full-grid oracle additionally enumerates all 19,683 ordered draws separately for each model and all 512 subsets of the nine opponents at each possible focal sum. It evaluates the paired ranks through all ordered shared draws rather than weighted multisets. All 200 integer rank-mass counts agree with the primary implementation, not only the reported quantiles ([oracle output](playbench-rank-oracle-observed.json)).
+
+```sh
+python -S -B playbench_rank_interval_oracle.py runs.csv exact-rank-intervals-observed.json
+```
+
 The [exact integer mass record](exact-rank-intervals-observed.json) and [actual upstream helper replay](playbench-rank-interval-observed.json) are published. The latter verifies exact source/input SHA-256 before running the pinned helper in disposable space. Tests compare exact counts against exhaustive independent and aligned small-grid enumerations, including ties and unequal stage sizes. No game or model is run; source datasets are not redistributed.
 
 ## Reproduced public case: ClickBench Cold Run

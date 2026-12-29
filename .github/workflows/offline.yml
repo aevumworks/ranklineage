@@ -35,6 +35,8 @@ jobs:
           cmp actual-playbench-rank.json playbench-rank-interval-observed.json
           python -S -B exact_rank_intervals.py playbench-runs.csv > actual-exact-rank.json
           cmp actual-exact-rank.json exact-rank-intervals-observed.json
+          python -S -B playbench_rank_interval_oracle.py playbench-runs.csv actual-exact-rank.json > actual-rank-oracle.json
+          cmp actual-rank-oracle.json playbench-rank-oracle-observed.json
       - name: Execute both documented CLI examples
         run: python -S -B -m unittest test_quickstart test_split_overlap_csv -v
       - name: Require exact object-result policy controls

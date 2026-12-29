@@ -1,0 +1,1 @@
+{"distinct_score_support": {"claude-opus-5-5": 4, "deepseek-flash": 284, "gemini-4-carbon": 100, "glm-5.4": 100, "gpt-6.2-astra": 875, "gpt-6.3-astra": 354, "kimi-k3.1-pro": 400, "minimax-m4": 97, "qwen4-max": 100, "step-5": 100}, "matched": true, "models": 10, "opponent_subsets_per_focal_score": 512, "ordered_draws_per_model": 19683, "rank_mass_counts_compared": 200}
