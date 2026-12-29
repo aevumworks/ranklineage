@@ -1,0 +1,205 @@
+{
+  "comparisons": 18,
+  "failures": 5,
+  "pyarrow": "25.0.1",
+  "rows": [
+    {
+      "count": 2000000,
+      "expected_excess": {
+        "denominator": "6666666666665",
+        "numerator": "-8000000000002"
+      },
+      "layout": "contiguous",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2000000,
+      "expected_excess": {
+        "denominator": "6666666666665",
+        "numerator": "-8000000000002"
+      },
+      "layout": "halves",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2000000,
+      "expected_excess": {
+        "denominator": "6666666666665",
+        "numerator": "-8000000000002"
+      },
+      "layout": "interleaved",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2097150,
+      "expected_excess": {
+        "denominator": "21990190612495",
+        "numerator": "-26388228735006"
+      },
+      "layout": "contiguous",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2097150,
+      "expected_excess": {
+        "denominator": "21990190612495",
+        "numerator": "-26388228735006"
+      },
+      "layout": "halves",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2097150,
+      "expected_excess": {
+        "denominator": "21990190612495",
+        "numerator": "-26388228735006"
+      },
+      "layout": "interleaved",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2097152,
+      "expected_excess": {
+        "denominator": "1466015503701",
+        "numerator": "-1759218604442"
+      },
+      "layout": "contiguous",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2097152,
+      "expected_excess": {
+        "denominator": "1466015503701",
+        "numerator": "-1759218604442"
+      },
+      "layout": "halves",
+      "matched": false,
+      "native": "-2.325",
+      "outside_population_lower_bound": true
+    },
+    {
+      "count": 2097152,
+      "expected_excess": {
+        "denominator": "1466015503701",
+        "numerator": "-1759218604442"
+      },
+      "layout": "interleaved",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2097154,
+      "expected_excess": {
+        "denominator": "7330091499525",
+        "numerator": "-8796109799434"
+      },
+      "layout": "contiguous",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2097154,
+      "expected_excess": {
+        "denominator": "7330091499525",
+        "numerator": "-8796109799434"
+      },
+      "layout": "halves",
+      "matched": false,
+      "native": "-2.32500321866",
+      "outside_population_lower_bound": true
+    },
+    {
+      "count": 2097154,
+      "expected_excess": {
+        "denominator": "7330091499525",
+        "numerator": "-8796109799434"
+      },
+      "layout": "interleaved",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2200000,
+      "expected_excess": {
+        "denominator": "8066666666665",
+        "numerator": "-9680000000002"
+      },
+      "layout": "contiguous",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 2200000,
+      "expected_excess": {
+        "denominator": "8066666666665",
+        "numerator": "-9680000000002"
+      },
+      "layout": "halves",
+      "matched": false,
+      "native": "-2.53050827715",
+      "outside_population_lower_bound": true
+    },
+    {
+      "count": 2200000,
+      "expected_excess": {
+        "denominator": "8066666666665",
+        "numerator": "-9680000000002"
+      },
+      "layout": "interleaved",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 4194304,
+      "expected_excess": {
+        "denominator": "29320310074025",
+        "numerator": "-35184372088834"
+      },
+      "layout": "contiguous",
+      "matched": true,
+      "native": "-1.2",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 4194304,
+      "expected_excess": {
+        "denominator": "29320310074025",
+        "numerator": "-35184372088834"
+      },
+      "layout": "halves",
+      "matched": false,
+      "native": "inf",
+      "outside_population_lower_bound": false
+    },
+    {
+      "count": 4194304,
+      "expected_excess": {
+        "denominator": "29320310074025",
+        "numerator": "-35184372088834"
+      },
+      "layout": "interleaved",
+      "matched": false,
+      "native": "inf",
+      "outside_population_lower_bound": false
+    }
+  ]
+}
