@@ -44,3 +44,6 @@ separately validates actual output shape (1,1,n) and float32 projection.
 Reproduce: install `onnx==1.23.2` or `onnx==1.24.0`, together with
 `onnxruntime==1.31.0 numpy==2.6.0`, then run
 `python -B average_pool_replay.py`.
+
+For another checker-valid ONNX inference discrepancy involving broadcast
+shapes, see [Causal mask receipt](CAUSAL-MASK-RECEIPT.md).
