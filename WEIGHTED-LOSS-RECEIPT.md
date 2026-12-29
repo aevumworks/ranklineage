@@ -72,3 +72,6 @@ python -S -B -m unittest test_weighted_loss_receipt -v
 ```
 
 [Recorded native evidence](weighted-loss-observed.json).
+
+For a distinct denominator error in partial ONNX pooling windows, see
+[AveragePool receipt](AVERAGE-POOL-RECEIPT.md).

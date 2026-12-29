@@ -1,0 +1,162 @@
+{
+  "counts": {
+    "cpu": {
+      "checked": 48,
+      "wrong": 0
+    },
+    "reference": {
+      "checked": 48,
+      "wrong": 5
+    }
+  },
+  "examples": [
+    {
+      "actual": [
+        9.0,
+        9.0
+      ],
+      "engine": "reference",
+      "expected": [
+        9.0,
+        18.0
+      ],
+      "plan": {
+        "ceil_mode": true,
+        "count_include_pad": true,
+        "kernel": 2,
+        "pads": [
+          0,
+          0
+        ],
+        "stride": 2,
+        "values": [
+          6,
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "actual": [
+        9.0,
+        21.0,
+        15.0
+      ],
+      "engine": "reference",
+      "expected": [
+        9.0,
+        21.0,
+        30.0
+      ],
+      "plan": {
+        "ceil_mode": true,
+        "count_include_pad": true,
+        "kernel": 2,
+        "pads": [
+          0,
+          0
+        ],
+        "stride": 2,
+        "values": [
+          6,
+          12,
+          18,
+          24,
+          30
+        ]
+      }
+    },
+    {
+      "actual": [
+        12.0,
+        24.0,
+        10.0
+      ],
+      "engine": "reference",
+      "expected": [
+        12.0,
+        24.0,
+        15.0
+      ],
+      "plan": {
+        "ceil_mode": true,
+        "count_include_pad": true,
+        "kernel": 3,
+        "pads": [
+          0,
+          1
+        ],
+        "stride": 2,
+        "values": [
+          6,
+          12,
+          18,
+          24,
+          30
+        ]
+      }
+    },
+    {
+      "actual": [
+        6.0,
+        18.0,
+        18.0
+      ],
+      "engine": "reference",
+      "expected": [
+        6.0,
+        18.0,
+        27.0
+      ],
+      "plan": {
+        "ceil_mode": true,
+        "count_include_pad": true,
+        "kernel": 3,
+        "pads": [
+          1,
+          0
+        ],
+        "stride": 2,
+        "values": [
+          6,
+          12,
+          18,
+          24,
+          30
+        ]
+      }
+    },
+    {
+      "actual": [
+        15.0,
+        22.5
+      ],
+      "engine": "reference",
+      "expected": [
+        15.0,
+        30.0
+      ],
+      "plan": {
+        "ceil_mode": true,
+        "count_include_pad": true,
+        "kernel": 4,
+        "pads": [
+          0,
+          0
+        ],
+        "stride": 3,
+        "values": [
+          6,
+          12,
+          18,
+          24,
+          30,
+          36
+        ]
+      }
+    }
+  ],
+  "numpy": "2.6.0",
+  "onnx": "1.24.0",
+  "onnxruntime": "1.31.0"
+}
