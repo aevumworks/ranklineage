@@ -7,3 +7,6 @@ examples/mask-truth.json text eol=lf
 group-demo-observed.json -text
 exact-kurtosis-27-observed.json -text
 exact-kurtosis-csv-27-observed.json -text
+
+# Byte-pinned native fixture: never translate line endings at checkout.
+/operator-demo-captured.json -text
