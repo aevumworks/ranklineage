@@ -1,0 +1,99 @@
+{
+  "listed_runnable": 3,
+  "planned": 4,
+  "cases": [
+    {
+      "case": "full",
+      "vitest_exit": 0,
+      "receipt": {
+        "accepted": true,
+        "expected_tests": 4,
+        "inventory_matches": true,
+        "missing_tests": 0,
+        "observed_tests": 4,
+        "policy_mismatches": 0,
+        "report": {
+          "all_assertions_executed_and_passed": false,
+          "all_attempted_passed": true,
+          "assertions": 4,
+          "attempted": 3,
+          "executed_pass_rate": "1",
+          "failed": 0,
+          "failed_files": 0,
+          "failed_files_without_failed_assertion": 0,
+          "passed": 3,
+          "reported_success": true,
+          "skipped": 1,
+          "todo": 0,
+          "unique_assertions": 4
+        },
+        "required_not_executed": 0,
+        "required_passed": 3,
+        "required_tests": 3,
+        "unexpected_tests": 0
+      }
+    },
+    {
+      "case": "filtered",
+      "vitest_exit": 0,
+      "receipt": {
+        "accepted": false,
+        "expected_tests": 4,
+        "inventory_matches": false,
+        "missing_tests": 2,
+        "observed_tests": 2,
+        "policy_mismatches": 0,
+        "report": {
+          "all_assertions_executed_and_passed": true,
+          "all_attempted_passed": true,
+          "assertions": 2,
+          "attempted": 2,
+          "executed_pass_rate": "1",
+          "failed": 0,
+          "failed_files": 0,
+          "failed_files_without_failed_assertion": 0,
+          "passed": 2,
+          "reported_success": true,
+          "skipped": 0,
+          "todo": 0,
+          "unique_assertions": 2
+        },
+        "required_not_executed": 1,
+        "required_passed": 2,
+        "required_tests": 3,
+        "unexpected_tests": 0
+      }
+    },
+    {
+      "case": "pattern",
+      "vitest_exit": 0,
+      "receipt": {
+        "accepted": false,
+        "expected_tests": 4,
+        "inventory_matches": false,
+        "missing_tests": 0,
+        "observed_tests": 4,
+        "policy_mismatches": 2,
+        "report": {
+          "all_assertions_executed_and_passed": false,
+          "all_attempted_passed": true,
+          "assertions": 4,
+          "attempted": 1,
+          "executed_pass_rate": "1",
+          "failed": 0,
+          "failed_files": 0,
+          "failed_files_without_failed_assertion": 0,
+          "passed": 1,
+          "reported_success": true,
+          "skipped": 3,
+          "todo": 0,
+          "unique_assertions": 4
+        },
+        "required_not_executed": 2,
+        "required_passed": 1,
+        "required_tests": 3,
+        "unexpected_tests": 0
+      }
+    }
+  ]
+}
