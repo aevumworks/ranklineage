@@ -17,3 +17,6 @@ jobs:
       - run: python -B -m unittest test_qdq_topk_receipt -v
       - run: python qdq_topk_replay.py > actual.json
       - run: python -c "import json; assert json.load(open('actual.json',encoding='utf-8-sig')) == json.load(open('qdq-topk-observed.json',encoding='utf-8'))"
+      - run: python -B -m unittest test_empty_batch_loss_receipt -v
+      - run: python -B empty_batch_loss_replay.py > empty-actual.json
+      - run: python -c "import json; assert json.load(open('empty-actual.json',encoding='utf-8-sig')) == json.load(open('empty-batch-loss-observed.json',encoding='utf-8'))"

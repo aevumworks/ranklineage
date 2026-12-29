@@ -1,0 +1,785 @@
+{
+  "naive_equal_batch_mean": "11/48",
+  "numpy": "2.3.5",
+  "onnx": "1.24.0",
+  "onnxruntime": "1.31.1",
+  "receipts": {
+    "cpu": {
+      "difference_count": 0,
+      "differences": [],
+      "expected_batches": 6,
+      "expected_elements": 8,
+      "loss_mean": "7/8",
+      "loss_sum": "7",
+      "matched": true,
+      "matched_elements": 8,
+      "metric_state": "defined",
+      "observed_batches": 6,
+      "verified_zero_element_batches": 4
+    },
+    "reference": {
+      "difference_count": 1,
+      "differences": [
+        {
+          "id": "batch-0",
+          "reason": "unavailable"
+        }
+      ],
+      "expected_batches": 6,
+      "expected_elements": 8,
+      "loss_mean": null,
+      "loss_sum": null,
+      "matched": false,
+      "matched_elements": 8,
+      "metric_state": "unavailable",
+      "observed_batches": 6,
+      "verified_zero_element_batches": 3
+    }
+  },
+  "rows": [
+    {
+      "engine": "reference",
+      "error_type": "ValueError",
+      "expected_shape": [
+        0
+      ],
+      "input_shape": [
+        0,
+        5
+      ],
+      "reduction": "none",
+      "state": "unavailable",
+      "target_shape": [
+        0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [
+        0
+      ],
+      "input_shape": [
+        0,
+        5
+      ],
+      "reduction": "none",
+      "shape": [
+        0
+      ],
+      "state": "returned",
+      "target_shape": [
+        0
+      ],
+      "values": []
+    },
+    {
+      "engine": "reference",
+      "error_type": "ValueError",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5
+      ],
+      "reduction": "sum",
+      "state": "unavailable",
+      "target_shape": [
+        0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "error_type": "ValueError",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5
+      ],
+      "reduction": "mean",
+      "state": "unavailable",
+      "target_shape": [
+        0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [
+        0,
+        3
+      ],
+      "input_shape": [
+        0,
+        5,
+        3
+      ],
+      "reduction": "none",
+      "shape": [
+        0,
+        3
+      ],
+      "state": "returned",
+      "target_shape": [
+        0,
+        3
+      ],
+      "values": []
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [
+        0,
+        3
+      ],
+      "input_shape": [
+        0,
+        5,
+        3
+      ],
+      "reduction": "none",
+      "shape": [
+        0,
+        3
+      ],
+      "state": "returned",
+      "target_shape": [
+        0,
+        3
+      ],
+      "values": []
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        3
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        3
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        3
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        3
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        3
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        3
+      ],
+      "values": [
+        "nan"
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        3
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        3
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [
+        0,
+        0
+      ],
+      "input_shape": [
+        0,
+        5,
+        0
+      ],
+      "reduction": "none",
+      "shape": [
+        0,
+        0
+      ],
+      "state": "returned",
+      "target_shape": [
+        0,
+        0
+      ],
+      "values": []
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [
+        0,
+        0
+      ],
+      "input_shape": [
+        0,
+        5,
+        0
+      ],
+      "reduction": "none",
+      "shape": [
+        0,
+        0
+      ],
+      "state": "returned",
+      "target_shape": [
+        0,
+        0
+      ],
+      "values": []
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        0
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        0
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        0
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        0
+      ],
+      "values": [
+        "nan"
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        0,
+        5,
+        0
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        0,
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [
+        2,
+        0
+      ],
+      "input_shape": [
+        2,
+        5,
+        0
+      ],
+      "reduction": "none",
+      "shape": [
+        2,
+        0
+      ],
+      "state": "returned",
+      "target_shape": [
+        2,
+        0
+      ],
+      "values": []
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [
+        2,
+        0
+      ],
+      "input_shape": [
+        2,
+        5,
+        0
+      ],
+      "reduction": "none",
+      "shape": [
+        2,
+        0
+      ],
+      "state": "returned",
+      "target_shape": [
+        2,
+        0
+      ],
+      "values": []
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        0
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        0
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        0
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        0
+      ],
+      "values": [
+        "nan"
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        0
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        0
+      ],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [
+        2
+      ],
+      "input_shape": [
+        2,
+        5
+      ],
+      "reduction": "none",
+      "shape": [
+        2
+      ],
+      "state": "returned",
+      "target_shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        0.625
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [
+        2
+      ],
+      "input_shape": [
+        2,
+        5
+      ],
+      "reduction": "none",
+      "shape": [
+        2
+      ],
+      "state": "returned",
+      "target_shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        0.625
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2
+      ],
+      "values": [
+        0.625
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2
+      ],
+      "values": [
+        0.625
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2
+      ],
+      "values": [
+        0.3125
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2
+      ],
+      "values": [
+        0.3125
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [
+        2,
+        3
+      ],
+      "input_shape": [
+        2,
+        5,
+        3
+      ],
+      "reduction": "none",
+      "shape": [
+        2,
+        3
+      ],
+      "state": "returned",
+      "target_shape": [
+        2,
+        3
+      ],
+      "values": [
+        0.0,
+        0.125,
+        0.25,
+        1.875,
+        2.0,
+        2.125
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [
+        2,
+        3
+      ],
+      "input_shape": [
+        2,
+        5,
+        3
+      ],
+      "reduction": "none",
+      "shape": [
+        2,
+        3
+      ],
+      "state": "returned",
+      "target_shape": [
+        2,
+        3
+      ],
+      "values": [
+        0.0,
+        0.125,
+        0.25,
+        1.875,
+        2.0,
+        2.125
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        3
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        3
+      ],
+      "values": [
+        6.375
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        3
+      ],
+      "reduction": "sum",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        3
+      ],
+      "values": [
+        6.375
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "reference",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        3
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        3
+      ],
+      "values": [
+        1.0625
+      ]
+    },
+    {
+      "dtype": "float32",
+      "engine": "cpu",
+      "expected_shape": [],
+      "input_shape": [
+        2,
+        5,
+        3
+      ],
+      "reduction": "mean",
+      "shape": [],
+      "state": "returned",
+      "target_shape": [
+        2,
+        3
+      ],
+      "values": [
+        1.0625
+      ]
+    }
+  ]
+}
