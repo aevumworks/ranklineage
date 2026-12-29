@@ -1,0 +1,525 @@
+{
+  "group_field_comparisons": 350,
+  "pyarrow": "25.0.1",
+  "rows": [
+    {
+      "chunks": 1,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 0,
+      "native_mismatches": [],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 1,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 1,
+      "native_mismatches": [],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 1,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 2,
+      "native_mismatches": [
+        {
+          "field": "min",
+          "group": "b"
+        },
+        {
+          "field": "max",
+          "group": "b"
+        },
+        {
+          "field": "min_max",
+          "group": "b"
+        },
+        {
+          "field": "first",
+          "group": "b"
+        },
+        {
+          "field": "last",
+          "group": "b"
+        },
+        {
+          "field": "first_last",
+          "group": "b"
+        },
+        {
+          "field": "min",
+          "group": "e"
+        },
+        {
+          "field": "max",
+          "group": "e"
+        },
+        {
+          "field": "min_max",
+          "group": "e"
+        },
+        {
+          "field": "first",
+          "group": "e"
+        },
+        {
+          "field": "last",
+          "group": "e"
+        },
+        {
+          "field": "first_last",
+          "group": "e"
+        }
+      ],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 1,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 3,
+      "native_mismatches": [
+        {
+          "field": "min",
+          "group": "a"
+        },
+        {
+          "field": "max",
+          "group": "a"
+        },
+        {
+          "field": "min_max",
+          "group": "a"
+        },
+        {
+          "field": "first",
+          "group": "a"
+        },
+        {
+          "field": "last",
+          "group": "a"
+        },
+        {
+          "field": "first_last",
+          "group": "a"
+        },
+        {
+          "field": "min",
+          "group": "b"
+        },
+        {
+          "field": "max",
+          "group": "b"
+        },
+        {
+          "field": "min_max",
+          "group": "b"
+        },
+        {
+          "field": "first",
+          "group": "b"
+        },
+        {
+          "field": "last",
+          "group": "b"
+        },
+        {
+          "field": "first_last",
+          "group": "b"
+        },
+        {
+          "field": "min",
+          "group": "e"
+        },
+        {
+          "field": "max",
+          "group": "e"
+        },
+        {
+          "field": "min_max",
+          "group": "e"
+        },
+        {
+          "field": "first",
+          "group": "e"
+        },
+        {
+          "field": "last",
+          "group": "e"
+        },
+        {
+          "field": "first_last",
+          "group": "e"
+        }
+      ],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 1,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 4,
+      "native_mismatches": [
+        {
+          "field": "min",
+          "group": "a"
+        },
+        {
+          "field": "max",
+          "group": "a"
+        },
+        {
+          "field": "min_max",
+          "group": "a"
+        },
+        {
+          "field": "first",
+          "group": "a"
+        },
+        {
+          "field": "last",
+          "group": "a"
+        },
+        {
+          "field": "first_last",
+          "group": "a"
+        },
+        {
+          "field": "min",
+          "group": "b"
+        },
+        {
+          "field": "max",
+          "group": "b"
+        },
+        {
+          "field": "min_max",
+          "group": "b"
+        },
+        {
+          "field": "first",
+          "group": "b"
+        },
+        {
+          "field": "last",
+          "group": "b"
+        },
+        {
+          "field": "first_last",
+          "group": "b"
+        },
+        {
+          "field": "min",
+          "group": "d"
+        },
+        {
+          "field": "max",
+          "group": "d"
+        },
+        {
+          "field": "min_max",
+          "group": "d"
+        },
+        {
+          "field": "first",
+          "group": "d"
+        },
+        {
+          "field": "last",
+          "group": "d"
+        },
+        {
+          "field": "first_last",
+          "group": "d"
+        },
+        {
+          "field": "min",
+          "group": "e"
+        },
+        {
+          "field": "max",
+          "group": "e"
+        },
+        {
+          "field": "min_max",
+          "group": "e"
+        },
+        {
+          "field": "first",
+          "group": "e"
+        },
+        {
+          "field": "last",
+          "group": "e"
+        },
+        {
+          "field": "first_last",
+          "group": "e"
+        }
+      ],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 4,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 0,
+      "native_mismatches": [],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 4,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 1,
+      "native_mismatches": [],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 4,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 2,
+      "native_mismatches": [
+        {
+          "field": "min",
+          "group": "b"
+        },
+        {
+          "field": "max",
+          "group": "b"
+        },
+        {
+          "field": "min_max",
+          "group": "b"
+        },
+        {
+          "field": "first",
+          "group": "b"
+        },
+        {
+          "field": "last",
+          "group": "b"
+        },
+        {
+          "field": "first_last",
+          "group": "b"
+        },
+        {
+          "field": "min",
+          "group": "e"
+        },
+        {
+          "field": "max",
+          "group": "e"
+        },
+        {
+          "field": "min_max",
+          "group": "e"
+        },
+        {
+          "field": "first",
+          "group": "e"
+        },
+        {
+          "field": "last",
+          "group": "e"
+        },
+        {
+          "field": "first_last",
+          "group": "e"
+        }
+      ],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 4,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 3,
+      "native_mismatches": [
+        {
+          "field": "min",
+          "group": "a"
+        },
+        {
+          "field": "max",
+          "group": "a"
+        },
+        {
+          "field": "min_max",
+          "group": "a"
+        },
+        {
+          "field": "first",
+          "group": "a"
+        },
+        {
+          "field": "last",
+          "group": "a"
+        },
+        {
+          "field": "first_last",
+          "group": "a"
+        },
+        {
+          "field": "min",
+          "group": "b"
+        },
+        {
+          "field": "max",
+          "group": "b"
+        },
+        {
+          "field": "min_max",
+          "group": "b"
+        },
+        {
+          "field": "first",
+          "group": "b"
+        },
+        {
+          "field": "last",
+          "group": "b"
+        },
+        {
+          "field": "first_last",
+          "group": "b"
+        },
+        {
+          "field": "min",
+          "group": "e"
+        },
+        {
+          "field": "max",
+          "group": "e"
+        },
+        {
+          "field": "min_max",
+          "group": "e"
+        },
+        {
+          "field": "first",
+          "group": "e"
+        },
+        {
+          "field": "last",
+          "group": "e"
+        },
+        {
+          "field": "first_last",
+          "group": "e"
+        }
+      ],
+      "scalar_matched": true
+    },
+    {
+      "chunks": 4,
+      "groups": 5,
+      "independent_mask_matched": true,
+      "min_count": 4,
+      "native_mismatches": [
+        {
+          "field": "min",
+          "group": "a"
+        },
+        {
+          "field": "max",
+          "group": "a"
+        },
+        {
+          "field": "min_max",
+          "group": "a"
+        },
+        {
+          "field": "first",
+          "group": "a"
+        },
+        {
+          "field": "last",
+          "group": "a"
+        },
+        {
+          "field": "first_last",
+          "group": "a"
+        },
+        {
+          "field": "min",
+          "group": "b"
+        },
+        {
+          "field": "max",
+          "group": "b"
+        },
+        {
+          "field": "min_max",
+          "group": "b"
+        },
+        {
+          "field": "first",
+          "group": "b"
+        },
+        {
+          "field": "last",
+          "group": "b"
+        },
+        {
+          "field": "first_last",
+          "group": "b"
+        },
+        {
+          "field": "min",
+          "group": "d"
+        },
+        {
+          "field": "max",
+          "group": "d"
+        },
+        {
+          "field": "min_max",
+          "group": "d"
+        },
+        {
+          "field": "first",
+          "group": "d"
+        },
+        {
+          "field": "last",
+          "group": "d"
+        },
+        {
+          "field": "first_last",
+          "group": "d"
+        },
+        {
+          "field": "min",
+          "group": "e"
+        },
+        {
+          "field": "max",
+          "group": "e"
+        },
+        {
+          "field": "min_max",
+          "group": "e"
+        },
+        {
+          "field": "first",
+          "group": "e"
+        },
+        {
+          "field": "last",
+          "group": "e"
+        },
+        {
+          "field": "first_last",
+          "group": "e"
+        }
+      ],
+      "scalar_matched": true
+    }
+  ],
+  "scenarios": 10
+}

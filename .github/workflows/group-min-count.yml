@@ -1,0 +1,30 @@
+name: Native grouped count boundary
+on:
+  push:
+    paths: ['.github/workflows/group-min-count.yml','group_min_count_receipt.py','group_min_count_replay.py','test_group_min_count_receipt.py','group-min-count-*-observed.json','GROUP-MIN-COUNT-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/group-min-count.yml','group_min_count_receipt.py','group_min_count_replay.py','test_group_min_count_receipt.py','group-min-count-*-observed.json','GROUP-MIN-COUNT-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: '25.0.1', report: '25'}
+          - {version: '27.0.0', report: '27'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_group_min_count_receipt -v
+      - run: python -m pip install pyarrow==${{ matrix.version }}
+      - run: |
+          python -B group_min_count_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json')) == json.load(open('group-min-count-${{ matrix.report }}-observed.json'))"
