@@ -1,0 +1,19 @@
+name: Native QDQ TopK
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install onnx==1.24.0 onnxruntime==1.31.1 numpy==2.3.5
+      - run: python -B -m unittest test_qdq_topk_receipt -v
+      - run: python qdq_topk_replay.py > actual.json
+      - run: python -c "import json; assert json.load(open('actual.json',encoding='utf-8-sig')) == json.load(open('qdq-topk-observed.json',encoding='utf-8'))"

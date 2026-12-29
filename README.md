@@ -1359,6 +1359,8 @@ OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B digits_quota_milp_replay.p
 
 ### Top-k accuracy can change with class tie priority
 
+[Native ONNX QDQ ranking receipt](QDQ-TOPK-RECEIPT.md): two actual engines agree with independent quantized TopK semantics while 5,887 of 19,683 deliberately boundary-heavy decisions change membership. Check conformance separately from required membership/order preservation.
+
 [Shared-priority receipt](topk_priority_receipt.py) computes tight
 minimum and maximum top-k hit counts over all **one shared class
 priority** orders, rather than allow each ambiguous prediction to pick
