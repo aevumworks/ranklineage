@@ -1,0 +1,29 @@
+name: Native weighted inverse CDF boundaries
+on:
+  push:
+    paths: ['.github/workflows/weighted-quantile.yml','weighted_quantile_receipt.py','weighted_quantile_replay.py','test_weighted_quantile_receipt.py','weighted-quantile-*-observed.json','WEIGHTED-QUANTILE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/weighted-quantile.yml','weighted_quantile_receipt.py','weighted_quantile_replay.py','test_weighted_quantile_receipt.py','weighted-quantile-*-observed.json','WEIGHTED-QUANTILE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - {version: '1.17.0', report: '117'}
+          - {version: '1.18.1', report: '118'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_weighted_quantile_receipt
+      - run: python -m pip install numpy==2.3.5 scipy==${{ matrix.version }}
+      - run: |
+          python -B weighted_quantile_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('weighted-quantile-${{ matrix.report }}-observed.json'))"

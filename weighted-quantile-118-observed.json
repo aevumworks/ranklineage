@@ -1,0 +1,168 @@
+{
+  "mismatches": {
+    "direct_rank": 0,
+    "expanded": 294,
+    "filtered": 294,
+    "native": 284
+  },
+  "numpy": "2.3.5",
+  "patterns": [
+    {
+      "expected": [
+        2,
+        2,
+        2,
+        "+inf",
+        "+inf",
+        "+inf"
+      ],
+      "mismatches": {
+        "direct_rank": 0,
+        "expanded": 6,
+        "filtered": 6,
+        "native": 12
+      },
+      "nan_results": {
+        "direct_rank": 0,
+        "expanded": 6,
+        "filtered": 6,
+        "native": 6
+      },
+      "pattern": 0,
+      "permutations": 6,
+      "q70_mismatches": {
+        "direct_rank": 0,
+        "expanded": 0,
+        "filtered": 0,
+        "native": 3
+      },
+      "quantiles": 6
+    },
+    {
+      "expected": [
+        2,
+        2,
+        "+inf",
+        "+inf",
+        "+inf",
+        "+inf"
+      ],
+      "mismatches": {
+        "direct_rank": 0,
+        "expanded": 120,
+        "filtered": 120,
+        "native": 80
+      },
+      "nan_results": {
+        "direct_rank": 0,
+        "expanded": 120,
+        "filtered": 120,
+        "native": 80
+      },
+      "pattern": 1,
+      "permutations": 24,
+      "q70_mismatches": {
+        "direct_rank": 0,
+        "expanded": 24,
+        "filtered": 24,
+        "native": 16
+      },
+      "quantiles": 6
+    },
+    {
+      "expected": [
+        "-inf",
+        "-inf",
+        7,
+        "+inf",
+        "+inf",
+        "+inf"
+      ],
+      "mismatches": {
+        "direct_rank": 0,
+        "expanded": 96,
+        "filtered": 96,
+        "native": 120
+      },
+      "nan_results": {
+        "direct_rank": 0,
+        "expanded": 96,
+        "filtered": 96,
+        "native": 120
+      },
+      "pattern": 2,
+      "permutations": 24,
+      "q70_mismatches": {
+        "direct_rank": 0,
+        "expanded": 0,
+        "filtered": 0,
+        "native": 12
+      },
+      "quantiles": 6
+    },
+    {
+      "expected": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        4
+      ],
+      "mismatches": {
+        "direct_rank": 0,
+        "expanded": 0,
+        "filtered": 0,
+        "native": 0
+      },
+      "nan_results": {
+        "direct_rank": 0,
+        "expanded": 0,
+        "filtered": 0,
+        "native": 0
+      },
+      "pattern": 3,
+      "permutations": 24,
+      "q70_mismatches": {
+        "direct_rank": 0,
+        "expanded": 0,
+        "filtered": 0,
+        "native": 0
+      },
+      "quantiles": 6
+    },
+    {
+      "expected": [
+        "-inf",
+        "-inf",
+        3,
+        3,
+        3,
+        3
+      ],
+      "mismatches": {
+        "direct_rank": 0,
+        "expanded": 72,
+        "filtered": 72,
+        "native": 72
+      },
+      "nan_results": {
+        "direct_rank": 0,
+        "expanded": 72,
+        "filtered": 72,
+        "native": 72
+      },
+      "pattern": 4,
+      "permutations": 24,
+      "q70_mismatches": {
+        "direct_rank": 0,
+        "expanded": 0,
+        "filtered": 0,
+        "native": 0
+      },
+      "quantiles": 6
+    }
+  ],
+  "quantile_decisions_per_method": 612,
+  "scipy": "1.18.1"
+}
