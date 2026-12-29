@@ -45,6 +45,17 @@ jobs:
           python -S -B rsigames_suite_replay.py rsigames-score.py > actual-rsigames-suite.json
           cmp actual-rsigames-suite.json rsigames-suite-observed.json
           python -O -S -B -m unittest test_suite_declaration_receipt -v
+      - name: Require native RSIGame live stop evidence replay
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+        shell: bash
+        run: |
+          mkdir rsigame-live-source
+          base=https://raw.githubusercontent.com/WenyiWU0111/RSIGame/aa60eec5e9a80ee15be287635811351afdba7277/src/rsigame/monitor
+          curl -fsSL --retry 2 --max-time 30 "$base/live.py" -o rsigame-live-source/live.py
+          curl -fsSL --retry 2 --max-time 30 "$base/value_stop.py" -o rsigame-live-source/value_stop.py
+          python -S -B rsigame_live_stop_replay.py rsigame-live-source > actual-live-stop.json
+          cmp actual-live-stop.json rsigame-live-stop-observed.json
+          python -O -S -B -m unittest test_live_stop_receipt -v
       - name: Execute both documented CLI examples
         run: python -S -B -m unittest test_quickstart test_split_overlap_csv -v
       - name: Require exact object-result policy controls

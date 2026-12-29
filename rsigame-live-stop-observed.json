@@ -1,0 +1,77 @@
+{
+  "exhaustive": {
+    "cases": 768,
+    "pause_mismatch": 492,
+    "reset_mismatch": 492,
+    "reset_pause_different": 22
+  },
+  "fixtures": {
+    "judge_failed": {
+      "native_stop": {
+        "champion": 3,
+        "round": 12
+      },
+      "pause_match": false,
+      "pause_stop": null,
+      "reset_match": false,
+      "reset_stop": null
+    },
+    "mixed": {
+      "native_stop": {
+        "champion": 3,
+        "round": 12
+      },
+      "pause_match": false,
+      "pause_stop": {
+        "champion": 3,
+        "round": 15
+      },
+      "reset_match": false,
+      "reset_stop": {
+        "champion": 3,
+        "round": 18
+      }
+    },
+    "no_recording": {
+      "native_stop": {
+        "champion": 3,
+        "round": 12
+      },
+      "pause_match": false,
+      "pause_stop": null,
+      "reset_match": false,
+      "reset_stop": null
+    },
+    "null_delta": {
+      "native_stop": {
+        "champion": 3,
+        "round": 12
+      },
+      "pause_match": false,
+      "pause_stop": null,
+      "reset_match": false,
+      "reset_stop": null
+    },
+    "valid": {
+      "native_stop": {
+        "champion": 3,
+        "round": 12
+      },
+      "pause_match": true,
+      "pause_stop": {
+        "champion": 3,
+        "round": 12
+      },
+      "reset_match": true,
+      "reset_stop": {
+        "champion": 3,
+        "round": 12
+      }
+    }
+  },
+  "provider_calls": 0,
+  "source_sha256": {
+    "live.py": "1e9fd54d5679911408cf68d0463435522d2318f0b1911903b36505b5f90d8484",
+    "value_stop.py": "a691be5a454b0331a1628af5186fe05c2924af28a556c4b1fdc83cffffa1bcb7"
+  }
+}

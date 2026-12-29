@@ -404,6 +404,10 @@ pairwise winner is already determined even if some repetitions remain
 unobserved. It compares two reveal orders with the full answer and keeps
 close races and ties distinct.
 
+[Live early-stop evidence](RSIGAME-LIVE-STOP.md) separates actual graded
+keeps from unchanged champions after ungraded checkpoints, with an
+explicit policy for resetting or pausing the comparison streak.
+
 ## Exact strict-overtake sensitivity beyond one-query omissions
 
 The one-query check alone cannot distinguish a leader that is robust to
