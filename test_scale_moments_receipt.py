@@ -23,3 +23,21 @@ class ScaleMomentsTests(unittest.TestCase):
         self.assertEqual(classify([0.0,0.0],[-1.0,1.0]),"different")
         self.assertEqual(classify([0.0,1.0e-13],[0.0,0.0]),"matched")
         with self.assertRaises(ValueError):classify(0.0,0.0,float("inf"))
+
+    def test_pinned_binary64_input_and_capture(self):
+        import hashlib,json
+        from scale_moments_receipt import compare
+        vals=[-1.0,1.0]
+        plan=json.dumps({"values_hex":[v.hex() for v in vals],"absolute_tolerance_hex":(1e-12).hex()}).encode()
+        pin=hashlib.sha256(plan).hexdigest()
+        expected=reference(vals)
+        capture={"zscore":[v.hex() for v in expected["zscore"]],
+                 "skew":expected["skew"].hex(),"kurtosis":expected["kurtosis"].hex()}
+        self.assertTrue(compare(plan,json.dumps(capture).encode(),pin)["matched"])
+        capture["zscore"]=[0.0.hex(),0.0.hex()];capture["skew"]=None
+        result=compare(plan,json.dumps(capture).encode(),pin)
+        self.assertFalse(result["matched"])
+        self.assertEqual(result["metrics"],{"zscore":"different","skew":"nonfinite","kurtosis":"matched"})
+        with self.assertRaises(ValueError):compare(plan,json.dumps(capture).encode(),"0"*64)
+        capture["skew"]="nan"
+        with self.assertRaises(ValueError):compare(plan,json.dumps(capture).encode(),pin)

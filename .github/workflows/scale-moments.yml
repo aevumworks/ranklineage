@@ -1,9 +1,9 @@
 name: Native binary64 scale-invariant moments
 on:
   push:
-    paths: ['.github/workflows/scale-moments.yml','scale_moments_receipt.py','scale_moments_replay.py','scale-moments-*-observed.json','test_scale_moments_receipt.py','SCALE-MOMENTS-RECEIPT.md']
+    paths: ['.github/workflows/scale-moments.yml','scale_moments_receipt.py','scale_moments_replay.py','scale-moments-*-observed.json','test_scale_moments_receipt.py','SCALE-MOMENTS-RECEIPT.md','capture_scale_moments_demo.py','try_scale_moments.py','try-scale-moments-observed.json','studies/scale-moments/**']
   pull_request:
-    paths: ['.github/workflows/scale-moments.yml','scale_moments_receipt.py','scale_moments_replay.py','scale-moments-*-observed.json','test_scale_moments_receipt.py','SCALE-MOMENTS-RECEIPT.md']
+    paths: ['.github/workflows/scale-moments.yml','scale_moments_receipt.py','scale_moments_replay.py','scale-moments-*-observed.json','test_scale_moments_receipt.py','SCALE-MOMENTS-RECEIPT.md','capture_scale_moments_demo.py','try_scale_moments.py','try-scale-moments-observed.json','studies/scale-moments/**']
 permissions:
   contents: read
 jobs:
@@ -27,3 +27,10 @@ jobs:
       - run: |
           python -B scale_moments_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('scale-moments-${{ matrix.report }}-observed.json'))"
+      - run: |
+          python -S -B try_scale_moments.py > trial.json
+          python -c "import json;assert json.load(open('trial.json'))==json.load(open('try-scale-moments-observed.json'))"
+      - if: matrix.report == '118'
+        run: |
+          python -B capture_scale_moments_demo.py native-captures
+          python -c "from pathlib import Path; root=Path('studies/scale-moments'); got=Path('native-captures'); assert set(x.name for x in root.iterdir())==set(x.name for x in got.iterdir()); assert all(x.read_bytes()==(root/x.name).read_bytes() for x in got.iterdir())"
