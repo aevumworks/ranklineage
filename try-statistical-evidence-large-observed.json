@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "case": "native_grouped_undersized",
+      "exit": 1,
+      "verdict": "reject"
+    },
+    {
+      "case": "native_scalar_control",
+      "exit": 0,
+      "verdict": "pass"
+    },
+    {
+      "case": "native_range_contiguous",
+      "exit": 0,
+      "verdict": "pass"
+    },
+    {
+      "case": "native_range_halves",
+      "exit": 1,
+      "verdict": "reject"
+    },
+    {
+      "case": "native_range_interleaved",
+      "exit": 0,
+      "verdict": "pass"
+    },
+    {
+      "case": "native_csv_contiguous",
+      "exit": 0,
+      "verdict": "pass"
+    },
+    {
+      "case": "native_csv_halves",
+      "exit": 1,
+      "verdict": "reject"
+    },
+    {
+      "case": "native_csv_native_csv_chunks",
+      "exit": 1,
+      "verdict": "reject"
+    }
+  ],
+  "cli_invocations": 8,
+  "large_csv": true,
+  "scope": "captured_native_no_install_acceptance_trial"
+}

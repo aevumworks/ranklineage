@@ -3,3 +3,7 @@ examples/logprob-approved.json text eol=lf
 examples/logprob-wire.sse text eol=lf whitespace=-blank-at-eof
 
 examples/mask-truth.json text eol=lf
+
+group-demo-observed.json -text
+exact-kurtosis-27-observed.json -text
+exact-kurtosis-csv-27-observed.json -text

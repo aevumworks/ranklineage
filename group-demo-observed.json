@@ -1,0 +1,136 @@
+{
+  "approved": {
+    "min_count": 2,
+    "rows": [
+      [
+        "north",
+        3
+      ],
+      [
+        "south",
+        9
+      ],
+      [
+        "east",
+        null
+      ],
+      [
+        "north",
+        null
+      ],
+      [
+        "north",
+        -2
+      ],
+      [
+        "south",
+        null
+      ],
+      [
+        "north",
+        4
+      ]
+    ],
+    "skip_nulls": true
+  },
+  "native_grouped": [
+    {
+      "count": 0,
+      "first": null,
+      "first_last": {
+        "first": null,
+        "last": null
+      },
+      "group": "east",
+      "last": null,
+      "max": null,
+      "min": null,
+      "min_max": {
+        "max": null,
+        "min": null
+      }
+    },
+    {
+      "count": 3,
+      "first": 3,
+      "first_last": {
+        "first": 3,
+        "last": 4
+      },
+      "group": "north",
+      "last": 4,
+      "max": 4,
+      "min": -2,
+      "min_max": {
+        "max": 4,
+        "min": -2
+      }
+    },
+    {
+      "count": 1,
+      "first": 9,
+      "first_last": {
+        "first": 9,
+        "last": 9
+      },
+      "group": "south",
+      "last": 9,
+      "max": 9,
+      "min": 9,
+      "min_max": {
+        "max": 9,
+        "min": 9
+      }
+    }
+  ],
+  "native_scalar": [
+    {
+      "count": 0,
+      "first": null,
+      "first_last": {
+        "first": null,
+        "last": null
+      },
+      "group": "east",
+      "last": null,
+      "max": null,
+      "min": null,
+      "min_max": {
+        "max": null,
+        "min": null
+      }
+    },
+    {
+      "count": 3,
+      "first": 3,
+      "first_last": {
+        "first": 3,
+        "last": 4
+      },
+      "group": "north",
+      "last": 4,
+      "max": 4,
+      "min": -2,
+      "min_max": {
+        "max": 4,
+        "min": -2
+      }
+    },
+    {
+      "count": 1,
+      "first": null,
+      "first_last": {
+        "first": null,
+        "last": null
+      },
+      "group": "south",
+      "last": null,
+      "max": null,
+      "min": null,
+      "min_max": {
+        "max": null,
+        "min": null
+      }
+    }
+  ]
+}

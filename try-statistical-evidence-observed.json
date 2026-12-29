@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "case": "native_grouped_undersized",
+      "exit": 1,
+      "verdict": "reject"
+    },
+    {
+      "case": "native_scalar_control",
+      "exit": 0,
+      "verdict": "pass"
+    },
+    {
+      "case": "native_range_contiguous",
+      "exit": 0,
+      "verdict": "pass"
+    },
+    {
+      "case": "native_range_halves",
+      "exit": 1,
+      "verdict": "reject"
+    },
+    {
+      "case": "native_range_interleaved",
+      "exit": 0,
+      "verdict": "pass"
+    }
+  ],
+  "cli_invocations": 5,
+  "large_csv": false,
+  "scope": "captured_native_no_install_acceptance_trial"
+}

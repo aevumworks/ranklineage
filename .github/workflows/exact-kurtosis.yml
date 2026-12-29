@@ -1,9 +1,9 @@
 name: Native exact kurtosis boundary
 on:
   push:
-    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','exact_kurtosis_csv_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md']
+    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','exact_kurtosis_csv_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md','capture_group_demo.py','group-demo-observed.json','try_statistical_evidence.py','test_try_statistical_evidence.py','try-statistical-evidence*-observed.json','STATISTICAL-EVIDENCE-TRIAL.md']
   pull_request:
-    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','exact_kurtosis_csv_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md']
+    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','exact_kurtosis_csv_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md','capture_group_demo.py','group-demo-observed.json','try_statistical_evidence.py','test_try_statistical_evidence.py','try-statistical-evidence*-observed.json','STATISTICAL-EVIDENCE-TRIAL.md']
 permissions:
   contents: read
 jobs:
@@ -30,3 +30,7 @@ jobs:
           python -c "import json; assert json.load(open('actual.json')) == json.load(open('exact-kurtosis-${{ matrix.report }}-observed.json'))"
           python -B exact_kurtosis_csv_replay.py > csv-actual.json
           python -c "import json; assert json.load(open('csv-actual.json')) == json.load(open('exact-kurtosis-csv-${{ matrix.report }}-observed.json'))"
+          python -B capture_group_demo.py > group-demo-actual.json
+          python -c "import json; assert json.load(open('group-demo-actual.json')) == json.load(open('group-demo-observed.json'))"
+          python -S -B try_statistical_evidence.py --large-csv > trial-actual.json
+          python -c "import json; assert json.load(open('trial-actual.json')) == json.load(open('try-statistical-evidence-large-observed.json'))"
