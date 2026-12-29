@@ -20,3 +20,6 @@ jobs:
       - run: python -B -m unittest test_empty_batch_loss_receipt -v
       - run: python -B empty_batch_loss_replay.py > empty-actual.json
       - run: python -c "import json; assert json.load(open('empty-actual.json',encoding='utf-8-sig')) == json.load(open('empty-batch-loss-observed.json',encoding='utf-8'))"
+      - run: python -B -m unittest test_weighted_loss_receipt -v
+      - run: python -B weighted_loss_replay.py > weighted-actual.json
+      - run: python -c "import json; assert json.load(open('weighted-actual.json',encoding='utf-8-sig')) == json.load(open('weighted-loss-observed.json',encoding='utf-8'))"

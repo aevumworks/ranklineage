@@ -1,0 +1,493 @@
+{
+  "numpy": "2.3.5",
+  "onnx": "1.24.0",
+  "onnxruntime": "1.31.1",
+  "receipts": {
+    "cpu": {
+      "A": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "5",
+        "expected_elements": 4,
+        "ignored_elements": 1,
+        "loss_sum": "2",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 1,
+        "positive_weight_elements": 2,
+        "weighted_mean": "2/5"
+      },
+      "B": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "10",
+        "expected_elements": 4,
+        "ignored_elements": 0,
+        "loss_sum": "2",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 0,
+        "positive_weight_elements": 4,
+        "weighted_mean": "1/5"
+      },
+      "C": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "0",
+        "expected_elements": 4,
+        "ignored_elements": 2,
+        "loss_sum": "0",
+        "matched": true,
+        "metric_state": "undefined_zero_weight",
+        "nonignored_zero_weight_elements": 2,
+        "positive_weight_elements": 0,
+        "weighted_mean": null
+      },
+      "partition_A": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "5",
+        "expected_elements": 4,
+        "ignored_elements": 1,
+        "loss_sum": "2",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 1,
+        "positive_weight_elements": 2,
+        "weighted_mean": "2/5"
+      },
+      "zero_positive": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "3",
+        "expected_elements": 3,
+        "ignored_elements": 0,
+        "loss_sum": "0",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 0,
+        "positive_weight_elements": 3,
+        "weighted_mean": "0"
+      }
+    },
+    "reference": {
+      "A": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "5",
+        "expected_elements": 4,
+        "ignored_elements": 1,
+        "loss_sum": "2",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 1,
+        "positive_weight_elements": 2,
+        "weighted_mean": "2/5"
+      },
+      "B": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "10",
+        "expected_elements": 4,
+        "ignored_elements": 0,
+        "loss_sum": "2",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 0,
+        "positive_weight_elements": 4,
+        "weighted_mean": "1/5"
+      },
+      "C": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "0",
+        "expected_elements": 4,
+        "ignored_elements": 2,
+        "loss_sum": "0",
+        "matched": true,
+        "metric_state": "undefined_zero_weight",
+        "nonignored_zero_weight_elements": 2,
+        "positive_weight_elements": 0,
+        "weighted_mean": null
+      },
+      "partition_A": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "5",
+        "expected_elements": 4,
+        "ignored_elements": 1,
+        "loss_sum": "2",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 1,
+        "positive_weight_elements": 2,
+        "weighted_mean": "2/5"
+      },
+      "zero_positive": {
+        "difference_count": 0,
+        "differences": [],
+        "effective_weight": "3",
+        "expected_elements": 3,
+        "ignored_elements": 0,
+        "loss_sum": "0",
+        "matched": true,
+        "metric_state": "defined",
+        "nonignored_zero_weight_elements": 0,
+        "positive_weight_elements": 3,
+        "weighted_mean": "0"
+      }
+    }
+  },
+  "rows": [
+    {
+      "engine": "reference",
+      "fixture": "A",
+      "negative_zero_count": 2,
+      "reduction": "none",
+      "values": [
+        0.0,
+        -0.0,
+        -0.0,
+        2.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A",
+      "negative_zero_count": 3,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        -0.0,
+        -0.0,
+        2.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        2.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        2.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        0.4000000059604645
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        0.4000000059604645
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "B",
+      "negative_zero_count": 3,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        -0.0,
+        -0.0,
+        2.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "B",
+      "negative_zero_count": 3,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        -0.0,
+        -0.0,
+        2.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "B",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        2.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "B",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        2.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "B",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        0.20000000298023224
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "B",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        0.20000000298023224
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "C",
+      "negative_zero_count": 2,
+      "reduction": "none",
+      "values": [
+        0.0,
+        -0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "C",
+      "negative_zero_count": 4,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "C",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "C",
+      "negative_zero_count": 1,
+      "reduction": "sum",
+      "values": [
+        -0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "C",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        "nan"
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "C",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        "nan"
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "zero_positive",
+      "negative_zero_count": 3,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "zero_positive",
+      "negative_zero_count": 3,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "zero_positive",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "zero_positive",
+      "negative_zero_count": 1,
+      "reduction": "sum",
+      "values": [
+        -0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "zero_positive",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "zero_positive",
+      "negative_zero_count": 1,
+      "reduction": "mean",
+      "values": [
+        -0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A_first",
+      "negative_zero_count": 1,
+      "reduction": "none",
+      "values": [
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A_first",
+      "negative_zero_count": 2,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        -0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A_first",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A_first",
+      "negative_zero_count": 1,
+      "reduction": "sum",
+      "values": [
+        -0.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A_first",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        "nan"
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A_first",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        "nan"
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A_second",
+      "negative_zero_count": 1,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        2.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A_second",
+      "negative_zero_count": 1,
+      "reduction": "none",
+      "values": [
+        -0.0,
+        2.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A_second",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        2.0
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A_second",
+      "negative_zero_count": 0,
+      "reduction": "sum",
+      "values": [
+        2.0
+      ]
+    },
+    {
+      "engine": "reference",
+      "fixture": "A_second",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        0.4000000059604645
+      ]
+    },
+    {
+      "engine": "cpu",
+      "fixture": "A_second",
+      "negative_zero_count": 0,
+      "reduction": "mean",
+      "values": [
+        0.4000000059604645
+      ]
+    }
+  ]
+}
