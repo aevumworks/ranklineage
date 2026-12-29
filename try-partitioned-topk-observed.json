@@ -1,0 +1,35 @@
+{
+  "approved_plan_sha256": "42b48fbd72b85e15778b8c1de00f119496e45b13a0e2ff888d713b296b0794ea",
+  "captured_report_sha256": "de6c5017810afb0c9d2214738c386ff62ef9f546f2cf2c823fa8ad808b7cf9ef",
+  "outcomes": {
+    "explicit": {
+      "all_match": true,
+      "different_local_shards": [],
+      "exit": 0,
+      "final_matches": true
+    },
+    "native": {
+      "all_match": false,
+      "different_local_shards": [
+        1
+      ],
+      "exit": 1,
+      "final_matches": true
+    },
+    "stale": {
+      "all_match": null,
+      "different_local_shards": null,
+      "exit": 2,
+      "final_matches": null
+    },
+    "swapped": {
+      "all_match": false,
+      "different_local_shards": [
+        1,
+        2
+      ],
+      "exit": 1,
+      "final_matches": true
+    }
+  }
+}

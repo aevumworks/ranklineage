@@ -104,3 +104,18 @@ sort/head controls match both local and final reference. Each version
 also tests missing, stale, and swapped shard deliveries through the CLI
 (39 total decisions per version). These are synthetic exact small-key
 fixtures; no distributed runtime, performance, or universal dtype claim.
+
+### Try the captured failure without pandas
+
+```sh
+python -S -B try_partitioned_topk.py
+```
+
+The pinned native 2.2.3 report supplies the actual intermediate and final
+row IDs, and the exact synthetic source fixture supplies the approved
+plan. Four subprocess checks produce exit codes 1 (native captured),
+0 (explicit correct roster), 1 (swapped local identities), and 2 (stale
+plan). In the native capture the final ranking is correct, yet a shard
+returns three rows for quota two. All caller files are held in a temporary
+directory; this trial requires no scientific libraries or internet.
+It replays captured evidence rather than executing pandas again.

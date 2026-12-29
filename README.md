@@ -17,6 +17,9 @@ moments and weighted quantiles, without a model or scientific package install.
 Also: [Mann–Whitney rank precision and degenerate ties](MANNWHITNEY-RECEIPT.md): independent exact doubled U, tie variance and native two-version replay.
 
 
+**Sharded selection QA:** [Try a correct final ranking with a wrong local quota](NULLABLE-TOPK-RECEIPT.md#try-the-captured-failure-without-pandas) using Python only.
+
+
 ## Binary segmentation score can reverse a ranking
 
 [Actual MLE-Bench mask grader replay](SALT-MASK-REPLAY.md) independently runs

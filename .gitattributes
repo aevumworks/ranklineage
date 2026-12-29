@@ -17,3 +17,6 @@ exact-kurtosis-csv-27-observed.json -text
 /try-statistical-evidence-observed.json -text
 /try-scale-moments-observed.json -text
 /try-weighted-quantile-observed.json -text
+
+# Native capture retained byte-for-byte for independent digest replay.
+observed-partition-topk-223.json -text
