@@ -74,3 +74,33 @@ source rows, not a distributed execution or performance claim.
 For a separately declared policy that distinguishes real signed infinities
 from nulls and allows null-first sorting, see
 [Special-order receipt](SPECIAL-ORDER-RECEIPT.md).
+
+### Named shard deliveries: audit the intermediate quota, not only the final ranking
+
+Use the new stdlib CLI with an approved JSON plan containing `selection`
+(the exact policy above) and `shards` (a mapping from explicit shard
+names to complete source-ID rosters). Capture a JSON object with
+`plan_sha256`, `local` (shard name to ordered result IDs), and
+`merged_ids` (the final ordered result). The plan hash must be retained
+independently before executing the producer.
+
+```sh
+python -S -B nullable_topk_partition.py plan.json observed.json --require-plan-sha256 APPROVED_SHA256
+```
+
+The verifier ignores delivery-map insertion order, not the order within an
+individual result. Missing/extra named shards, duplicate keys and stale
+plan bindings are invalid. Local mismatch positions are one-based in
+lexicographically sorted shard-name order, without revealing row IDs.
+Exit 0 matches all receipts, 1 differs, 2 invalid/unavailable. This
+checks supplied evidence, not authenticated execution provenance.
+
+`python -B pandas_partition_topk_replay.py` exercises two actual pandas
+versions (2.2.3 and 3.1.2). Of 18 native shard/merge trials per version,
+four have incorrect local results despite the correct final result
+(two over-quota missing-primary cases and two reversed tie rosters);
+four have incorrect final membership. All 18 explicit global-ordinal
+sort/head controls match both local and final reference. Each version
+also tests missing, stale, and swapped shard deliveries through the CLI
+(39 total decisions per version). These are synthetic exact small-key
+fixtures; no distributed runtime, performance, or universal dtype claim.

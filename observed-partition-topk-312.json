@@ -1,0 +1,86 @@
+{
+  "actual_producer_trials": 36,
+  "cli_decisions": 39,
+  "counts": {
+    "native/control/match": 6,
+    "native/missing/masked_local": 2,
+    "native/missing/match": 4,
+    "native/ties/masked_local": 2,
+    "native/ties/wrong_global": 4,
+    "ordered/control/match": 6,
+    "ordered/missing/match": 6,
+    "ordered/ties/match": 6,
+    "rejected_control/missing_shard": 1,
+    "rejected_control/stale_result": 1,
+    "rejected_control/swapped_shards": 1
+  },
+  "examples": {
+    "native/missing/masked_local": {
+      "different_local_shards": [
+        1
+      ],
+      "direction": "asc",
+      "k": 2,
+      "local": {
+        "first": [
+          "r0",
+          "r1",
+          "r2"
+        ],
+        "second": [
+          "r3",
+          "r4"
+        ]
+      },
+      "merged": [
+        "r0",
+        "r3"
+      ]
+    },
+    "native/ties/masked_local": {
+      "different_local_shards": [
+        1,
+        2
+      ],
+      "direction": "asc",
+      "k": 3,
+      "local": {
+        "first": [
+          "r2",
+          "r1",
+          "r0"
+        ],
+        "second": [
+          "r5",
+          "r4",
+          "r3"
+        ]
+      },
+      "merged": [
+        "r0",
+        "r1",
+        "r2"
+      ]
+    },
+    "native/ties/wrong_global": {
+      "different_local_shards": [
+        1,
+        2
+      ],
+      "direction": "asc",
+      "k": 1,
+      "local": {
+        "first": [
+          "r2"
+        ],
+        "second": [
+          "r5"
+        ]
+      },
+      "merged": [
+        "r2"
+      ]
+    }
+  },
+  "pandas": "3.1.2"
+}

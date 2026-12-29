@@ -1,9 +1,9 @@
 name: Native nullable top-k quota replay
 on:
   push:
-    paths: ['.github/workflows/nullable-topk.yml','nullable_topk_receipt.py','test_nullable_topk_receipt.py','nullable_topk_partition.py','test_nullable_topk_partition.py','pandas_nullable_topk_replay.py','observed-nullable-topk-*.json','NULLABLE-TOPK-RECEIPT.md']
+    paths: ['.github/workflows/nullable-topk.yml','nullable_topk_receipt.py','test_nullable_topk_receipt.py','nullable_topk_partition.py','test_nullable_topk_partition.py','pandas_nullable_topk_replay.py','pandas_partition_topk_replay.py','observed-partition-topk-*.json','observed-nullable-topk-*.json','NULLABLE-TOPK-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/nullable-topk.yml','nullable_topk_receipt.py','test_nullable_topk_receipt.py','nullable_topk_partition.py','test_nullable_topk_partition.py','pandas_nullable_topk_replay.py','observed-nullable-topk-*.json','NULLABLE-TOPK-RECEIPT.md']
+    paths: ['.github/workflows/nullable-topk.yml','nullable_topk_receipt.py','test_nullable_topk_receipt.py','nullable_topk_partition.py','test_nullable_topk_partition.py','pandas_nullable_topk_replay.py','pandas_partition_topk_replay.py','observed-partition-topk-*.json','observed-nullable-topk-*.json','NULLABLE-TOPK-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -37,3 +37,5 @@ jobs:
       - run: python -m pip install pandas==${{ matrix.pandas }}
       - run: python -B pandas_nullable_topk_replay.py > observed.json
       - run: python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('observed-nullable-topk-${{ matrix.report }}.json',encoding='utf-8'))"
+      - run: python -B pandas_partition_topk_replay.py > partition.json
+      - run: python -c "import json; assert json.load(open('partition.json',encoding='utf-8-sig')) == json.load(open('observed-partition-topk-${{ matrix.report }}.json',encoding='utf-8'))"
