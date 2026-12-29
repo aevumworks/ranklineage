@@ -1,0 +1,39 @@
+name: Native nullable top-k quota replay
+on:
+  push:
+    paths: ['.github/workflows/nullable-topk.yml','nullable_topk_receipt.py','test_nullable_topk_receipt.py','pandas_nullable_topk_replay.py','observed-nullable-topk-*.json','NULLABLE-TOPK-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/nullable-topk.yml','nullable_topk_receipt.py','test_nullable_topk_receipt.py','pandas_nullable_topk_replay.py','observed-nullable-topk-*.json','NULLABLE-TOPK-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pandas: '2.2.3'
+            report: '223'
+            os: ubuntu-latest
+          - pandas: '2.2.3'
+            report: '223'
+            os: windows-latest
+          - pandas: '3.1.2'
+            report: '312'
+            os: ubuntu-latest
+          - pandas: '3.1.2'
+            report: '312'
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_nullable_topk_receipt
+      - run: python -m pip install pandas==${{ matrix.pandas }}
+      - run: python -B pandas_nullable_topk_replay.py > observed.json
+      - run: python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('observed-nullable-topk-${{ matrix.report }}.json',encoding='utf-8'))"

@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "cases": 972,
+    "exact_matches": 800,
+    "excess_rows": 172,
+    "full_sort_matches": 972,
+    "incorrect_cardinality": 172,
+    "right_count_wrong_order_or_membership": 0
+  },
+  "pandas": "2.2.3"
+}
