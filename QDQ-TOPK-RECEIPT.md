@@ -80,3 +80,23 @@ whether the observed data really came from a declared runtime.
 ```sh
 python -S -B -m unittest test_qdq_topk_receipt -v
 ```
+
+## No-install quick trial
+
+Extract the source ZIP and run this from its root with Python 3.10+:
+
+```sh
+python -S -B try_qdq_topk.py
+```
+
+Twelve real CLI invocations over four literal, fictional controls compare
+conformance only, required membership and required order. The exactly
+one-step tie changes Top-1 membership; the Top-2 tie only reorders;
+a strictly larger gap preserves all selections in its control; the
+deliberately incorrect engine observation fails conformance. Six
+verdicts pass and six reject. No third-party packages, inference, input
+file selection or network needed. The temporary fixture files are
+read-only during review, then cleaned by the trial.
+
+[Recorded trial](qdq-topk-trial-observed.json). This quick trial is not an
+ONNX engine execution; the separate native replay above is.

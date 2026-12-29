@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "case": "one_step_membership_change",
+      "conformant": true,
+      "verdicts": {
+        "membership": "reject",
+        "none": "pass",
+        "order": "reject"
+      }
+    },
+    {
+      "case": "same_membership_reordered",
+      "conformant": true,
+      "verdicts": {
+        "membership": "pass",
+        "none": "pass",
+        "order": "reject"
+      }
+    },
+    {
+      "case": "strict_gap_control",
+      "conformant": true,
+      "verdicts": {
+        "membership": "pass",
+        "none": "pass",
+        "order": "pass"
+      }
+    },
+    {
+      "case": "incorrect_engine_output",
+      "conformant": false,
+      "verdicts": {
+        "membership": "reject",
+        "none": "reject",
+        "order": "reject"
+      }
+    }
+  ],
+  "cli_invocations": 12,
+  "scope": "fictional_no_install_acceptance_trial"
+}
