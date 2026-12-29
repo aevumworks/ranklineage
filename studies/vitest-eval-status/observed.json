@@ -1,0 +1,127 @@
+[
+  {
+    "case": "mixed",
+    "vitest_exit": 0,
+    "legacy": {
+      "cases": 3,
+      "total": 3,
+      "passed": 1,
+      "failed": 2
+    },
+    "receipt": {
+      "all_assertions_executed_and_passed": false,
+      "all_attempted_passed": true,
+      "assertions": 3,
+      "attempted": 1,
+      "executed_pass_rate": "1",
+      "failed": 0,
+      "failed_files": 0,
+      "failed_files_without_failed_assertion": 0,
+      "passed": 1,
+      "reported_success": true,
+      "skipped": 1,
+      "todo": 1,
+      "unique_assertions": 3
+    }
+  },
+  {
+    "case": "fail",
+    "vitest_exit": 1,
+    "legacy": {
+      "cases": 3,
+      "total": 3,
+      "passed": 1,
+      "failed": 2
+    },
+    "receipt": {
+      "all_assertions_executed_and_passed": false,
+      "all_attempted_passed": false,
+      "assertions": 3,
+      "attempted": 2,
+      "executed_pass_rate": "1/2",
+      "failed": 1,
+      "failed_files": 1,
+      "failed_files_without_failed_assertion": 0,
+      "passed": 1,
+      "reported_success": false,
+      "skipped": 1,
+      "todo": 0,
+      "unique_assertions": 3
+    }
+  },
+  {
+    "case": "none",
+    "vitest_exit": 0,
+    "legacy": {
+      "cases": 2,
+      "total": 2,
+      "passed": 0,
+      "failed": 2
+    },
+    "receipt": {
+      "all_assertions_executed_and_passed": false,
+      "all_attempted_passed": false,
+      "assertions": 2,
+      "attempted": 0,
+      "executed_pass_rate": null,
+      "failed": 0,
+      "failed_files": 0,
+      "failed_files_without_failed_assertion": 0,
+      "passed": 0,
+      "reported_success": true,
+      "skipped": 1,
+      "todo": 1,
+      "unique_assertions": 2
+    }
+  },
+  {
+    "case": "duplicate",
+    "vitest_exit": 1,
+    "legacy": {
+      "cases": 1,
+      "total": 2,
+      "passed": 1,
+      "failed": 1
+    },
+    "receipt": {
+      "all_assertions_executed_and_passed": false,
+      "all_attempted_passed": false,
+      "assertions": 2,
+      "attempted": 2,
+      "executed_pass_rate": "1/2",
+      "failed": 1,
+      "failed_files": 1,
+      "failed_files_without_failed_assertion": 0,
+      "passed": 1,
+      "reported_success": false,
+      "skipped": 0,
+      "todo": 0,
+      "unique_assertions": 2
+    }
+  },
+  {
+    "case": "setup",
+    "vitest_exit": 1,
+    "legacy": {
+      "cases": 1,
+      "total": 1,
+      "passed": 0,
+      "failed": 1
+    },
+    "receipt": {
+      "all_assertions_executed_and_passed": false,
+      "all_attempted_passed": false,
+      "assertions": 1,
+      "attempted": 0,
+      "executed_pass_rate": null,
+      "failed": 0,
+      "failed_files": 1,
+      "failed_files_without_failed_assertion": 1,
+      "passed": 0,
+      "reported_success": false,
+      "skipped": 1,
+      "todo": 0,
+      "unique_assertions": 1
+    }
+  }
+]

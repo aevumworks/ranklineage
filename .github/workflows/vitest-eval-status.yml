@@ -1,0 +1,33 @@
+name: Native Vitest eval status reconciliation
+on:
+  push:
+    paths: ['.github/workflows/vitest-eval-status.yml','vitest_eval_receipt.py','test_vitest_eval_receipt.py','VITEST-EVAL-STATUS.md','studies/vitest-eval-status/**']
+  pull_request:
+    paths: ['.github/workflows/vitest-eval-status.yml','vitest_eval_receipt.py','test_vitest_eval_receipt.py','VITEST-EVAL-STATUS.md','studies/vitest-eval-status/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          python -S -B -m unittest test_vitest_eval_receipt
+          npm ci --ignore-scripts --prefix studies/vitest-eval-status
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/google-gemini/gemini-cli/65067659da4db7a7f354379b7aa118b3cf2b749a/scripts/utils/eval-report.ts -o eval-report.ts
+          node studies/vitest-eval-status/replay.mjs eval-report.ts > observed.json
+          python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('studies/vitest-eval-status/observed.json',encoding='utf-8'))"
