@@ -10,3 +10,10 @@ exact-kurtosis-csv-27-observed.json -text
 
 # Byte-pinned native fixture: never translate line endings at checkout.
 /operator-demo-captured.json -text
+
+# Individually pinned statistical trial captures and reports.
+/studies/scale-moments/*.json -text
+/studies/weighted-quantile/*.json -text
+/try-statistical-evidence-observed.json -text
+/try-scale-moments-observed.json -text
+/try-weighted-quantile-observed.json -text

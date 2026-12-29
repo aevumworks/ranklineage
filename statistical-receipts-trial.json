@@ -1,0 +1,28 @@
+{
+  "accepted_controls": 6,
+  "all_expected_decisions": true,
+  "no_external_dependencies": true,
+  "pinned_inputs_unchanged": true,
+  "rejected_captures": 8,
+  "stale_pins_refused": 3,
+  "studies": [
+    {
+      "accepted_controls": 3,
+      "rejected_captures": 2,
+      "stale_pins_refused": 0,
+      "study": "aggregate"
+    },
+    {
+      "accepted_controls": 2,
+      "rejected_captures": 2,
+      "stale_pins_refused": 2,
+      "study": "standardized_moments"
+    },
+    {
+      "accepted_controls": 1,
+      "rejected_captures": 4,
+      "stale_pins_refused": 1,
+      "study": "weighted_quantile"
+    }
+  ]
+}

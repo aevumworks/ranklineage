@@ -11,6 +11,11 @@ and reports ties rather than breaking them by name.
 
 [SWE-bench case study: the same results, different repository-weight leaders](SWE-REPO-MIX.md).
 
+**Statistical QA:** [Run three real captured failure studies](STATISTICAL-EVIDENCE-TRIAL.md)
+with a single Python-only command. It checks grouped aggregation, extreme-scale
+moments and weighted quantiles, without a model or scientific package install.
+
+
 ## Binary segmentation score can reverse a ranking
 
 [Actual MLE-Bench mask grader replay](SALT-MASK-REPLAY.md) independently runs

@@ -1,4 +1,32 @@
-# Try statistical evidence acceptance without installing Arrow
+# Statistical evidence acceptance: a three-study offline quickstart
+
+Download the [source ZIP](https://github.com/aevumworks/ranklineage/archive/refs/heads/main.zip),
+extract it and run from the extracted folder with Python 3.10+:
+
+```sh
+python -S -B try_statistical_receipts.py
+```
+
+This single command exercises the actual receipt CLIs on captured
+native results from three independently reproduced studies, without
+importing Arrow or SciPy. Expected: six correct observations accepted,
+eight erroneous observations rejected, and three stale approvals refused.
+A successful trial means the expected decisions match; it does not mean
+the underlying failed native computations passed.
+
+| Choose the check for your own data | What it detects |
+|---|---|
+| [Aggregate / minimum count](GROUP-MIN-COUNT-RECEIPT.md) | Null and group count errors |
+| [Integer kurtosis](EXACT-KURTOSIS-RECEIPT.md) | Chunked vs contiguous result drift |
+| [Binary64 standardized moments](SCALE-MOMENTS-RECEIPT.md) | Overflow/underflow, false zero or NaN |
+| [Weighted inverse CDF](WEIGHTED-QUANTILE-RECEIPT.md) | Zero-weight and infinity mishandling |
+
+The combined trial verifies the committed capture byte digests and
+expected individual reports before and after running. It does not
+download or execute external software or change the input files.
+
+## Aggregate-only trial and optional large CSV
+
 
 Download the [source ZIP](https://github.com/aevumworks/ranklineage/archive/refs/heads/main.zip),
 extract it, and run from the extracted folder with Python 3.10+:
