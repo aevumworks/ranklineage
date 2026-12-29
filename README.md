@@ -224,6 +224,23 @@ about unobserved starts. As with established resampling methods in
 sensitive to the chosen design and weighting. No run data was changed
 or added.
 
+## Exact conditional rank intervals, independent versus aligned starts
+
+The [pinned newer PlayBench score helper](https://github.com/Coolnextai/RSIGames-PlayBench/blob/c8396f17acec5421723a5c16b2732e80e068c7c0/benchmarks/smb1-three-stage/score.py) uses 5,000 independent bootstrap draws for 90% rank intervals. We ran its actual helper offline on the published 360 rows, then on exactly the same rows in reverse CSV order (same identities, scores, and warmups). The fixed-seed simulation's interval for Kimi K3.1 Pro changes from [4, 9] to [5, 9]; seed 43 also gives [5, 9]. This is ordinary finite Monte Carlo sensitivity, not evidence that the original data were changed or a benchmark defect.
+
+The new exact receipt computes both designs without random sampling. Each model has 19,683 equally weighted ordered resamples. For the independent design, convolve score-sum mass functions and, for each possible focal score, count the independent Bernoulli events `other score > focal score`. The integer rank counts sum to 19,683^10 exactly. The paired design uses the same warmup selections across models, preserving alignment; multinomial weights represent all 19,683 shared ordered draws. Both use exact rational score arithmetic, equal stage weighting and competition ranks (ties are not arbitrarily broken).
+
+For the published data, exact independent intervals are invariant to row permutation. Kimi's interval is [5, 9]. One interval differs between the two explicit designs: Gemini 4 Carbon is [3, 7] independent and [3, 6] aligned. These are **conditional empirical resampling quantiles**, not population-confidence intervals or evidence of general model superiority. The dependence design must be chosen based on the experimental question; neither is presented as the uniquely correct one.
+
+```sh
+curl -fL https://raw.githubusercontent.com/Coolnextai/RSIGames-PlayBench/c8396f17acec5421723a5c16b2732e80e068c7c0/benchmarks/smb1-three-stage/runs.csv -o runs.csv
+curl -fL https://raw.githubusercontent.com/Coolnextai/RSIGames-PlayBench/c8396f17acec5421723a5c16b2732e80e068c7c0/benchmarks/smb1-three-stage/score.py -o score.py
+python -B exact_rank_intervals.py runs.csv
+python -B playbench_rank_interval_replay.py score.py runs.csv
+```
+
+The [exact integer mass record](exact-rank-intervals-observed.json) and [actual upstream helper replay](playbench-rank-interval-observed.json) are published. The latter verifies exact source/input SHA-256 before running the pinned helper in disposable space. Tests compare exact counts against exhaustive independent and aligned small-grid enumerations, including ties and unequal stage sizes. No game or model is run; source datasets are not redistributed.
+
 ## Reproduced public case: ClickBench Cold Run
 
 This separate adapter uses two pinned

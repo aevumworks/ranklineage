@@ -25,6 +25,16 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Run offline suite without site packages
         run: python -S -B -m unittest discover -v
+      - name: Reproduce pinned PlayBench rank distributions
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/Coolnextai/RSIGames-PlayBench/c8396f17acec5421723a5c16b2732e80e068c7c0/benchmarks/smb1-three-stage/runs.csv -o playbench-runs.csv
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/Coolnextai/RSIGames-PlayBench/c8396f17acec5421723a5c16b2732e80e068c7c0/benchmarks/smb1-three-stage/score.py -o playbench-score.py
+          python -S -B playbench_rank_interval_replay.py playbench-score.py playbench-runs.csv > actual-playbench-rank.json
+          cmp actual-playbench-rank.json playbench-rank-interval-observed.json
+          python -S -B exact_rank_intervals.py playbench-runs.csv > actual-exact-rank.json
+          cmp actual-exact-rank.json exact-rank-intervals-observed.json
       - name: Execute both documented CLI examples
         run: python -S -B -m unittest test_quickstart test_split_overlap_csv -v
       - name: Require exact object-result policy controls
