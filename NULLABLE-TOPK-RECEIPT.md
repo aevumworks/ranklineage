@@ -70,3 +70,7 @@ and 64 seeded seven-shard experiments match the single-table exact
 reference, including reversed local order, nulls, ties and large
 integer keys. This is an in-memory reference on independently available
 source rows, not a distributed execution or performance claim.
+
+For a separately declared policy that distinguishes real signed infinities
+from nulls and allows null-first sorting, see
+[Special-order receipt](SPECIAL-ORDER-RECEIPT.md).

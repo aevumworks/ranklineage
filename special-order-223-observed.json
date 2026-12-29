@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "asc/asc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "asc/asc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "asc/desc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "asc/desc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "desc/asc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "desc/asc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "desc/desc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "desc/desc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    }
+  },
+  "examples": [],
+  "pandas": "2.2.3"
+}

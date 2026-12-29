@@ -1,0 +1,323 @@
+{
+  "counts": {
+    "asc/asc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 39
+    },
+    "asc/asc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "asc/desc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 63
+    },
+    "asc/desc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "desc/asc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 39
+    },
+    "desc/asc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    },
+    "desc/desc/first": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 63
+    },
+    "desc/desc/last": {
+      "checked": 375,
+      "explicit_category_wrong": 0,
+      "wrong": 0
+    }
+  },
+  "examples": [
+    {
+      "actual": [
+        "0",
+        "2",
+        "1"
+      ],
+      "expected": [
+        "2",
+        "0",
+        "1"
+      ],
+      "plan": {
+        "k": 3,
+        "nulls": [
+          "first",
+          "first"
+        ],
+        "order": [
+          "asc",
+          "desc"
+        ],
+        "rows": [
+          {
+            "id": "0",
+            "scores": [
+              null,
+              "+inf"
+            ]
+          },
+          {
+            "id": "1",
+            "scores": [
+              null,
+              1
+            ]
+          },
+          {
+            "id": "2",
+            "scores": [
+              null,
+              null
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        "0",
+        "2",
+        "1"
+      ],
+      "expected": [
+        "2",
+        "0",
+        "1"
+      ],
+      "plan": {
+        "k": 3,
+        "nulls": [
+          "first",
+          "first"
+        ],
+        "order": [
+          "desc",
+          "desc"
+        ],
+        "rows": [
+          {
+            "id": "0",
+            "scores": [
+              null,
+              "+inf"
+            ]
+          },
+          {
+            "id": "1",
+            "scores": [
+              null,
+              1
+            ]
+          },
+          {
+            "id": "2",
+            "scores": [
+              null,
+              null
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        "1",
+        "2",
+        "0"
+      ],
+      "expected": [
+        "1",
+        "0",
+        "2"
+      ],
+      "plan": {
+        "k": 3,
+        "nulls": [
+          "first",
+          "first"
+        ],
+        "order": [
+          "asc",
+          "asc"
+        ],
+        "rows": [
+          {
+            "id": "0",
+            "scores": [
+              null,
+              2
+            ]
+          },
+          {
+            "id": "1",
+            "scores": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "2",
+            "scores": [
+              "-inf",
+              "-inf"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        "2",
+        "1",
+        "0"
+      ],
+      "expected": [
+        "1",
+        "0",
+        "2"
+      ],
+      "plan": {
+        "k": 3,
+        "nulls": [
+          "first",
+          "first"
+        ],
+        "order": [
+          "asc",
+          "asc"
+        ],
+        "rows": [
+          {
+            "id": "0",
+            "scores": [
+              null,
+              "+inf"
+            ]
+          },
+          {
+            "id": "1",
+            "scores": [
+              null,
+              1
+            ]
+          },
+          {
+            "id": "2",
+            "scores": [
+              "-inf",
+              null
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        "0",
+        "2",
+        "1"
+      ],
+      "expected": [
+        "0",
+        "1",
+        "2"
+      ],
+      "plan": {
+        "k": 3,
+        "nulls": [
+          "first",
+          "first"
+        ],
+        "order": [
+          "asc",
+          "desc"
+        ],
+        "rows": [
+          {
+            "id": "0",
+            "scores": [
+              null,
+              "+inf"
+            ]
+          },
+          {
+            "id": "1",
+            "scores": [
+              null,
+              1
+            ]
+          },
+          {
+            "id": "2",
+            "scores": [
+              "-inf",
+              null
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        "1",
+        "2",
+        "0"
+      ],
+      "expected": [
+        "1",
+        "0",
+        "2"
+      ],
+      "plan": {
+        "k": 3,
+        "nulls": [
+          "first",
+          "first"
+        ],
+        "order": [
+          "desc",
+          "asc"
+        ],
+        "rows": [
+          {
+            "id": "0",
+            "scores": [
+              null,
+              2
+            ]
+          },
+          {
+            "id": "1",
+            "scores": [
+              null,
+              null
+            ]
+          },
+          {
+            "id": "2",
+            "scores": [
+              "+inf",
+              "-inf"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pandas": "3.1.2"
+}
