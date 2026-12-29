@@ -161,6 +161,10 @@ a zero aggregate if any stage mean is zero. Metadata edits are counted
 separately from numeric score changes. It does not compare arbitrary
 benchmark formats or rerun a game/model.
 
+## Same case roster, different task declarations
+
+[Native RSIGames-Play suite declaration receipt](RSIGAMES-SUITE-DECLARATION.md): exact unchanged results and suite/case IDs reverse scores 100/94.375 to 94.375/100 when approved reference actions are swapped. A reset seed change leaves scores unchanged but fails the independent whole-case declaration receipt.
+
 ## Reproduced public case: RSIGames-PlayBench
 
 Two pinned source files, not redistributed here:

@@ -1,0 +1,125 @@
+{
+  "results_sha256": [
+    "4d4fcac6f7f8bd53391b3601ae8ceba004b1b14c41d05bc182de3dfd53547538",
+    "dd8e2153c8148037cbff748e816df8b8860db2d2ac912b681cbfe2a2a13dd5f2"
+  ],
+  "rows": [
+    {
+      "case": "approved",
+      "complete_pairs": 2,
+      "native_exit": 0,
+      "receipt": {
+        "approved_cases": 2,
+        "approved_sha256": "09c0ebc8b8a05bb48fb2638e57742a860e8e002e251d823a64c6aece00b16319",
+        "changed_selected_fields": {
+          "action_budget": 0,
+          "game": 0,
+          "reference_actions": 0,
+          "split": 0,
+          "task": 0,
+          "time_budget_ms": 0
+        },
+        "changed_shared_cases": 0,
+        "extra_cases": 0,
+        "matched": true,
+        "missing_cases": 0,
+        "observed_cases": 2,
+        "observed_sha256": "09c0ebc8b8a05bb48fb2638e57742a860e8e002e251d823a64c6aece00b16319",
+        "same_suite_id": true,
+        "scope": "unordered whole case declarations; not result authenticity, run order, or game execution",
+        "top_level_declarations_match": true
+      },
+      "score_A": 100.0,
+      "score_B": 94.375,
+      "winner": "A"
+    },
+    {
+      "case": "case_order",
+      "complete_pairs": 2,
+      "native_exit": 0,
+      "receipt": {
+        "approved_cases": 2,
+        "approved_sha256": "09c0ebc8b8a05bb48fb2638e57742a860e8e002e251d823a64c6aece00b16319",
+        "changed_selected_fields": {
+          "action_budget": 0,
+          "game": 0,
+          "reference_actions": 0,
+          "split": 0,
+          "task": 0,
+          "time_budget_ms": 0
+        },
+        "changed_shared_cases": 0,
+        "extra_cases": 0,
+        "matched": true,
+        "missing_cases": 0,
+        "observed_cases": 2,
+        "observed_sha256": "151f5836802f916bb9c57d31b463d25d1bd33894a99598b54bd52abc8d3046d3",
+        "same_suite_id": true,
+        "scope": "unordered whole case declarations; not result authenticity, run order, or game execution",
+        "top_level_declarations_match": true
+      },
+      "score_A": 100.0,
+      "score_B": 94.375,
+      "winner": "A"
+    },
+    {
+      "case": "reference_swap",
+      "complete_pairs": 2,
+      "native_exit": 0,
+      "receipt": {
+        "approved_cases": 2,
+        "approved_sha256": "09c0ebc8b8a05bb48fb2638e57742a860e8e002e251d823a64c6aece00b16319",
+        "changed_selected_fields": {
+          "action_budget": 0,
+          "game": 0,
+          "reference_actions": 2,
+          "split": 0,
+          "task": 0,
+          "time_budget_ms": 0
+        },
+        "changed_shared_cases": 2,
+        "extra_cases": 0,
+        "matched": false,
+        "missing_cases": 0,
+        "observed_cases": 2,
+        "observed_sha256": "fec52a8058f5b8a96cac4847c5f1f99cf1c93cb75a2c19a2bd709adea234854f",
+        "same_suite_id": true,
+        "scope": "unordered whole case declarations; not result authenticity, run order, or game execution",
+        "top_level_declarations_match": true
+      },
+      "score_A": 94.375,
+      "score_B": 100.0,
+      "winner": "B"
+    },
+    {
+      "case": "reset_seed_change",
+      "complete_pairs": 2,
+      "native_exit": 0,
+      "receipt": {
+        "approved_cases": 2,
+        "approved_sha256": "09c0ebc8b8a05bb48fb2638e57742a860e8e002e251d823a64c6aece00b16319",
+        "changed_selected_fields": {
+          "action_budget": 0,
+          "game": 0,
+          "reference_actions": 0,
+          "split": 0,
+          "task": 0,
+          "time_budget_ms": 0
+        },
+        "changed_shared_cases": 1,
+        "extra_cases": 0,
+        "matched": false,
+        "missing_cases": 0,
+        "observed_cases": 2,
+        "observed_sha256": "c7c52791d7070e5883b93c734dece539685d0904d75adcdcde9e2df44feff732",
+        "same_suite_id": true,
+        "scope": "unordered whole case declarations; not result authenticity, run order, or game execution",
+        "top_level_declarations_match": true
+      },
+      "score_A": 100.0,
+      "score_B": 94.375,
+      "winner": "A"
+    }
+  ],
+  "upstream_source_sha256": "e0bb4660d22105f775ec6fb99d493c94a251612d8e26155f29ba7c7751bb37ba"
+}

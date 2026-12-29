@@ -37,6 +37,14 @@ jobs:
           cmp actual-exact-rank.json exact-rank-intervals-observed.json
           python -S -B playbench_rank_interval_oracle.py playbench-runs.csv actual-exact-rank.json > actual-rank-oracle.json
           cmp actual-rank-oracle.json playbench-rank-oracle-observed.json
+      - name: Require actual RSIGames suite declaration replay
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/Coolnextai/RSIGames-Play/4f9f78eb2dea85fbed13e895841d8392124c0e41/benchmarks/score.py -o rsigames-score.py
+          python -S -B rsigames_suite_replay.py rsigames-score.py > actual-rsigames-suite.json
+          cmp actual-rsigames-suite.json rsigames-suite-observed.json
+          python -O -S -B -m unittest test_suite_declaration_receipt -v
       - name: Execute both documented CLI examples
         run: python -S -B -m unittest test_quickstart test_split_overlap_csv -v
       - name: Require exact object-result policy controls
