@@ -35,3 +35,30 @@ The recorded compact reports retain totals and the exact issue example.
 The full replay exposes every individual comparison. Unit tests
 independently enumerate 1,521 small pairings via direct pair counting,
 including tie cases, swap invariance and input permutation invariance.
+
+## Verify stored results without scientific packages
+
+An independently approved compact frequency plan represents the two
+samples as unique integer/count pairs (each sample at most 200,000
+observations); e.g. `{"x":[[0,11587]],"y":[[0,11587]]}`.
+The verifier computes the exact doubled U and tie variance directly
+from counts, without expanding repeated observations. Bind a captured
+result to the plan by its SHA-256. Its JSON fields are
+`plan_sha256`, exact integer `twice_u`, and `pvalue_hex`
+(canonical Python binary64 `float.hex()`, or null for undefined).
+
+```sh
+python -S -B mannwhitney_receipt.py approved.json observed.json --require-approved-sha256 APPROVED_SHA256
+python -B mannwhitney_cli_replay.py
+```
+
+0 means numerical agreement under the declared policy; 1 mismatch;
+2 invalid/unavailable evidence. For zero variance this policy accepts
+only null, even if a library convention returns 1. The numerical
+tolerance for nondegenerate p (relative 1e-5 or absolute 1e-7) is not
+a guarantee of the same decision near a scientific threshold.
+The verifier neither authenticates the producer nor validates the
+sampling design. Both inputs are read only. The native replay saves
+three actual SciPy cases in float32 and float64 plus independent
+references, checks them in a stdlib-only subprocess, and tests stale
+pins for every observation (18 results and 18 refusals across versions).

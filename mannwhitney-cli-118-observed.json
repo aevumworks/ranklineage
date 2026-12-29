@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "capture": "float32",
+      "case": "degenerate",
+      "exit": 1,
+      "p_matches": false,
+      "u_matches": false
+    },
+    {
+      "capture": "float64",
+      "case": "degenerate",
+      "exit": 0,
+      "p_matches": true,
+      "u_matches": true
+    },
+    {
+      "capture": "reference",
+      "case": "degenerate",
+      "exit": 0,
+      "p_matches": true,
+      "u_matches": true
+    },
+    {
+      "capture": "float32",
+      "case": "tied",
+      "exit": 1,
+      "p_matches": false,
+      "u_matches": false
+    },
+    {
+      "capture": "float64",
+      "case": "tied",
+      "exit": 0,
+      "p_matches": true,
+      "u_matches": true
+    },
+    {
+      "capture": "reference",
+      "case": "tied",
+      "exit": 0,
+      "p_matches": true,
+      "u_matches": true
+    },
+    {
+      "capture": "float32",
+      "case": "separated",
+      "exit": 0,
+      "p_matches": true,
+      "u_matches": true
+    },
+    {
+      "capture": "float64",
+      "case": "separated",
+      "exit": 0,
+      "p_matches": true,
+      "u_matches": true
+    },
+    {
+      "capture": "reference",
+      "case": "separated",
+      "exit": 0,
+      "p_matches": true,
+      "u_matches": true
+    }
+  ],
+  "scipy": "1.18.1",
+  "stale_pin_refused": 9
+}
