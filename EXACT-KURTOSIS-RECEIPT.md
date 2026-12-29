@@ -62,3 +62,50 @@ python -B exact_kurtosis_replay.py
 
 [25.0.1 report](exact-kurtosis-25-observed.json) ·
 [27.0.0 report](exact-kurtosis-27-observed.json)
+
+## Verify an actual large CSV without loading all values
+
+The verifier can also stream one selected signed-integer CSV column.
+The approved JSON plan is now
+
+```json
+{"source_sha256":"<approved exact CSV SHA-256>","column":"score","null_policy":"reject_empty","absolute_tolerance":"1e-9"}
+```
+
+```sh
+python -S -B exact_kurtosis_receipt.py approved.json observed.json \
+  --require-approved-sha256 <approved-plan-digest> --source-csv readings.csv
+```
+
+The source bytes are hashed during the same bounded read that produces
+the five exact moments. The digest must match before a receipt is
+returned. UTF-8 comma-CSV, a unique nonempty header, strict row width,
+and signed int64 decimal tokens are required. Either reject empty
+selected cells or explicitly choose "skip_empty"; the observed count
+must be the valid integer count, with total and skipped rows reported
+separately. Whitespace, fractional text, invalid UTF-8, NUL, BOM and
+ambiguous headers are refused; unrelated quoted fields may span lines.
+File, record, column and row bounds apply (256 MiB and 10 million data
+rows maximum). The verifier accumulates only moments and the current
+bounded record, not an array of all values. It reads only and never
+changes the CSV; use a quiet source file and independently approved
+digest.
+
+Native replay creates a deterministic 2,097,152-row CSV with a periodic
+signed measurement and an offset after the midpoint. This is not the
+uniform range control: exact streamed moments agree with independent
+period-count arithmetic. Both Arrow versions read the same file,
+perform contiguous, two-halves and native CSV-chunk calculations,
+and compare against the streamed rational reference. On both versions,
+the exact value is about -1.978702752. The contiguous calculation
+matches, two halves return -3.957371066, and the 23 chunks from the
+ordinary CSV reader return -2.041283755. The exact count and all four
+raw moments match the independently computed pattern. The 23,897,911
+source bytes retain their digest. All inputs are fictional.
+
+```sh
+python -B exact_kurtosis_csv_replay.py
+```
+
+[25.0.1 CSV report](exact-kurtosis-csv-25-observed.json) ·
+[27.0.0 CSV report](exact-kurtosis-csv-27-observed.json)

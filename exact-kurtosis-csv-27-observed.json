@@ -1,0 +1,34 @@
+{
+  "exact_excess": {
+    "denominator": "1221977544069853656862368569966485249",
+    "numerator": "-2417930329695235315604589972543388166"
+  },
+  "moment_oracle_matched": true,
+  "native": [
+    {
+      "chunks": 1,
+      "layout": "contiguous",
+      "matched": true,
+      "native": "-1.978702752"
+    },
+    {
+      "chunks": 2,
+      "layout": "halves",
+      "matched": false,
+      "native": "-3.957371066"
+    },
+    {
+      "chunks": 23,
+      "layout": "native_csv_chunks",
+      "matched": false,
+      "native": "-2.041283755"
+    }
+  ],
+  "pyarrow": "27.0.0",
+  "source": {
+    "skipped_empty": 0,
+    "source_bytes": 23897911,
+    "source_rows": 2097152,
+    "source_sha256": "a055fb78edb07299e35adb4ff45e57535827a6430d08c85eadf0501e21e0b6ef"
+  }
+}

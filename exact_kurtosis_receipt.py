@@ -1,5 +1,6 @@
 """Exact integer population excess kurtosis from independently pinned source segments."""
 import argparse
+import csv
 from decimal import Decimal,InvalidOperation
 from fractions import Fraction
 import hashlib
@@ -12,6 +13,10 @@ MAX_BYTES=4*1024*1024
 MAX_COUNT=10**9
 MAX_SEGMENTS=10000
 MAX_EXPLICIT=100000
+MAX_CSV_BYTES=256*1024*1024
+MAX_CSV_ROWS=10_000_000
+MAX_RECORD_BYTES=1024*1024
+MAX_COLUMNS=1024
 
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
@@ -79,6 +84,52 @@ def source_moments(plan):
         if totals[0]>MAX_COUNT:raise ValueError("total count budget")
     return tuple(totals),tol
 
+
+def csv_source_moments(plan,path):
+    """Hash exact bytes and compute moments during a single bounded read."""
+    if type(plan) is not dict or set(plan)!={"column","null_policy","source_sha256","absolute_tolerance"}:
+        raise ValueError("explicit CSV source plan required")
+    column,policy,pin=plan["column"],plan["null_policy"],plan["source_sha256"]
+    if type(column) is not str or not column or policy not in ("reject_empty","skip_empty") or type(pin) is not str or not re.fullmatch("[0-9a-f]{64}",pin):
+        raise ValueError("invalid CSV column/null policy/source digest")
+    tol=decimal_fraction(plan["absolute_tolerance"])
+    if not 0<=tol<=1:raise ValueError("tolerance outside [0,1]")
+    digest=hashlib.sha256()
+    total_bytes=record_bytes=rows=skipped=0
+    n=s1=s2=s3=s4=0
+    with path.open("rb") as stream:
+        def lines():
+            nonlocal total_bytes,record_bytes
+            while True:
+                raw=stream.readline(MAX_RECORD_BYTES+1)
+                if not raw:break
+                total_bytes+=len(raw);record_bytes+=len(raw)
+                if total_bytes>MAX_CSV_BYTES or record_bytes>MAX_RECORD_BYTES or b"\0" in raw:
+                    raise ValueError("CSV byte/record budget or NUL")
+                digest.update(raw)
+                yield raw.decode("utf8")
+        reader=csv.reader(lines(),strict=True)
+        header=next(reader,None)
+        if not header or len(header)>MAX_COLUMNS or len(set(header))!=len(header) or any(not key for key in header) or header[0].startswith("\ufeff") or column not in header:
+            raise ValueError("invalid or missing CSV header")
+        index=header.index(column);record_bytes=0
+        for row in reader:
+            rows+=1
+            if rows>MAX_CSV_ROWS or len(row)!=len(header):
+                raise ValueError("CSV row budget or width")
+            record_bytes=0
+            token=row[index]
+            if token=="" and policy=="skip_empty":
+                skipped+=1;continue
+            if len(token)>20 or not re.fullmatch(r"[+-]?[0-9]+",token):
+                raise ValueError("CSV selected value must be signed decimal integer")
+            value=int(token)
+            if not integer(value):raise ValueError("CSV signed int64 required")
+            square=value*value
+            n+=1;s1+=value;s2+=square;s3+=square*value;s4+=square*square
+    if digest.hexdigest()!=pin:raise ValueError("CSV source digest mismatch")
+    return (n,s1,s2,s3,s4),tol,{"source_sha256":pin,"source_bytes":total_bytes,"source_rows":rows,"skipped_empty":skipped}
+
 def excess(moments):
     n,s1,s2,s3,s4=moments
     if n==0:return None
@@ -95,7 +146,18 @@ def ratio(x):
 
 def review(approved,observed,pin):
     if sha(approved)!=pin:raise ValueError("approved plan digest")
-    moments,tol=source_moments(load(approved));wanted=excess(moments)
+    moments,tol=source_moments(load(approved))
+    return review_moments(moments,tol,observed,pin)
+
+def review_csv(approved,observed,pin,source):
+    if sha(approved)!=pin:raise ValueError("approved plan digest")
+    moments,tol,source_receipt=csv_source_moments(load(approved),source)
+    result=review_moments(moments,tol,observed,pin)
+    result.update(source_receipt)
+    return result
+
+def review_moments(moments,tol,observed,pin):
+    wanted=excess(moments)
     actual=load(observed)
     if type(actual) is not dict or set(actual)!={"count","value"} or type(actual["count"]) is not int or actual["count"]<0:
         raise ValueError("explicit observed count and value required")
@@ -118,9 +180,12 @@ def read(path):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)
-    p.add_argument("--require-approved-sha256",required=True);a=p.parse_args()
-    try:r=review(read(a.approved),read(a.observed),a.require_approved_sha256)
-    except (ValueError,OSError,UnicodeError,RecursionError):p.exit(2,"exact kurtosis evidence unavailable\n")
+    p.add_argument("--require-approved-sha256",required=True)
+    p.add_argument("--source-csv",type=Path);a=p.parse_args()
+    try:
+        approved,observed=read(a.approved),read(a.observed)
+        r=review_csv(approved,observed,a.require_approved_sha256,a.source_csv) if a.source_csv is not None else review(approved,observed,a.require_approved_sha256)
+    except (ValueError,OSError,UnicodeError,RecursionError,csv.Error):p.exit(2,"exact kurtosis evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matched"])
 
 if __name__=="__main__":raise SystemExit(main())

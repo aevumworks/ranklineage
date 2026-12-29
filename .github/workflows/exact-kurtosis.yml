@@ -1,9 +1,9 @@
 name: Native exact kurtosis boundary
 on:
   push:
-    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md']
+    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','exact_kurtosis_csv_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md']
+    paths: ['.github/workflows/exact-kurtosis.yml','exact_kurtosis_receipt.py','exact_kurtosis_replay.py','exact_kurtosis_csv_replay.py','test_exact_kurtosis_receipt.py','exact-kurtosis-*-observed.json','EXACT-KURTOSIS-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -28,3 +28,5 @@ jobs:
       - run: |
           python -B exact_kurtosis_replay.py > actual.json
           python -c "import json; assert json.load(open('actual.json')) == json.load(open('exact-kurtosis-${{ matrix.report }}-observed.json'))"
+          python -B exact_kurtosis_csv_replay.py > csv-actual.json
+          python -c "import json; assert json.load(open('csv-actual.json')) == json.load(open('exact-kurtosis-csv-${{ matrix.report }}-observed.json'))"
