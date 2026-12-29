@@ -14,6 +14,7 @@ and reports ties rather than breaking them by name.
 **Statistical QA:** [Run three real captured failure studies](STATISTICAL-EVIDENCE-TRIAL.md)
 with a single Python-only command. It checks grouped aggregation, extreme-scale
 moments and weighted quantiles, without a model or scientific package install.
+Also: [Mann–Whitney rank precision and degenerate ties](MANNWHITNEY-RECEIPT.md): independent exact doubled U, tie variance and native two-version replay.
 
 
 ## Binary segmentation score can reverse a ranking

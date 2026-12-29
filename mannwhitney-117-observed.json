@@ -1,0 +1,49 @@
+{
+  "issue_examples": [
+    {
+      "degenerate_false_rejection": true,
+      "dtype": "float32",
+      "m": 11587,
+      "n": 11587,
+      "order": "original",
+      "p_matches_nondegenerate": null,
+      "p_status": "zero",
+      "shape": "constant",
+      "twice_u_actual": 134258544,
+      "twice_u_expected": 134258569,
+      "u_exact": false
+    },
+    {
+      "degenerate_false_rejection": false,
+      "dtype": "float64",
+      "m": 11587,
+      "n": 11587,
+      "order": "original",
+      "p_matches_nondegenerate": null,
+      "p_status": "one",
+      "shape": "constant",
+      "twice_u_actual": 134258569,
+      "twice_u_expected": 134258569,
+      "u_exact": true
+    }
+  ],
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "summary": {
+    "float32": {
+      "cases": 54,
+      "degenerate_cases": 20,
+      "degenerate_false_rejections": 2,
+      "nondegenerate_p_mismatches": 6,
+      "wrong_u": 24
+    },
+    "float64": {
+      "cases": 54,
+      "degenerate_cases": 20,
+      "degenerate_false_rejections": 0,
+      "nondegenerate_p_mismatches": 0,
+      "wrong_u": 0
+    }
+  },
+  "total_cases": 108
+}
