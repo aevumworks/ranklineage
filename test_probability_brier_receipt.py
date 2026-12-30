@@ -88,3 +88,24 @@ class ProbabilityReceiptTests(unittest.TestCase):
         if (r['sklearn'],r['numpy'],r['vote_sha256'])==(frozen['sklearn'],frozen['numpy'],frozen['vote_sha256']):
             self.assertEqual(r,frozen)
             self.assertEqual([g['digit'] for g in r['groups'] if g['ece_strict_winner_changes']],[0,4,5,8])
+
+    def test_grouped_repeated_probabilities_against_independent_direct_fraction_sums(self):
+        from random import Random
+        rng=Random(73)
+        for n,mode in ((1000,"repeated"),(1025,"mixed"),(1025,"unique"),(10000,"repeated")):
+            a=[Fraction(rng.randrange(5),4) if mode!="unique" else Fraction(i,n) for i in range(n)]
+            b=[Fraction(rng.randrange(5),4) if mode=="repeated" else Fraction(n-i,n) for i in range(n)]
+            truth=[rng.randrange(2) for _ in a]
+            rows=[dict(id=str(i),truth=bool(y),a=str(x),b=str(z))
+                  for i,(x,z,y) in enumerate(zip(a,b,truth))]
+            bins=[1,2,3,7,16,128]
+            result=assess(rows,ece_bins=bins)
+            expected=[sum((q-y)**2 for q,y in zip(v,truth))/n for v in (a,b)]
+            self.assertEqual([result["a_brier"],result["b_brier"]],list(map(str,expected)))
+            self.assertEqual(result["same_weak_order"],order_groups(a)==order_groups(b))
+            for got,k in zip(result["ece_equal_width"],bins):
+                ae,ac=ece(a,truth,k);be,bc=ece(b,truth,k)
+                self.assertEqual((got["a_ece"],got["b_ece"],got["b_minus_a"]),(str(ae),str(be),str(be-ae)))
+                self.assertEqual((got["a_occupied_bins"],got["b_occupied_bins"]),(ac,bc))
+            rows[-1]={**rows[-1],"a":"1.0001"}
+            with self.assertRaises(ValueError):assess(rows,ece_bins=bins)
