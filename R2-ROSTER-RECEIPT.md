@@ -41,3 +41,28 @@ selected ranking, 1 for missing roster or unavailable ranking, and 2
 for invalid evidence. It does not verify model provenance, weighted
 samples, floating-point error, or that the selected metric is appropriate
 for a domain. [Recorded native results](r2-roster-observed.json).
+
+## Shared exact sufficient statistics
+
+For integer targets, SST is exactly `(n * sum(y²) - sum(y)²) / n`.
+The numerator uses unbounded Python integers, so close large values do
+not suffer floating-point cancellation. Compute it once for the approved
+truth roster, independently of the number of prediction models. A
+centered Fraction oracle checked 351 finite, constant and large-offset
+cases (two outputs each), and all 498 native metric comparisons still
+match the archived report exactly.
+
+On one CPython 3.12 Linux run with 2,048 rows, eight outputs and four models,
+the original implementation at 349d3d97322111c03e6bdc9bd7a1d985f0dd169c
+had median 0.245 s across three end-to-end in-memory analyses. The revised
+implementation took median 0.049 s (approximately 4.96×), with identical
+report SHA-256
+`4e2ce444f2c59677153229573317c7713a639a6e021a2775fa3f727745d54a36`.
+To isolate the arithmetic improvement from shared reuse, the included
+benchmark compares both methods with shared truth statistics; the same
+machine measured 0.0735 s versus 0.0365 s, roughly 2.0×. Timings are
+illustrative, not acceptance thresholds.
+
+```sh
+python -S -B r2_moment_benchmark.py
+```

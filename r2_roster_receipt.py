@@ -24,13 +24,27 @@ def rows(doc, columns):
     return result
 
 
-def exact(truth, pred, columns):
+def truth_moments(truth, columns):
+    """Integer sufficient statistics; no floating cancellation or per-row fractions."""
     n = len(truth)
-    sse, sst, finite, raw = {}, {}, {}, {}
+    result = {}
     for col in sorted(columns):
-        values = [r[col] for r in truth.values()]
-        mean = F(sum(values), n)
-        sst[col] = sum((v-mean)**2 for v in values)
+        total = square = 0
+        for row in truth.values():
+            value = row[col]
+            total += value
+            square += value * value
+        result[col] = F(n * square - total * total, n)
+    return result
+
+
+def exact(truth, pred, columns):
+    return _exact_with_moments(truth, pred, columns, truth_moments(truth, columns))
+
+
+def _exact_with_moments(truth, pred, columns, sst):
+    sse, finite, raw = {}, {}, {}
+    for col in sorted(columns):
         sse[col] = sum((truth[k][col]-pred[k][col])**2 for k in truth)
         if sst[col]:
             raw[col] = finite[col] = 1-F(sse[col], sst[col])
@@ -71,8 +85,9 @@ def analyze(plan, observations):
         return dict(complete=False, winners=None, missing_models=sorted(expected-models.keys()),
                     extra_models=sorted(models.keys()-expected), row_roster_mismatches=bad)
     scores, counts = {}, {}
+    moments = truth_moments(truth, columns)
     for key,pred in models.items():
-        scores[key],counts[key] = exact(truth,pred,columns)
+        scores[key],counts[key] = _exact_with_moments(truth,pred,columns,moments)
     winners = {}
     for policy in POLICIES:
         vals = {k:s[policy] for k,s in scores.items()}
