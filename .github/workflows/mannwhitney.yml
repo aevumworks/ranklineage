@@ -33,3 +33,6 @@ jobs:
       - run: |
           python -B mannwhitney_swap_replay.py > swap.json
           python -S -B mannwhitney_swap_compare.py swap.json mannwhitney-swap-${{ matrix.report }}-observed.json
+      - run: |
+          python -B mannwhitney_binary_replay.py > binary.json
+          python -c "import json; d=json.load(open('binary.json')); assert d['reference']['twice_u']==11400 and not d['observed']['permutation']['reject_005']"

@@ -133,3 +133,38 @@ python -B mannwhitney_swap_replay.py --route pr --source pr.py
 The native release CI replays both installed versions; documented
 source-module observations are included separately. No real study
 data, claim of significance, or statistical decision advice is involved.
+
+## Equal-size binary ties: conditional inference is a separate method
+
+[SciPy #26115](https://github.com/scipy/scipy/issues/26115) discusses
+numerical evidence before changing auto-selection. For a fixed pooled
+histogram and exchangeable labels, the binary equal-sized case needs
+only a hypergeometric count, not random permutations or a generic
+rank-distribution implementation.
+
+The fictional 100-vs-100 float64 fixture has 57 ones in X and 43 in Y
+(the rest zeros). U is 5700. Independent integer enumeration counts
+the inclusive centered two-sided tail over all C(200,100) assignments.
+The conditional p-value is 0.065726441965837. SciPy 1.17.0 (NumPy
+2.3.5) produced:
+
+| Method | p-value | Reject at 0.05 |
+| --- | ---: | --- |
+| Conditional exact count | 0.06572644 | No |
+| Auto | 0.04843494 | Yes |
+| Asymptotic, continuity corrected | 0.04843494 | Yes |
+| SciPy exact (untied reference distribution) | 0.08744212 | No |
+| 99,999 permutations, seed 42 | 0.06488 | No |
+
+The exact count agrees with SciPy's independent hypergeometric CDF
+and direct index-level enumeration of every small binary allocation
+in unit tests. This is an inference-method difference, not the
+float32 defect discussed above. The bounded helper accepts n <= 1024,
+equal-size binary counts only. No unequal-size convention, general
+continuous-data performance, sampling validity, or auto-default
+change is claimed. R was not available in this environment.
+
+```sh
+python -S -B -m unittest test_mannwhitney_receipt.BinaryConditionalTests
+python -B mannwhitney_binary_replay.py
+```

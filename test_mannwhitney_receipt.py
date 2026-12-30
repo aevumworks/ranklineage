@@ -81,3 +81,22 @@ class MannWhitneyTests(unittest.TestCase):
         self.assertFalse(compare(changed,report))
         changed=copy.deepcopy(report);changed["counts"]["float32-decision-different"]-=1
         self.assertFalse(compare(changed,report))
+
+class BinaryConditionalTests(unittest.TestCase):
+    def test_small_binary_rosters_against_full_enumeration(self):
+        from itertools import combinations
+        from fractions import Fraction
+        from mannwhitney_binary_conditional import exact
+        for n in range(1,5):
+            for x in range(n+1):
+                for y in range(n+1):
+                    pooled=[1]*(x+y)+[0]*(2*n-x-y)
+                    observed=abs(x-y)
+                    allocations=list(combinations(range(2*n),n))
+                    tail=sum(abs(2*sum(pooled[i] for i in a)-x-y)>=observed for a in allocations)
+                    r=exact(n,x,y)
+                    self.assertEqual(r["assignments"],len(allocations))
+                    self.assertEqual(Fraction(r["p"]),Fraction(tail,len(allocations)))
+                    self.assertEqual(r["p"],exact(n,y,x)["p"])
+        self.assertGreater(float(Fraction(exact(100,57,43)["p"])),.05)
+        with self.assertRaises(ValueError):exact(1025,1,1)
