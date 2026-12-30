@@ -2016,3 +2016,9 @@ replication independently agree with sklearn.
 [Native reduction replay](REDUCE-AXES-RECEIPT.md): 96 tiny synthetic
 ONNX graphs, 192 CPU runtime evaluations with optimizations off/on,
 independent exact shapes/values and NumPy controls.
+
+### ONNX Softmax version migration
+
+[Native migration receipt](SOFTMAX-MIGRATION-RECEIPT.md): 90 CPU runs,
+8/15 naive opset changes alter probabilities with all output shapes
+unchanged; official conversion preserves the tested original semantics.

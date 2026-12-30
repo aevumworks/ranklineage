@@ -1,0 +1,245 @@
+{
+  "cases": [
+    {
+      "axis": null,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Softmax"
+      ],
+      "naive_matches_original": true,
+      "naive_max_abs_difference": 0.0,
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 0,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.866813,
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 1,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Softmax"
+      ],
+      "naive_matches_original": true,
+      "naive_max_abs_difference": 0.0,
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "axis": -1,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Softmax"
+      ],
+      "naive_matches_original": true,
+      "naive_max_abs_difference": 0.0,
+      "shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "axis": null,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.633691,
+      "shape": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 0,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.727301,
+      "shape": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 1,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.911518,
+      "shape": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 2,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Softmax"
+      ],
+      "naive_matches_original": true,
+      "naive_max_abs_difference": 0.0,
+      "shape": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": -1,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Softmax"
+      ],
+      "naive_matches_original": true,
+      "naive_max_abs_difference": 0.0,
+      "shape": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": null,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.659086,
+      "shape": [
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 0,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.91617,
+      "shape": [
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 1,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.728794,
+      "shape": [
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 2,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Shape",
+        "Flatten",
+        "Softmax",
+        "Reshape"
+      ],
+      "naive_matches_original": false,
+      "naive_max_abs_difference": 0.918124,
+      "shape": [
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": 3,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Softmax"
+      ],
+      "naive_matches_original": true,
+      "naive_max_abs_difference": 0.0,
+      "shape": [
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "axis": -1,
+      "converted_matches_original": true,
+      "converter_nodes": [
+        "Softmax"
+      ],
+      "naive_matches_original": true,
+      "naive_max_abs_difference": 0.0,
+      "shape": [
+        2,
+        2,
+        2,
+        3
+      ]
+    }
+  ],
+  "naive_changed": 8,
+  "numpy": "2.3.5",
+  "onnx": "1.22.0",
+  "onnxruntime": "1.26.0",
+  "runtime_comparisons": 90
+}

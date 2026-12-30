@@ -1,0 +1,24 @@
+name: Native ONNX Softmax migration
+on:
+  push:
+    paths: ['.github/workflows/softmax-migration.yml','softmax_migration_receipt.py','softmax_migration_replay.py','test_softmax_migration_receipt.py','softmax-migration-observed.json','SOFTMAX-MIGRATION-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/softmax-migration.yml','softmax_migration_receipt.py','softmax_migration_replay.py','test_softmax_migration_receipt.py','softmax-migration-observed.json','SOFTMAX-MIGRATION-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -OB -m unittest test_softmax_migration_receipt
+      - run: python -m pip install onnx==1.22.0 onnxruntime==1.26.0 numpy==2.3.5
+      - run: |
+          python -B softmax_migration_replay.py > actual.json
+          python -c "import json; d=json.load(open('actual.json')); assert d['runtime_comparisons']==90 and d['naive_changed']==8 and all(c['converted_matches_original'] for c in d['cases'])"
