@@ -1,0 +1,28 @@
+name: Native weighted binary AUC
+on:
+  push:
+    paths: ['.github/workflows/weighted-auc.yml','weighted_auc_receipt.py','test_weighted_auc_receipt.py','digits_weighted_auc_replay.py','digits-weighted-auc-observed.json','WEIGHTED-AUC-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/weighted-auc.yml','weighted_auc_receipt.py','test_weighted_auc_receipt.py','digits_weighted_auc_replay.py','digits-weighted-auc-observed.json','WEIGHTED-AUC-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      LOKY_MAX_CPU_COUNT: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -OB -m unittest test_weighted_auc_receipt
+      - run: python -m pip install scikit-learn==1.8.0 numpy==2.3.5
+      - run: |
+          python -B digits_weighted_auc_replay.py > actual.json
+          python -c "import json; d=json.load(open('actual.json')); assert d['comparisons']==760 and len(d['classes'])==10 and all(c['cases']==19 for c in d['classes'])"

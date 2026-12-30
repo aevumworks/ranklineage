@@ -1,0 +1,322 @@
+{
+  "classes": [
+    {
+      "case_sha256": "285f6f24e5dc105202025208c10eef30f7303026633069cc982ae66950271161",
+      "cases": 19,
+      "positive_rows": 54,
+      "ranges": {
+        "knn": {
+          "max": "1",
+          "min": "1",
+          "uniform": "1"
+        },
+        "logistic": {
+          "max": "1",
+          "min": "1",
+          "uniform": "1"
+        },
+        "naive": {
+          "max": "1247/1296",
+          "min": "22307/23328",
+          "uniform": "25217/26244"
+        },
+        "tree": {
+          "max": "89551/94068",
+          "min": "87731/92556",
+          "uniform": "77/81"
+        }
+      },
+      "strict_reversals": [],
+      "target": 0
+    },
+    {
+      "case_sha256": "835a870c1ee27ceeb5561c80c1158ea9348981aefe6b87cd8c0ce3733e57e83c",
+      "cases": 19,
+      "positive_rows": 55,
+      "ranges": {
+        "knn": {
+          "max": "1",
+          "min": "15413/15565",
+          "uniform": "26618/26675"
+        },
+        "logistic": {
+          "max": "23796/23815",
+          "min": "9244/9339",
+          "uniform": "26599/26675"
+        },
+        "naive": {
+          "max": "90633/94930",
+          "min": "42989/46695",
+          "uniform": "50411/53350"
+        },
+        "tree": {
+          "max": "41078/47465",
+          "min": "77921/94160",
+          "uniform": "45609/53350"
+        }
+      },
+      "strict_reversals": [],
+      "target": 1
+    },
+    {
+      "case_sha256": "b5fc72d4f81ea3ee0ddab2272fd2fcef20bdb199c3ab25401d573782141066cd",
+      "cases": 19,
+      "positive_rows": 53,
+      "ranges": {
+        "knn": {
+          "max": "1",
+          "min": "1",
+          "uniform": "1"
+        },
+        "logistic": {
+          "max": "1",
+          "min": "1",
+          "uniform": "1"
+        },
+        "naive": {
+          "max": "17711/18338",
+          "min": "21367/23108",
+          "uniform": "24471/25811"
+        },
+        "tree": {
+          "max": "82707/91690",
+          "min": "10005/11554",
+          "uniform": "46041/51622"
+        }
+      },
+      "strict_reversals": [],
+      "target": 2
+    },
+    {
+      "case_sha256": "65439d5ded1ec0357d15e513e23c96611a627f916737181e6f32cd22ce57521a",
+      "cases": 19,
+      "positive_rows": 55,
+      "ranges": {
+        "knn": {
+          "max": "1",
+          "min": "1",
+          "uniform": "1"
+        },
+        "logistic": {
+          "max": "47462/47465",
+          "min": "9491/9493",
+          "uniform": "26672/26675"
+        },
+        "naive": {
+          "max": "9277/9493",
+          "min": "15331/15950",
+          "uniform": "5161/5335"
+        },
+        "tree": {
+          "max": "45984/47465",
+          "min": "45011/47465",
+          "uniform": "25572/26675"
+        }
+      },
+      "strict_reversals": [
+        [
+          "digit_5_x8",
+          "naive",
+          "tree"
+        ],
+        [
+          "digit_6_x8",
+          "naive",
+          "tree"
+        ]
+      ],
+      "target": 3
+    },
+    {
+      "case_sha256": "527cc6cf4760bbbdc103e79c51c25f501a13fdb40ec531a01053e7b9ab1217f5",
+      "cases": 19,
+      "positive_rows": 54,
+      "ranges": {
+        "knn": {
+          "max": "47033/47034",
+          "min": "10367/10368",
+          "uniform": "26243/26244"
+        },
+        "logistic": {
+          "max": "7837/7839",
+          "min": "870/871",
+          "uniform": "2186/2187"
+        },
+        "naive": {
+          "max": "22337/23328",
+          "min": "10969/11664",
+          "uniform": "6230/6561"
+        },
+        "tree": {
+          "max": "22036/23517",
+          "min": "21679/23517",
+          "uniform": "48923/52488"
+        }
+      },
+      "strict_reversals": [],
+      "target": 4
+    },
+    {
+      "case_sha256": "0d79460f88cdbd451c5ffee5497cb86931f289dcdeb2d01d8949095106a28f87",
+      "cases": 19,
+      "positive_rows": 55,
+      "ranges": {
+        "knn": {
+          "max": "94063/94930",
+          "min": "9253/9339",
+          "uniform": "52861/53350"
+        },
+        "logistic": {
+          "max": "47437/47465",
+          "min": "3106/3113",
+          "uniform": "26647/26675"
+        },
+        "naive": {
+          "max": "93607/94930",
+          "min": "46429/47465",
+          "uniform": "52461/53350"
+        },
+        "tree": {
+          "max": "9206/9493",
+          "min": "44854/46695",
+          "uniform": "25807/26675"
+        }
+      },
+      "strict_reversals": [],
+      "target": 5
+    },
+    {
+      "case_sha256": "ea717fb4e8f4864051bfbe938e082a44f1cd7d05ad1c1fa1896c383649aa52b6",
+      "cases": 19,
+      "positive_rows": 54,
+      "ranges": {
+        "knn": {
+          "max": "1",
+          "min": "11474/11475",
+          "uniform": "52487/52488"
+        },
+        "logistic": {
+          "max": "15673/15678",
+          "min": "917/918",
+          "uniform": "8743/8748"
+        },
+        "naive": {
+          "max": "427/432",
+          "min": "30905/31356",
+          "uniform": "51835/52488"
+        },
+        "tree": {
+          "max": "7529/7839",
+          "min": "22384/23517",
+          "uniform": "12577/13122"
+        }
+      },
+      "strict_reversals": [],
+      "target": 6
+    },
+    {
+      "case_sha256": "ab56fa7aac1393a9a00aa6cb081a687884d5643c7fa89a8a2c1158fbab4843f0",
+      "cases": 19,
+      "positive_rows": 54,
+      "ranges": {
+        "knn": {
+          "max": "1",
+          "min": "1",
+          "uniform": "1"
+        },
+        "logistic": {
+          "max": "23516/23517",
+          "min": "5099/5100",
+          "uniform": "13121/13122"
+        },
+        "naive": {
+          "max": "45985/46278",
+          "min": "22751/23328",
+          "uniform": "25951/26244"
+        },
+        "tree": {
+          "max": "4987/5226",
+          "min": "87071/93312",
+          "uniform": "24863/26244"
+        }
+      },
+      "strict_reversals": [],
+      "target": 7
+    },
+    {
+      "case_sha256": "da176dc092c0c5f0a9b8a0db8d03ba19c074387b3a4076b2a9e0e43b05462d80",
+      "cases": 19,
+      "positive_rows": 52,
+      "ranges": {
+        "knn": {
+          "max": "11018/11349",
+          "min": "86667/89336",
+          "uniform": "49259/50752"
+        },
+        "logistic": {
+          "max": "45259/45396",
+          "min": "44587/45032",
+          "uniform": "25239/25376"
+        },
+        "naive": {
+          "max": "10637/11258",
+          "min": "20441/22698",
+          "uniform": "23599/25376"
+        },
+        "tree": {
+          "max": "20323/22516",
+          "min": "9913/11349",
+          "uniform": "22691/25376"
+        }
+      },
+      "strict_reversals": [],
+      "target": 8
+    },
+    {
+      "case_sha256": "951c9102432dd791f8238e3c4ab6e623c29e3def8efe384b40f349c836c8d45f",
+      "cases": 19,
+      "positive_rows": 54,
+      "ranges": {
+        "knn": {
+          "max": "46543/46548",
+          "min": "31189/31356",
+          "uniform": "52421/52488"
+        },
+        "logistic": {
+          "max": "11635/11637",
+          "min": "23447/23517",
+          "uniform": "8741/8748"
+        },
+        "naive": {
+          "max": "22489/23274",
+          "min": "42253/47034",
+          "uniform": "49919/52488"
+        },
+        "tree": {
+          "max": "43621/46548",
+          "min": "82613/94068",
+          "uniform": "16165/17496"
+        }
+      },
+      "strict_reversals": [
+        [
+          "digit_1_x8",
+          "logistic",
+          "knn"
+        ],
+        [
+          "digit_5_zero",
+          "logistic",
+          "knn"
+        ]
+      ],
+      "target": 9
+    }
+  ],
+  "comparisons": 760,
+  "numpy": "2.3.5",
+  "roster_sha256": "ac90c0fca77223759cba178f41583f8c5d3104c70d447f6476b82d8b81e7f9ce",
+  "rows": 540,
+  "sklearn": "1.8.0",
+  "strict_reversal_count": 4
+}

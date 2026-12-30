@@ -2003,3 +2003,10 @@ synthetic workload, not a claim about document relevance judgments.
 ### Multiclass macro ROC-AUC receipt
 
 [Aggregation review](MULTICLASS-AUC-RECEIPT.md): 44 native held-out controls, 27 differ under OvR/OvO despite unchanged predictions and cohort.
+
+### Weighted binary ROC-AUC receipt
+
+[Weights and ranking replay](WEIGHTED-AUC-RECEIPT.md): 760 native held-out
+evaluations across every Digits target, four strict pairwise ranking
+reversals in the local run; exact weighted pair oracle and integer row
+replication independently agree with sklearn.
