@@ -33,3 +33,20 @@ class WeightedQuantileTests(unittest.TestCase):
         for bad in (b'[2,2.0,null]',b'[2,NaN,null]',b'[2,true,null]'):
             with self.assertRaises(ValueError):compare(plan,bad,pin)
         with self.assertRaises(ValueError):compare(plan,b'[2,"+inf","+inf"]',"0"*64)
+
+    def test_large_batch_matches_expanded_integer_weight_oracle(self):
+        import hashlib,json,random
+        from weighted_quantile_receipt import compare
+        rng=random.Random(93)
+        values=[rng.randrange(-50,51) for _ in range(4094)]+["-inf","+inf"]
+        weights=[rng.randrange(4) for _ in values]
+        weights[-2:]=[1,1]
+        expanded=sorted([v for v,w in zip(values[:-2],weights[:-2]) for _ in range(w)])
+        expanded=["-inf"]+expanded+["+inf"]
+        probabilities=[[i,127] for i in range(128)]
+        exact=[expanded[max(1,(i*len(expanded)+126)//127)-1] for i in range(128)]
+        plan=json.dumps(dict(values=values,weights=weights,probabilities=probabilities)).encode()
+        pin=hashlib.sha256(plan).hexdigest()
+        self.assertTrue(compare(plan,json.dumps(exact).encode(),pin)["matched"])
+        altered=list(exact);altered[42]=None
+        self.assertEqual(compare(plan,json.dumps(altered).encode(),pin)["mismatch_indices"],[42])

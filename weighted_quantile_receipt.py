@@ -1,4 +1,6 @@
 """Exact inverse-CDF quantile of bounded integer weights and ordered finite/infinite values."""
+from bisect import bisect_left
+
 MAX_COUNT=4096
 MAX_WEIGHT=2**31-1
 
@@ -8,24 +10,38 @@ def key(v):
     if type(v) is str and v=="+inf":return (1,0)
     raise ValueError("exact bounded integer or explicit infinity required")
 
-def reference(values,weights,numerator,denominator):
-    if (type(values) is not list or type(weights) is not list or not 1<=len(values)==len(weights)<=MAX_COUNT
-            or type(numerator) is not int or type(denominator) is not int
-            or not 0<=numerator<=denominator<=10**9 or denominator==0):
-        raise ValueError("bounded source and rational quantile required")
+def _prepare(values,weights):
+    if (type(values) is not list or type(weights) is not list
+            or not 1<=len(values)==len(weights)<=MAX_COUNT):
+        raise ValueError("bounded source required")
     items=[]
     for value,weight in zip(values,weights):
         order=key(value)
         if type(weight) is not int or not 0<=weight<=MAX_WEIGHT:raise ValueError("integer weight required")
         if weight:items.append((order,value,weight))
-    total=sum(w for _,_,w in items)
-    if not total:raise ValueError("positive total weight required")
-    rank=max(1,(numerator*total+denominator-1)//denominator)
-    cumulative=0
+    if not items:raise ValueError("positive total weight required")
+    cumulative=[]
+    ordered=[]
+    total=0
     for _,value,weight in sorted(items,key=lambda row:row[0]):
-        cumulative+=weight
-        if cumulative>=rank:return value
-    raise ValueError("unreachable rank")
+        total+=weight
+        cumulative.append(total)
+        ordered.append(value)
+    return ordered,cumulative
+
+
+def _quantile(prepared,numerator,denominator):
+    if (type(numerator) is not int or type(denominator) is not int
+            or not 0<=numerator<=denominator<=10**9 or denominator==0):
+        raise ValueError("rational quantile required")
+    ordered,cumulative=prepared
+    rank=max(1,(numerator*cumulative[-1]+denominator-1)//denominator)
+    return ordered[bisect_left(cumulative,rank)]
+
+
+def reference(values,weights,numerator,denominator):
+    return _quantile(_prepare(values,weights),numerator,denominator)
+
 
 def qualify(observed,expected):
     try:key(observed)
@@ -54,10 +70,11 @@ def compare(plan_bytes,capture_bytes,pin):
         raise ValueError("literal weighted source plan required")
     q=plan["probabilities"]
     if type(q) is not list or not 1<=len(q)<=128:raise ValueError("probability budget")
+    prepared=_prepare(plan["values"],plan["weights"])
     expected=[]
     for fraction in q:
         if type(fraction) is not list or len(fraction)!=2:raise ValueError("rational pair required")
-        expected.append(reference(plan["values"],plan["weights"],*fraction))
+        expected.append(_quantile(prepared,*fraction))
     if type(capture) is not list or len(capture)>128:raise ValueError("bounded observed list required")
     for value in capture:
         # Explicit null is a failed or unavailable observation; infinity must
