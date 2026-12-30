@@ -50,11 +50,22 @@ def rows(doc, labels):
 
 
 def exact(truth, pred):
-    parts = [(len(v & pred[k]), len(v | pred[k])) for k, v in truth.items()]
-    intersection, union = map(sum, zip(*parts))
-    n = len(parts)
-    empty = sum(u == 0 for _, u in parts)
-    nonempty = sum((Fraction(i, u) for i, u in parts if u), Fraction())
+    n=len(truth)
+    if not n:raise ValueError("nonempty truth roster required")
+    intersection=union=empty=0
+    numerators={}
+    for k,v in truth.items():
+        p=pred[k]
+        i=len(v & p)
+        u=len(v)+len(p)-i
+        intersection+=i
+        union+=u
+        if u:
+            # Exact linearity: sum i/u for a shared denominator once.
+            # No per-row Fraction or materialized union is required.
+            numerators[u]=numerators.get(u,0)+i
+        else:empty+=1
+    nonempty=sum((Fraction(i,u) for u,i in numerators.items()),Fraction())
     return {
         "micro:0": Fraction(intersection, union) if union else Fraction(0),
         "micro:1": Fraction(intersection, union) if union else Fraction(1),

@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from jaccard_roster_receipt import analyze
+from jaccard_roster_receipt import analyze,exact
 from jaccard_roster_replay import example
 
 
@@ -34,6 +34,29 @@ class JaccardTests(unittest.TestCase):
         with self.assertRaises(ValueError): analyze(plan, obs)
         plan["zero_division"] = True
         with self.assertRaises(ValueError): analyze(plan, obs)
+
+    def test_grouped_denominators_match_direct_fraction_oracle(self):
+        from fractions import Fraction
+        import random
+        rng=random.Random(28)
+        def oracle(truth,pred):
+            parts=[(len(truth[k]&pred[k]),len(truth[k]|pred[k])) for k in truth]
+            i,u=map(sum,zip(*parts));n=len(parts)
+            empty=sum(b==0 for a,b in parts)
+            return ({"micro:0":Fraction(i,u) if u else Fraction(0),
+                     "micro:1":Fraction(i,u) if u else Fraction(1),
+                     "samples:0":sum((Fraction(a,b) if b else Fraction(0) for a,b in parts),Fraction())/n,
+                     "samples:1":sum((Fraction(a,b) if b else Fraction(1) for a,b in parts),Fraction())/n},
+                    {"rows":n,"empty_union_rows":empty,"intersections":i,"unions":u})
+        for length,width in [(1,3),(5,6),(10,16),(4096,256)]:
+            for mode in range(4):
+                labels=list(range(width));truth={};pred={}
+                for k in range(length):
+                    a,b=(0,0) if mode==0 else (width,width) if mode==1 else (
+                        rng.randrange(width+1),rng.randrange(width+1)) if mode==2 else (min(width,2),min(width,3))
+                    truth[k]=set(rng.sample(labels,a));pred[k]=set(rng.sample(labels,b))
+                self.assertEqual(exact(truth,pred),oracle(truth,pred))
+        with self.assertRaises(ValueError):exact({}, {})
 
     def test_cli_pin_and_optimized(self):
         plan, obs = example()
