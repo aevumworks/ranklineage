@@ -1,0 +1,28 @@
+name: Native multiclass AUC aggregation
+on:
+  push:
+    paths: ['.github/workflows/multiclass-auc.yml','multiclass_auc_receipt.py','test_multiclass_auc_receipt.py','digits_multiclass_auc_replay.py','digits-multiclass-auc-observed.json','MULTICLASS-AUC-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/multiclass-auc.yml','multiclass_auc_receipt.py','test_multiclass_auc_receipt.py','digits_multiclass_auc_replay.py','digits-multiclass-auc-observed.json','MULTICLASS-AUC-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      LOKY_MAX_CPU_COUNT: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -OB -m unittest test_multiclass_auc_receipt
+      - run: python -m pip install scikit-learn==1.8.0 numpy==2.3.5
+      - run: |
+          python -B digits_multiclass_auc_replay.py > actual.json
+          python -c "import json; d=json.load(open('actual.json')); assert len(d['cases'])==44 and all(r['equal'] for r in d['cases'] if r['focus'] is None)"

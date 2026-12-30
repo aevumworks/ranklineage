@@ -1999,3 +1999,7 @@ is incomplete, 2 evidence invalid. Neither a universal deduplication
 policy nor retrieval quality for any external benchmark is claimed.
 No live model, corpus, or service was accessed. This is a native
 synthetic workload, not a claim about document relevance judgments.
+
+### Multiclass macro ROC-AUC receipt
+
+[Aggregation review](MULTICLASS-AUC-RECEIPT.md): 44 native held-out controls, 27 differ under OvR/OvO despite unchanged predictions and cohort.
