@@ -1,0 +1,185 @@
+{
+  "examples": {
+    "constant": {
+      "complete": true,
+      "per_output": {
+        "A": {
+          "x": {
+            "finite": "5/8",
+            "raw": "5/8",
+            "sse": "12",
+            "sst": "32"
+          },
+          "z": {
+            "finite": "1",
+            "raw": "undefined_perfect",
+            "sse": "0",
+            "sst": "0"
+          }
+        },
+        "B": {
+          "x": {
+            "finite": "1",
+            "raw": "1",
+            "sse": "0",
+            "sst": "32"
+          },
+          "z": {
+            "finite": "0",
+            "raw": "negative_infinity",
+            "sse": "3",
+            "sst": "0"
+          }
+        }
+      },
+      "policy_winners": {
+        "strict_uniform": null,
+        "uniform_finite": [
+          "A"
+        ],
+        "variance_finite": [
+          "B"
+        ]
+      },
+      "scores": {
+        "A": {
+          "strict_uniform": null,
+          "uniform_finite": "13/16",
+          "variance_finite": "5/8"
+        },
+        "B": {
+          "strict_uniform": null,
+          "uniform_finite": "1/2",
+          "variance_finite": "1"
+        }
+      },
+      "selected_policy": "uniform_finite",
+      "winners": [
+        "A"
+      ]
+    },
+    "unit1": {
+      "complete": true,
+      "per_output": {
+        "A": {
+          "x": {
+            "finite": "5/8",
+            "raw": "5/8",
+            "sse": "12",
+            "sst": "32"
+          },
+          "z": {
+            "finite": "1",
+            "raw": "1",
+            "sse": "0",
+            "sst": "2"
+          }
+        },
+        "B": {
+          "x": {
+            "finite": "1",
+            "raw": "1",
+            "sse": "0",
+            "sst": "32"
+          },
+          "z": {
+            "finite": "-1/2",
+            "raw": "-1/2",
+            "sse": "3",
+            "sst": "2"
+          }
+        }
+      },
+      "policy_winners": {
+        "strict_uniform": [
+          "A"
+        ],
+        "uniform_finite": [
+          "A"
+        ],
+        "variance_finite": [
+          "B"
+        ]
+      },
+      "scores": {
+        "A": {
+          "strict_uniform": "13/16",
+          "uniform_finite": "13/16",
+          "variance_finite": "11/17"
+        },
+        "B": {
+          "strict_uniform": "1/4",
+          "uniform_finite": "1/4",
+          "variance_finite": "31/34"
+        }
+      },
+      "selected_policy": "uniform_finite",
+      "winners": [
+        "A"
+      ]
+    },
+    "unit10": {
+      "complete": true,
+      "per_output": {
+        "A": {
+          "x": {
+            "finite": "5/8",
+            "raw": "5/8",
+            "sse": "12",
+            "sst": "32"
+          },
+          "z": {
+            "finite": "1",
+            "raw": "1",
+            "sse": "0",
+            "sst": "200"
+          }
+        },
+        "B": {
+          "x": {
+            "finite": "1",
+            "raw": "1",
+            "sse": "0",
+            "sst": "32"
+          },
+          "z": {
+            "finite": "-1/2",
+            "raw": "-1/2",
+            "sse": "300",
+            "sst": "200"
+          }
+        }
+      },
+      "policy_winners": {
+        "strict_uniform": [
+          "A"
+        ],
+        "uniform_finite": [
+          "A"
+        ],
+        "variance_finite": [
+          "A"
+        ]
+      },
+      "scores": {
+        "A": {
+          "strict_uniform": "13/16",
+          "uniform_finite": "13/16",
+          "variance_finite": "55/58"
+        },
+        "B": {
+          "strict_uniform": "1/4",
+          "uniform_finite": "1/4",
+          "variance_finite": "-17/58"
+        }
+      },
+      "selected_policy": "uniform_finite",
+      "winners": [
+        "A"
+      ]
+    }
+  },
+  "native_calls": 498,
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0"
+}

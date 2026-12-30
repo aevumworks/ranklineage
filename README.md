@@ -35,6 +35,8 @@ structurally invalid submissions that both the original and existing
 candidate accept at full credit. An explicit bounded RLE preflight rejects
 them before scoring. For a user-supplied batch try the [Python-only strict RLE score receipt](BINARY-MASK-SCORE.md): independent pinned truth, exact image joins, integer interval scoring without allocating the raster.
 
+[Multioutput R² roster receipt](R2-ROSTER-RECEIPT.md): identical physical predictions can reverse winners when target units or constant conventions change.
+
 [Multilabel IoU roster receipt](JACCARD-ROSTER-RECEIPT.md): the same predictions can reverse winners when empty-sample or pooled/per-sample averaging changes.
 
 [Forecast roster receipt](FORECAST-ROSTER-RECEIPT.md): reject missing/duplicate questions and descending quantile decimals before scoring.

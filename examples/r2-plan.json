@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "x",
+    "z"
+  ],
+  "models": [
+    "A",
+    "B"
+  ],
+  "policy": "uniform_finite",
+  "truth": [
+    {
+      "id": "0",
+      "values": {
+        "x": -4,
+        "z": -1
+      }
+    },
+    {
+      "id": "1",
+      "values": {
+        "x": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "2",
+      "values": {
+        "x": 4,
+        "z": 1
+      }
+    }
+  ]
+}
