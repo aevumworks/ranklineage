@@ -2010,3 +2010,9 @@ synthetic workload, not a claim about document relevance judgments.
 evaluations across every Digits target, four strict pairwise ranking
 reversals in the local run; exact weighted pair oracle and integer row
 replication independently agree with sklearn.
+
+### ONNX reduction axes and no-op intent
+
+[Native reduction replay](REDUCE-AXES-RECEIPT.md): 96 tiny synthetic
+ONNX graphs, 192 CPU runtime evaluations with optimizations off/on,
+independent exact shapes/values and NumPy controls.
