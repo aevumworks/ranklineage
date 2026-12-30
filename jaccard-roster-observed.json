@@ -1,0 +1,56 @@
+{
+  "example": {
+    "complete": true,
+    "counts": {
+      "A": {
+        "empty_union_rows": 0,
+        "intersections": 1,
+        "rows": 3,
+        "unions": 5
+      },
+      "B": {
+        "empty_union_rows": 1,
+        "intersections": 2,
+        "rows": 3,
+        "unions": 4
+      }
+    },
+    "policy_winners": {
+      "micro:0": [
+        "B"
+      ],
+      "micro:1": [
+        "B"
+      ],
+      "samples:0": [
+        "A"
+      ],
+      "samples:1": [
+        "B"
+      ]
+    },
+    "scores": {
+      "A": {
+        "micro:0": "1/5",
+        "micro:1": "1/5",
+        "samples:0": "1/3",
+        "samples:1": "1/3"
+      },
+      "B": {
+        "micro:0": "1/2",
+        "micro:1": "1/2",
+        "samples:0": "2/9",
+        "samples:1": "5/9"
+      }
+    },
+    "selected_policy": "samples:0",
+    "winners": [
+      "A"
+    ]
+  },
+  "exhaustive_predictions": 512,
+  "native_checks": 2052,
+  "numpy": "2.3.5",
+  "predictions_with_empty_union": 64,
+  "sklearn": "1.8.0"
+}
