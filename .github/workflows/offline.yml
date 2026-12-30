@@ -139,6 +139,11 @@ jobs:
           python-version: '3.12'
       - name: Install pinned native replay dependencies
         run: python -m pip install scikit-learn==1.8.0 numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0 pandas==2.2.3
+      - name: Require actual rank average-precision tie bounds
+        run: |
+          python -B digits_average_precision_ties.py > actual-rank-ap.json
+          python -c "import json; r=json.load(open('actual-rank-ap.json')); assert r['conditions']==50 and r['roster']==540 and r['pair_comparisons']==100"
+          python -O -S -B -m unittest test_average_precision_ties -v
       - name: Require native multioutput regression policy replay
         run: |
           python -B r2_roster_replay.py > actual-r2-roster.json

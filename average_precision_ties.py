@@ -29,15 +29,30 @@ def assess(rows):
     if not positive:
         raise ValueError("rank AP is unspecified here for an all-negative roster")
     before=hits=0
-    low=high=Fraction(0)
+    common=low=high=Fraction(0)
     for _,(size,p) in sorted(blocks.items(),reverse=True):
-        for j in range(1,p+1):
-            high+=Fraction(hits+j,before+j)
-            low+=Fraction(hits+j,before+size-p+j)
+        # A block containing only positives has the same rank precision
+        # in both tie orders, even after previous negatives. Retain its
+        # contribution once; a perfect prefix contributes exactly p.
+        if p==size:
+            if hits==before:
+                common+=p
+            else:
+                for j in range(1,p+1):
+                    common+=Fraction(hits+j,before+j)
+        elif p:
+            if hits==before:
+                high+=p
+                for j in range(1,p+1):
+                    low+=Fraction(hits+j,before+size-p+j)
+            else:
+                for j in range(1,p+1):
+                    high+=Fraction(hits+j,before+j)
+                    low+=Fraction(hits+j,before+size-p+j)
         before+=size
         hits+=p
-    low/=positive
-    high/=positive
+    low=(common+low)/positive
+    high=(common+high)/positive
     return {"rows":len(rows),"relevant_rows":positive,"score_blocks":len(blocks),
             "rank_average_precision_bounds":[str(low),str(high)],
             "tie_order_changes_rank_ap":low!=high}

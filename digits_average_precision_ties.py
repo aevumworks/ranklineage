@@ -1,4 +1,10 @@
-"""Evaluate rank-AP tie bounds on actual fixed sklearn digits KNN votes."""
+"""Evaluate rank-AP tie bounds on actual sklearn digits KNN votes.
+
+The independent rank-order loop checks both exact bounds for each of
+50 conditions. Equal-distance neighbor selection can vary across
+native execution environments; a frozen vote hash is not itself a
+correctness requirement for this independent bounds check.
+"""
 from fractions import Fraction
 from itertools import combinations
 import hashlib

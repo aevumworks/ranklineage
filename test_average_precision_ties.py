@@ -37,3 +37,31 @@ class AveragePrecisionTieTests(unittest.TestCase):
                 assess(rows)
         self.assertEqual(assess([{"id":"a","score":1,"relevant":True}])
                          ["rank_average_precision_bounds"],["1","1"])
+
+
+    def test_large_exact_tie_order_boundary(self):
+        import random
+        rng=random.Random(512)
+        for n,p,score_count in ((256,256,1),(512,255,7),(512,256,7),
+                                (1024,700,19),(4096,2048,31),
+                                (4096,4096,11),(4096,12,101)):
+            cells=[(rng.randrange(score_count),i<p) for i in range(n)]
+            rng.shuffle(cells)
+            a=actual(sorted(cells,key=lambda r:(-r[0],r[1])))
+            b=actual(sorted(cells,key=lambda r:(-r[0],not r[1])))
+            rows=[{"id":str(i),"score":v,"relevant":r} for i,(v,r) in enumerate(cells)]
+            with self.subTest(n=n,p=p,score_count=score_count):
+                result=assess(rows)
+                self.assertEqual(result["rank_average_precision_bounds"],[str(a),str(b)])
+                self.assertEqual(result["tie_order_changes_rank_ap"],a!=b)
+
+
+    def test_perfect_prefix_and_unique_score_common_contribution(self):
+        for cells in ([(1 if i<2048 else 0,i<2048) for i in range(4096)],
+                      [(i,i%2==0) for i in range(4096)],
+                      [(3,True)]*256+[(2,True)]*128+[(2,False)]*128+
+                      [(1,True)]*256):
+            lo=actual(sorted(cells,key=lambda r:(-r[0],r[1])))
+            hi=actual(sorted(cells,key=lambda r:(-r[0],not r[1])))
+            rows=[{"id":str(i),"score":v,"relevant":r} for i,(v,r) in enumerate(cells)]
+            self.assertEqual(assess(rows)["rank_average_precision_bounds"],[str(lo),str(hi)])
