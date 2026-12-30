@@ -68,3 +68,61 @@ Exit 0 accepted, 1 differs or failed, 2 unavailable. A coherent report
 without an approved inventory is not complete evaluation evidence.
 No test execution is initiated by the checker.
 [Actual inventory experiment](studies/vitest-eval-status/inventory-observed.json).
+
+## A final pass does not prove that the first attempt passed
+
+A third real Vitest 3.2.4 experiment runs five fictional single-test
+suites. The test body writes a separate ordered record of each known
+synthetic outcome; it is not a generic runner trace. All of the stable,
+retry-once, retry-twice and repeat-pass cases report a single passing test
+with zero failures and exit 0. Their selected JSON summary fields are
+identical, with no `retryCount` or `repeatCount` on the recorded assertion.
+They had different actual body execution histories:
+
+| Native control | Report passed/failed | Observed body attempts | Failed body attempts |
+| --- | ---: | ---: | ---: |
+| Stable first pass | 1 / 0 | 1 | 0 |
+| Pass after one retry | 1 / 0 | 2 | 1 |
+| Pass after two retries | 1 / 0 | 3 | 2 |
+| Exhausted retries | 0 / 1 | 3 | 3 |
+| Explicit repeats, all pass | 1 / 0 | 3 | 0 |
+
+This is not a claim that Vitest's final-test report is wrong. The final
+outcome is a different metric from first-attempt reliability or the
+number of measurements. If a benchmark requires one execution and no
+failed attempts, it needs an independently observed attempt record.
+
+[Measured fixture output](studies/vitest-eval-status/retry-observed.json)
+contains the final report projection and separately captured body trace.
+For the explicit one-attempt policy in the repository, review an observed
+case with Python 3.10+, no package installation:
+
+```sh
+python -S -B vitest_attempt_receipt.py studies/vitest-eval-status/attempt-strict-plan.json studies/vitest-eval-status/retry-observed.json --case retry_once --plan-sha256 PLAN_SHA --observation-sha256 OBSERVATION_SHA
+```
+
+Supply the approved plan and observation digests. Exit 0 accepts the
+explicit attempt policy and terminal success; 1 records a policy or
+terminal failure; 2 means unavailable or inconsistent evidence. The
+receipt records first and final success, count and exact pass fraction.
+A policy allowing two failures and three total attempts can accept the
+retry-twice case; an exact three-attempt/no-failure policy can accept the
+repeat case. These conditions are not inferred from the final report.
+
+The receipt is scoped to this captured **single synthetic assertion body**
+trace with ordered complete observations and the selected terminal JSON
+summary. It does not infer arbitrary hook runs, retry configuration,
+missing body traces, runner crashes, per-attempt timing, or trusted
+provenance of an independently provided observation. For a real benchmark
+provide an approved attempt-recording method and inventory separately.
+To repeat the actual native reporter in the development source:
+
+```sh
+npm ci --ignore-scripts --prefix studies/vitest-eval-status
+node studies/vitest-eval-status/retry-replay.mjs
+python -S -B -m unittest test_vitest_attempt_receipt
+```
+
+The replay never invokes a model or a service and uses only invented test
+fixtures in a temporary directory. Native cross-platform CI compares
+fresh report projections and traces, not timing.

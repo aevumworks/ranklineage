@@ -1,0 +1,128 @@
+{
+  "vitest": "3.2.4",
+  "cases": [
+    {
+      "case": "stable",
+      "exit": 0,
+      "report": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "success": true,
+        "assertion_status": "passed",
+        "retry_count_present": false,
+        "repeat_count_present": false
+      },
+      "trace": [
+        {
+          "attempt": 1,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "case": "retry_once",
+      "exit": 0,
+      "report": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "success": true,
+        "assertion_status": "passed",
+        "retry_count_present": false,
+        "repeat_count_present": false
+      },
+      "trace": [
+        {
+          "attempt": 1,
+          "status": "failed"
+        },
+        {
+          "attempt": 2,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "case": "retry_twice",
+      "exit": 0,
+      "report": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "success": true,
+        "assertion_status": "passed",
+        "retry_count_present": false,
+        "repeat_count_present": false
+      },
+      "trace": [
+        {
+          "attempt": 1,
+          "status": "failed"
+        },
+        {
+          "attempt": 2,
+          "status": "failed"
+        },
+        {
+          "attempt": 3,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "case": "never_pass",
+      "exit": 1,
+      "report": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "success": false,
+        "assertion_status": "failed",
+        "retry_count_present": false,
+        "repeat_count_present": false
+      },
+      "trace": [
+        {
+          "attempt": 1,
+          "status": "failed"
+        },
+        {
+          "attempt": 2,
+          "status": "failed"
+        },
+        {
+          "attempt": 3,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "case": "repeat_pass",
+      "exit": 0,
+      "report": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "success": true,
+        "assertion_status": "passed",
+        "retry_count_present": false,
+        "repeat_count_present": false
+      },
+      "trace": [
+        {
+          "attempt": 1,
+          "status": "passed"
+        },
+        {
+          "attempt": 2,
+          "status": "passed"
+        },
+        {
+          "attempt": 3,
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}
