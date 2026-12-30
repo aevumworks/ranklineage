@@ -46,6 +46,32 @@ class ProbabilityReceiptTests(unittest.TestCase):
         for bins in ([],[0],[129],[1,1],[True],list(range(1,18))):
             with self.assertRaises(ValueError):assess(rows,ece_bins=bins)
 
+    def test_integer_grid_matches_fraction_reference_across_bins(self):
+        from random import Random
+        rng=Random(241)
+        for _ in range(64):
+            def value():
+                den=rng.choice((1,3,5,7,11,97,1001))
+                return Fraction(rng.randrange(den+1),den)
+            a=[value() for _ in range(23)]
+            b=[value() for _ in a]
+            truth=[rng.randrange(2) for _ in a]
+            rows=[dict(id=str(i),truth=bool(y),a=str(x),b=str(z))
+                  for i,(x,z,y) in enumerate(zip(a,b,truth))]
+            bins=[1,2,3,7,11,32,127,128]
+            result=assess(rows,ece_bins=bins)
+            expected=[sum((q-y)**2 for q,y in zip(v,truth))/len(truth) for v in (a,b)]
+            self.assertEqual([result['a_brier'],result['b_brier']],list(map(str,expected)))
+            self.assertEqual(result['b_minus_a'],str(expected[1]-expected[0]))
+            self.assertEqual(result['same_weak_order'],order_groups(a)==order_groups(b))
+            self.assertEqual(result['same_threshold_half_decisions'],
+                             all((p>=Fraction(1,2))==(q>=Fraction(1,2)) for p,q in zip(a,b)))
+            for got,n in zip(result['ece_equal_width'],bins):
+                ae,ac=ece(a,truth,n);be,bc=ece(b,truth,n)
+                self.assertEqual((got['a_ece'],got['b_ece'],got['b_minus_a']),(str(ae),str(be),str(be-ae)))
+                self.assertEqual((got['a_occupied_bins'],got['b_occupied_bins']),(ac,bc))
+                self.assertEqual(got['lower_ece'],'a' if ae<be else 'b' if be<ae else 'tie')
+
     def test_nested_bin_refinement_never_decreases_sample_ece(self):
         points=[Fraction(i,4) for i in range(5)]
         for prediction,truth in itertools.product(itertools.product(points,repeat=3),

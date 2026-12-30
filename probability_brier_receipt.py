@@ -43,7 +43,6 @@ def assess(rows,*,ece_bins=None):
                 or not row['id'] or row['id'] in ids or type(row['truth']) is not bool):
             raise ValueError('unique nonempty ID, boolean truth and two forecasts required')
         ids.add(row['id']);truth.append(int(row['truth']));a.append(probability(row['a']));b.append(probability(row['b']))
-    def brier(values):return sum((q-y)**2 for q,y in zip(values,truth))/len(truth)
     # Bound rational denominators in the exact accumulator: 64-digit
     # coprime values can otherwise make an enormous denominator.
     from math import lcm
@@ -51,9 +50,23 @@ def assess(rows,*,ece_bins=None):
     for q in a+b:
         common=lcm(common,q.denominator)
         if common.bit_length()>4096:raise ValueError('exact denominator budget exceeded')
+    # Every probability has an exact integer coordinate on this bounded
+    # common denominator. Use it for all repeated bin and loss calculations.
+    a=[q.numerator*(common//q.denominator) for q in a]
+    b=[q.numerator*(common//q.denominator) for q in b]
+    target=[v*common for v in truth]
+    def brier(values):
+        return Fraction(sum((q-y)**2 for q,y in zip(values,target)),len(truth)*common**2)
+    def grid_ece(values,bins):
+        residual=[0]*bins
+        occupied=set()
+        for q,y in zip(values,target):
+            index=min(bins-1,q*bins//common)
+            residual[index]+=q-y;occupied.add(index)
+        return Fraction(sum(map(abs,residual)),len(truth)*common),len(occupied)
     x,y=brier(a),brier(b)
     report={'rows':len(rows),'same_weak_order':order_groups(a)==order_groups(b),
-            'same_threshold_half_decisions':all((p>=Fraction(1,2))==(q>=Fraction(1,2)) for p,q in zip(a,b)),
+            'same_threshold_half_decisions':all((2*p>=common)==(2*q>=common) for p,q in zip(a,b)),
             'a_brier':str(x),'b_brier':str(y),'b_minus_a':str(y-x)}
     if ece_bins is not None:
         if (not isinstance(ece_bins,(tuple,list)) or not 1<=len(ece_bins)<=16
@@ -62,7 +75,7 @@ def assess(rows,*,ece_bins=None):
             raise ValueError('expected 1..16 distinct bin counts between 1 and 128')
         results=[];winners=set()
         for n in ece_bins:
-            ae,ac=ece(a,truth,n);be,bc=ece(b,truth,n)
+            ae,ac=grid_ece(a,n);be,bc=grid_ece(b,n)
             winner='a' if ae<be else 'b' if be<ae else 'tie'
             if winner!='tie':winners.add(winner)
             results.append({'bins':n,'a_ece':str(ae),'b_ece':str(be),'b_minus_a':str(be-ae),
