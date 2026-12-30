@@ -56,3 +56,39 @@ class GroupMinCountTests(unittest.TestCase):
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,1)
             b.write_bytes(b"[] 1")
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+
+    def test_streamed_extrema_against_independent_materialized_oracle(self):
+        import random
+        rng=random.Random(587)
+        for n in (1,2,11,99,1000):
+            rows=[[rng.choice(["a","b","中","e\u0301","é"]),
+                   rng.choice([None,-(2**63),2**63-1,0,1,-1,7])] for _ in range(n)]
+            for ordered in (rows,rows[::-1]):
+                for limit in (0,1,2,7,n,n+1):
+                    groups={}
+                    for key,value in ordered:
+                        values=groups.setdefault(key,[])
+                        if value is not None:values.append(value)
+                    wanted={}
+                    for key,values in groups.items():
+                        count=len(values)
+                        lo,hi,first,last=(min(values),max(values),values[0],values[-1]) if count and count>=limit else (None,)*4
+                        wanted[key]={"count":count,"min":lo,"max":hi,"min_max":{"min":lo,"max":hi},
+                                     "first":first,"last":last,"first_last":{"first":first,"last":last}}
+                    actual=expected({"rows":ordered,"min_count":limit,"skip_nulls":True})
+                    self.assertEqual(actual,wanted)
+                    self.assertEqual(list(actual),list(wanted))
+
+    def test_long_interleaved_group_roster_and_late_validation(self):
+        rows=[[str(i%16),None if i%23==0 else i] for i in range(100_000)]
+        plan={"rows":rows,"min_count":4,"skip_nulls":True}
+        actual=expected(plan)
+        for k in range(16):
+            values=[i for i in range(k,100_000,16) if i%23]
+            self.assertEqual(actual[str(k)],{
+                "count":len(values),"min":min(values),"max":max(values),"first":values[0],"last":values[-1],
+                "min_max":{"min":min(values),"max":max(values)},"first_last":{"first":values[0],"last":values[-1]}})
+        rows[-1]=["late",True]
+        with self.assertRaises(ValueError):expected(plan)
+        with self.assertRaises(ValueError):
+            expected({"rows":[[str(i),None] for i in range(10_001)],"min_count":0,"skip_nulls":True})

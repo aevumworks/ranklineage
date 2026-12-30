@@ -51,3 +51,26 @@ python -B group_min_count_replay.py
 
 [25.0.1 report](group-min-count-25-observed.json) ·
 [27.0.0 report](group-min-count-27-observed.json)
+
+## Large roster memory
+
+Accumulate just the exact non-null count, minimum, maximum, first and
+last value per group. Once the input has been completely validated the
+accumulator is replaced by the final result in source group order. No
+list of all contributing values is needed.
+
+Local CPython 3.12 control: 100,000 interleaved rows with nulls and
+min_count=4, preallocated input, full output equality against de4a29d.
+Medians of three computations and additional peak traced allocation:
+
+| Groups | Before | After | Traced bytes before | After |
+|---:|---:|---:|---:|---:|
+| 1 | 35.38 ms | 41.40 ms | 801236 | 432 |
+| 16 | 41.70 ms | 36.80 ms | 853032 | 4360 |
+| 1,000 | 46.73 ms | 41.56 ms | 1592992 | 651488 |
+| 10,000 | 75.76 ms | 73.85 ms | 8650992 | 6593072 |
+
+This measures the independent verifier's aggregation, not total process
+RSS, JSON parsing or PyArrow speed. The single-group case trades some
+runtime for substantially lower working memory. Ordered/null/64-bit
+boundaries remain checked against a separate materialized oracle.

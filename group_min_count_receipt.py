@@ -50,16 +50,25 @@ def expected(plan):
         k,v=row
         if v is not None and not integer(v):
             raise ValueError("signed int64 or null only")
-        group=groups.setdefault(k,[])
-        if len(groups)>MAX_GROUPS:raise ValueError("group budget")
-        if v is not None:group.append(v)
-    out={}
-    for k,values in groups.items():
-        valid=bool(values) and len(values)>=limit
-        lo,hi,first,last=(min(values),max(values),values[0],values[-1]) if valid else (None,)*4
-        out[k]={"count":len(values),"min":lo,"max":hi,"min_max":{"min":lo,"max":hi},
-                "first":first,"last":last,"first_last":{"first":first,"last":last}}
-    return out
+        group=groups.get(k)
+        if group is None:
+            group=groups[k]=[0,None,None,None,None]
+            if len(groups)>MAX_GROUPS:raise ValueError("group budget")
+        if v is not None:
+            if not group[0]:
+                group[1]=group[2]=group[3]=v
+            else:
+                if v<group[1]:group[1]=v
+                if v>group[2]:group[2]=v
+            group[0]+=1
+            group[4]=v
+    # Replace each accumulator in place, preserving source group order
+    # while retaining only count/min/max/first/last for each group.
+    for k,(count,lo,hi,first,last) in groups.items():
+        if not count or count<limit:lo=hi=first=last=None
+        groups[k]={"count":count,"min":lo,"max":hi,"min_max":{"min":lo,"max":hi},
+                   "first":first,"last":last,"first_last":{"first":first,"last":last}}
+    return groups
 
 def same(a,b):
     if type(a) is not type(b):return False
