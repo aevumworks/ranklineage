@@ -68,3 +68,16 @@ class MannWhitneyTests(unittest.TestCase):
         self.assertFalse(run(guarded,0.05000032217891607)["matched"])
         for bad in ({"threshold":0.05,"guard_band":"0.000001"},{"threshold":"0.05","guard_band":"0.0"},{"threshold":"0.05","guard_band":"0.1"}):
             with self.assertRaises(ValueError):run(plan|{"decision":bad},0.05)
+
+    def test_native_report_preserves_counts_and_decisions(self):
+        import copy,json
+        from pathlib import Path
+        from mannwhitney_swap_compare import compare
+        report=json.loads(Path(__file__).with_name("mannwhitney-swap-118-observed.json").read_text())
+        changed=copy.deepcopy(report)
+        changed["examples"][0]["p"][0]+=1e-9
+        self.assertTrue(compare(changed,report))
+        changed["examples"][0]["p"][0]=0.050000001
+        self.assertFalse(compare(changed,report))
+        changed=copy.deepcopy(report);changed["counts"]["float32-decision-different"]-=1
+        self.assertFalse(compare(changed,report))

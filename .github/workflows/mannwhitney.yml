@@ -32,4 +32,4 @@ jobs:
           python -c "import json;assert json.load(open('cli.json'))==json.load(open('mannwhitney-cli-${{ matrix.report }}-observed.json'))"
       - run: |
           python -B mannwhitney_swap_replay.py > swap.json
-          python -c "import json;assert json.load(open('swap.json'))==json.load(open('mannwhitney-swap-${{ matrix.report }}-observed.json'))"
+          python -S -B mannwhitney_swap_compare.py swap.json mannwhitney-swap-${{ matrix.report }}-observed.json
