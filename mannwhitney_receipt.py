@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction
 from math import erfc, sqrt, isclose, isfinite
-import argparse, hashlib, json
+import argparse, hashlib, json, re
 from pathlib import Path
 
 MAX_COUNT=200_000
@@ -74,7 +74,7 @@ def review(approved, observed, pin):
     """Bound an independent frequency plan to a saved, nonauthoritative result."""
     if hashlib.sha256(approved).hexdigest()!=pin:raise ValueError("approved digest")
     plan=strict_json(approved,4*1024*1024)
-    if type(plan) is not dict or set(plan)!={"x","y"}:raise ValueError("frequency plan")
+    if type(plan) is not dict or set(plan) not in ({"x","y"},{"x","y","decision"}):raise ValueError("frequency plan")
     a,b=counts(plan["x"]),counts(plan["y"])
     expected=_from_counts(a,b)
     got=strict_json(observed,4096)
@@ -92,10 +92,28 @@ def review(approved, observed, pin):
     p_match=(p is None) if want is None else (p is not None and isclose(p,want,rel_tol=1e-5,abs_tol=1e-7))
     # The absolute tolerance is for numerical agreement, not classification
     # around a scientific decision threshold. Callers must select separately.
-    return {"matched":u==expected["twice_u"] and p_match,
+    result={"matched":u==expected["twice_u"] and p_match,
             "u_matches":u==expected["twice_u"],"p_matches":p_match,
             "expected":expected,"approved_sha256":pin,
             "observed_sha256":hashlib.sha256(observed).hexdigest()}
+    if "decision" in plan:
+        d=plan["decision"]
+        if type(d) is not dict or set(d)!={"threshold","guard_band"}:
+            raise ValueError("approved decision policy")
+        def bounded_decimal(value):
+            if type(value) is not str or not re.fullmatch(r"0\.[0-9]{1,16}",value):raise ValueError("bounded decimal threshold")
+            return Fraction(value)
+        threshold=bounded_decimal(d["threshold"]);guard=bounded_decimal(d["guard_band"])
+        if not 0<threshold<1 or not 0<guard<=min(threshold,1-threshold):
+            raise ValueError("decision guard")
+        reference_decision=("indeterminate" if want is None or abs(Fraction(want)-threshold)<=guard
+                            else "below" if Fraction(want)<threshold else "not_below")
+        observed_decision=("undefined" if p is None else "below" if Fraction(p)<threshold else "not_below")
+        decision_match=reference_decision!="indeterminate" and observed_decision==reference_decision
+        result.update(decision_matches=decision_match,reference_decision=reference_decision,
+                      observed_decision=observed_decision,threshold=d["threshold"],guard_band=d["guard_band"])
+        result["matched"] &= decision_match
+    return result
 
 
 def main():

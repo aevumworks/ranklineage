@@ -62,3 +62,74 @@ sampling design. Both inputs are read only. The native replay saves
 three actual SciPy cases in float32 and float64 plus independent
 references, checks them in a stdlib-only subprocess, and tests stale
 pins for every observation (18 results and 18 refusals across versions).
+
+## Two-sided decisions must not depend on swapping the groups
+
+A separate nondegenerate binary-sample study tests the centering
+boundary after rank accumulation. The four equal-size fixtures use
+counts of ones (795,726), (507,450), (228,189), (1668,1581) for group
+sizes 4105, 4113, 4119, 4127; each also has two nearby count controls,
+both input orders, and both group orientations.
+
+In the first case, exact doubled U for X is 17,134,270 and the exact
+null mean of U is 8,425,512.5. Both U values are representable in
+float32 but the half-integer null mean is not. The reference two-sided
+p is approximately 0.050000322179 in either orientation. The actual
+float32 result on SciPy 1.17.0 and 1.18.1 was 0.0499995463 versus
+0.0500011630 after swapping groups. Float64 agreed with the reference.
+
+A total of 384 native calls (96 per route) compare two installed
+releases and two exact source-module replays. The latter execute
+only the pinned `_mannwhitneyu.py` against SciPy 1.18.1 dependencies;
+they are **not** complete builds of main or the PR branch.
+
+| Runtime or source module | float32 exact U (of 48) | float32 decisions differ from reference (of 48) | group swaps disagree (of 24) |
+|---|---:|---:|---:|
+| SciPy 1.17.0 | 26 | 6 | 2 |
+| SciPy 1.18.1 | 26 | 6 | 2 |
+| Pinned main module | 48 | 8 | 8 |
+| Pinned #27474 module | 48 | 8 | 8 |
+
+All float64 results matched the existing numerical and decision
+receipts. The main module at
+[e60a365](https://github.com/scipy/scipy/blob/e60a36516b154f162fb3c3b0a14e210a37535ada/scipy/stats/_mannwhitneyu.py)
+and the [#27474 candidate](https://github.com/scipy/scipy/pull/27474)
+module both preserved all U values in this fixture, but the separate
+centering discrepancy remained. This supports investigating the
+centering step; it is not a general upstream correction or a
+recommendation about statistical inference.
+
+The existing frequency-plan receipt accepts an **optional** extra
+member for an independently approved decision policy:
+```json
+{"decision":{"threshold":"0.05","guard_band":"0.000000000001"}}
+```
+Add it alongside `x` and `y` before pinning the plan. The rule compares
+captured p strictly below the threshold versus not below. The caller
+sets a positive guard band for the approximate reference: within that
+band, or when variance is undefined, the reference is indeterminate
+and the receipt cannot match. A numerical p-value within tolerance
+does not pass when its threshold decision changes. The guard band
+is not a certified numerical error bound or sampling confidence
+interval. Without this optional member, the original numerical
+receipt is unchanged.
+
+```sh
+python -S -B -m unittest test_mannwhitney_receipt
+python -B mannwhitney_swap_replay.py
+```
+
+For the separately pinned source-module checks, install SciPy 1.18.1
+and NumPy 2.3.5. Fetch the two exact modules (the replay validates
+their SHA-256) and run them on this release runtime:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/scipy/scipy/e60a36516b154f162fb3c3b0a14e210a37535ada/scipy/stats/_mannwhitneyu.py -o main.py
+curl -fsSL https://raw.githubusercontent.com/RedShiftedLabs/scipy/9917d463748d69fa55e25c6f1487cdfdf7c8a7a9/scipy/stats/_mannwhitneyu.py -o pr.py
+python -B mannwhitney_swap_replay.py --route main --source main.py
+python -B mannwhitney_swap_replay.py --route pr --source pr.py
+```
+
+The native release CI replays both installed versions; documented
+source-module observations are included separately. No real study
+data, claim of significance, or statistical decision advice is involved.

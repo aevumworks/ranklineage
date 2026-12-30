@@ -49,3 +49,22 @@ class MannWhitneyTests(unittest.TestCase):
             pin=hashlib.sha256(plan).hexdigest();p=r["pvalue"]
             observed=json.dumps({"plan_sha256":pin,"twice_u":r["twice_u"],"pvalue_hex":p.hex()}).encode()
             self.assertEqual(review(plan,observed,pin)["expected"],r)
+
+    def test_approved_threshold_independent_of_numeric_tolerance(self):
+        import hashlib,json
+        from mannwhitney_receipt import review
+        plan={"x":[[0,3310],[1,795]],"y":[[0,3379],[1,726]],
+              "decision":{"threshold":"0.05","guard_band":"0.000000000001"}}
+        def run(policy,p):
+            raw=json.dumps(policy).encode();pin=hashlib.sha256(raw).hexdigest()
+            observed=json.dumps({"plan_sha256":pin,"twice_u":17134270,"pvalue_hex":p.hex()}).encode()
+            return review(raw,observed,pin)
+        r=run(plan,0.04999999)
+        self.assertTrue(r["p_matches"]);self.assertFalse(r["matched"])
+        self.assertEqual((r["reference_decision"],r["observed_decision"]),("not_below","below"))
+        self.assertTrue(run(plan,0.05000032217891607)["matched"])
+        guarded=plan|{"decision":{"threshold":"0.05","guard_band":"0.000001"}}
+        self.assertEqual(run(guarded,0.05000032217891607)["reference_decision"],"indeterminate")
+        self.assertFalse(run(guarded,0.05000032217891607)["matched"])
+        for bad in ({"threshold":0.05,"guard_band":"0.000001"},{"threshold":"0.05","guard_band":"0.0"},{"threshold":"0.05","guard_band":"0.1"}):
+            with self.assertRaises(ValueError):run(plan|{"decision":bad},0.05)
