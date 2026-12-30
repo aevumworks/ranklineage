@@ -1,0 +1,33 @@
+{
+  "version": "2.2.3",
+  "cases": 208,
+  "true_invalid": 104,
+  "results": {
+    "float64": {
+      "false_accept": 17,
+      "false_reject": 40,
+      "first_false_reject": [
+        "17/1/0",
+        [
+          "1.0000000000000002e+17",
+          "1.0000000000000002e+17",
+          "1.0000000000000002e+17",
+          "1.0000000000000002e+17",
+          "1e+17",
+          "1e+17",
+          "1e+17"
+        ]
+      ]
+    },
+    "roundtrip_float64": {
+      "false_accept": 54,
+      "false_reject": 0,
+      "first_false_reject": null
+    },
+    "decimal": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "first_false_reject": null
+    }
+  }
+}

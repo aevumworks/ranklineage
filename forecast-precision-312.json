@@ -1,0 +1,22 @@
+{
+  "version": "3.1.2",
+  "cases": 208,
+  "true_invalid": 104,
+  "results": {
+    "float64": {
+      "false_accept": 54,
+      "false_reject": 0,
+      "first_false_reject": null
+    },
+    "roundtrip_float64": {
+      "false_accept": 54,
+      "false_reject": 0,
+      "first_false_reject": null
+    },
+    "decimal": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "first_false_reject": null
+    }
+  }
+}

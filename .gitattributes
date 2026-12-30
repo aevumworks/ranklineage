@@ -20,3 +20,7 @@ exact-kurtosis-csv-27-observed.json -text
 
 # Native capture retained byte-for-byte for independent digest replay.
 observed-partition-topk-223.json -text
+
+# Pinned forecast roster and exact raw CSV bytes
+examples/forecast-roster-plan.json -text
+examples/forecast-roster-predictions.csv -text
