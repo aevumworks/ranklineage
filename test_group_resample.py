@@ -48,3 +48,28 @@ class GroupResampleTests(unittest.TestCase):
         self.assertEqual(assess(new["groups"]),new["whole_label_group_draws"])
         self.assertEqual(new["whole_label_group_draws"]["outcome_counts"],
                          {"a_ahead":"7522777383","tie":"911538913","b_ahead":"1565683704"})
+
+    def test_packed_coefficients_match_independent_sparse_distribution(self):
+        from collections import Counter
+        import random
+        rng=random.Random(312)
+        cases=[list(range(-24,26)),list(range(8)),list(range(-8,0)),
+               [-450,450]+[0]*48, list(range(-4,4))*5]
+        for n in range(8,26):
+            ds=list(range(-4,4))+[rng.randrange(-4,5) for _ in range(n-8)]
+            cases.append(ds)
+        for deltas in cases:
+            groups=[dict(id=str(i),rows=max(abs(d),1),
+                         a_only=max(d,0),b_only=max(-d,0)) for i,d in enumerate(deltas)]
+            dist=Counter({0:1})
+            for _ in deltas:
+                nxt=Counter()
+                for value,count in dist.items():
+                    for delta in deltas:
+                        nxt[value+delta]+=count
+                dist=nxt
+            expected={"a_ahead":sum(v for k,v in dist.items() if k>0),
+                      "tie":dist[0],"b_ahead":sum(v for k,v in dist.items() if k<0)}
+            observed=assess(groups)
+            self.assertEqual(observed["outcome_counts"],{k:str(v) for k,v in expected.items()})
+            self.assertEqual(sum(expected.values()),len(deltas)**len(deltas))
