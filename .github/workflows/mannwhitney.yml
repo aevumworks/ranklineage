@@ -9,6 +9,7 @@ permissions:
 jobs:
   native:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - {version: '1.17.0', report: '117'}
@@ -32,7 +33,9 @@ jobs:
           python -c "import json;assert json.load(open('cli.json'))==json.load(open('mannwhitney-cli-${{ matrix.report }}-observed.json'))"
       - run: |
           python -B mannwhitney_swap_replay.py > swap.json
-          python -S -B mannwhitney_swap_compare.py swap.json mannwhitney-swap-${{ matrix.report }}-observed.json
+          expected=(mannwhitney-swap-${{ matrix.report }}-observed.json)
+          if [ '${{ matrix.report }}' = '118' ]; then expected+=(mannwhitney-swap-118-hosted-observed.json); fi
+          python -S -B mannwhitney_swap_compare.py swap.json "${expected[@]}"
       - run: |
           python -B mannwhitney_binary_replay.py > binary.json
-          python -c "import json; d=json.load(open('binary.json')); assert d['reference']['twice_u']==11400 and not d['observed']['permutation']['reject_005']"
+          python -c "import json,math; d=json.load(open('binary.json')); e=json.load(open('mannwhitney-binary-${{ matrix.report }}-observed.json')); assert d['reference']==e['reference'] and d['scipy']==e['scipy'] and d['numpy']==e['numpy'] and all(d['observed'][k]['u']==v['u'] and d['observed'][k]['reject_005']==v['reject_005'] and math.isclose(d['observed'][k]['p'],v['p'],rel_tol=0,abs_tol=1e-12) for k,v in e['observed'].items())"

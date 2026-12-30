@@ -82,6 +82,26 @@ class MannWhitneyTests(unittest.TestCase):
         changed=copy.deepcopy(report);changed["counts"]["float32-decision-different"]-=1
         self.assertFalse(compare(changed,report))
 
+class HostedSwapReplayTests(unittest.TestCase):
+    def test_second_observed_host_report_keeps_original_tolerance(self):
+        import copy,json,subprocess,sys,tempfile
+        from pathlib import Path
+        from mannwhitney_swap_compare import compare
+        root=Path(__file__).resolve().parent
+        original=root/"mannwhitney-swap-118-observed.json"
+        hosted=root/"mannwhitney-swap-118-hosted-observed.json"
+        a,b=(json.loads(p.read_text()) for p in (original,hosted))
+        self.assertEqual(a["counts"],b["counts"])
+        self.assertFalse(compare(b,a))
+        self.assertTrue(compare(b,b))
+        edit=copy.deepcopy(b);edit["examples"][0]["p"][0]=0.050000001
+        self.assertFalse(compare(edit,a));self.assertFalse(compare(edit,b))
+        edit=copy.deepcopy(b);edit["counts"]["float32-decision-different"]-=1
+        self.assertFalse(compare(edit,a));self.assertFalse(compare(edit,b))
+        cmd=[sys.executable,"-S","-B",str(root/"mannwhitney_swap_compare.py"),str(hosted),str(original)]
+        self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,1)
+        self.assertEqual(subprocess.run(cmd+[str(hosted)],capture_output=True).returncode,0)
+
 class BinaryConditionalTests(unittest.TestCase):
     def test_small_binary_rosters_against_full_enumeration(self):
         from itertools import combinations

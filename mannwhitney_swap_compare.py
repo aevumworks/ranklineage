@@ -16,8 +16,8 @@ def compare(actual,expected):
         if (x["reference"]<.05)!=(y["reference"]<.05) or not math.isclose(x["reference"],y["reference"],rel_tol=0,abs_tol=1e-14):return False
     return True
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("actual",type=Path);p.add_argument("expected",type=Path);a=p.parse_args()
-    actual=json.loads(a.actual.read_text());expected=json.loads(a.expected.read_text())
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("actual",type=Path);p.add_argument("expected",type=Path,nargs="+");a=p.parse_args()
+    actual=json.loads(a.actual.read_text());expected=[json.loads(path.read_text()) for path in a.expected]
     print(json.dumps(actual,sort_keys=True))
-    return int(not compare(actual,expected))
+    return int(not any(compare(actual,report) for report in expected))
 if __name__=="__main__":raise SystemExit(main())

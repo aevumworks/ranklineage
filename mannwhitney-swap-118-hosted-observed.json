@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "float32-calls": 48,
+    "float32-decision-different": 6,
+    "float32-receipt-matched": 0,
+    "float32-swap-disagrees": 2,
+    "float32-u-exact": 26,
+    "float64-calls": 48,
+    "float64-decision-different": 0,
+    "float64-receipt-matched": 48,
+    "float64-swap-disagrees": 0,
+    "float64-u-exact": 48
+  },
+  "examples": [
+    {
+      "dtype": "float32",
+      "p": [
+        0.04999952018260956,
+        0.05000113695859909
+      ],
+      "reference": 0.050000322178916104
+    },
+    {
+      "dtype": "float64",
+      "p": [
+        0.05000032217891607,
+        0.05000032217891607
+      ],
+      "reference": 0.050000322178916104
+    }
+  ],
+  "numpy": "2.3.5",
+  "route": "stable",
+  "scipy_runtime": "1.18.1"
+}

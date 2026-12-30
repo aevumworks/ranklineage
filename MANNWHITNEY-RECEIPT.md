@@ -168,3 +168,14 @@ change is claimed. R was not available in this environment.
 python -S -B -m unittest test_mannwhitney_receipt.BinaryConditionalTests
 python -B mannwhitney_binary_replay.py
 ```
+
+Follow-up: local SciPy 1.18.1 gives the same four binary-test p-values
+as 1.17.0. Separately, hosted CI
+[run 52723804459](https://github.com/aevumworks/ranklineage/actions/runs/52723804459)
+observed the existing float32 swap example p-values shift by
+2.61e-8 relative to the local 1.18.1 capture; every categorical count
+and threshold decision was identical. Both independently recorded
+1.18.1 reports are retained; the comparison keeps the original
+per-report tolerance (1e-8 for float32) and exact counts/decisions,
+rather than widening a tolerance or replacing the older report.
+A new numerical profile remains a mismatch.
