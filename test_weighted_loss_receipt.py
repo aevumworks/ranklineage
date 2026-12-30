@@ -48,3 +48,31 @@ class WeightedLossTests(unittest.TestCase):
                 b.write_text(json.dumps([obs(values)]),encoding="utf8")
                 self.assertEqual(subprocess.run(cmd+[pin],capture_output=True).returncode,code)
             self.assertEqual(subprocess.run(cmd+["0"*64],capture_output=True).returncode,2)
+
+
+    def test_streamed_exact_weights_cache_and_late_validation(self):
+        import random
+        from fractions import Fraction
+        rng=random.Random(496)
+        for n in (1,17,257,1000):
+            for distinct in (False,True):
+                targets=[rng.choice((-100,0,1,2)) for _ in range(n)]
+                values=[("0" if t in (-100,0) else
+                         f"{i}.125" if distinct else rng.choice(("0","1.125","-0.125","1.0")))
+                        for i,t in enumerate(targets)]
+                p=plan(targets);p["class_weights"]=["0","0.25","1.125"]
+                result=review(p,[obs(values)])
+                denominator=sum(({"-100":Fraction(0),"0":Fraction(0),"1":Fraction(1,4),
+                                 "2":Fraction(9,8)}[str(t)] for t in targets),Fraction(0))
+                numerator=sum(map(Fraction,values),Fraction(0))
+                self.assertEqual(result["effective_weight"],str(denominator))
+                self.assertEqual(result["loss_sum"],str(numerator))
+                self.assertEqual(result["weighted_mean"],str(numerator/denominator) if denominator else None)
+                self.assertEqual(result["ignored_elements"],targets.count(-100))
+                self.assertEqual(result["nonignored_zero_weight_elements"],targets.count(0))
+                self.assertEqual(result["positive_weight_elements"],targets.count(1)+targets.count(2))
+        # An earlier zero-weight discrepancy does not conceal a malformed late scalar.
+        with self.assertRaises(ValueError):
+            review(plan([0,1]),[obs(["1","nan"])])
+        self.assertEqual(review(plan([0,1]),[obs(["1","2"])])["differences"],
+                         [{"id":"x","reason":"nonzero_loss_at_zero_effective_weight"}])

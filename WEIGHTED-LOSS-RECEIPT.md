@@ -75,3 +75,31 @@ python -S -B -m unittest test_weighted_loss_receipt -v
 
 For a distinct denominator error in partial ONNX pooling windows, see
 [AveragePool receipt](AVERAGE-POOL-RECEIPT.md).
+
+### Exact aggregate calculation without a full effective-weight or loss list
+
+Class target multiplicities determine the exact weight denominator.
+Ignored targets remain separate from valid zero-weight classes.
+Returned fixed-decimal losses are parsed and checked in order, with
+at most 256 distinct literal values cached per batch; repeats are
+summed by multiplicity and other values use exact rational addition.
+All scalars are still validated, including a malformed value after an
+earlier zero-weight mismatch. No second weighting is applied.
+
+Against `0a1b2b9`, two synthetic 100,000-element rosters with targets
+cycling through ignored, class 0, class 1 and class 2 (weights 0, 1/4,
+9/8) produced identical complete receipts. Already-weighted values
+at ignored or zero-weight positions are zero; class 1/2 values are
+1.125/0.125 in the repeated case, and index + 0.125 in the
+high-cardinality case. Python 3.12 local measurements, inputs already
+allocated:
+
+| Case | Before peak | After peak | Before median | After median |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated | 7,603,758 B | 3,258 B | 0.677 s | 0.066 s |
+| High-cardinality | 9,203,214 B | 36,266 B | 0.576 s | 0.329 s |
+
+Medians of three runs include receipt validation and aggregation,
+not model inference, input parsing or total process memory. Independent
+rational-sum controls cross the cache boundary, and the existing
+native NLL fixture remains an independent reduction oracle.

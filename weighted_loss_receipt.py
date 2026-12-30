@@ -1,5 +1,6 @@
 """Evaluate already-weighted unreduced losses using an independently approved target roster."""
 import argparse
+from collections import Counter
 from fractions import Fraction
 import hashlib
 import json
@@ -25,7 +26,7 @@ def review(plan,observations):
         raise ValueError("bounded batch roster")
     expected={}
     total=ignored=zero_weight=positive=0
-    denominator=Fraction(0)
+    target_counts=Counter()
     for batch in batches:
         key=valid_id(batch)
         if set(batch)!={"id","shape","targets"} or key in expected:raise ValueError("duplicate or malformed batch")
@@ -34,19 +35,17 @@ def review(plan,observations):
         if type(targets) is not list or len(targets)!=n:raise ValueError("target extent")
         total+=n
         if total>MAX_ELEMENTS:raise ValueError("element budget")
-        effective=[]
         for t in targets:
             if type(t) is not int:raise ValueError("integer target required")
             if t==ignore:
-                ignored+=1;w=Fraction(0)
+                ignored+=1
             else:
                 if not 0<=t<len(weights):raise ValueError("target outside class roster")
-                w=weights[t]
-                if w==0:zero_weight+=1
-                else:positive+=1
-            effective.append(w)
-            denominator+=w
-        expected[key]=(batch["shape"],effective)
+                target_counts[t]+=1
+        expected[key]=(batch["shape"],targets)
+    denominator=sum((weights[t]*count for t,count in target_counts.items()),Fraction(0))
+    zero_weight=sum(count for t,count in target_counts.items() if weights[t]==0)
+    positive=sum(target_counts.values())-zero_weight
     if type(observations) is not list or len(observations)>MAX_BATCHES:
         raise ValueError("observation roster")
     got={}
@@ -63,20 +62,40 @@ def review(plan,observations):
         got[key]=item
     errors=[]
     numerator=Fraction(0)
-    for key,(shape,effective) in expected.items():
+    for key,(shape,targets) in expected.items():
         item=got.get(key)
         if item is None or item["state"]=="unavailable":
             errors.append({"id":key,"reason":"missing" if item is None else "unavailable"})
             continue
-        if item["shape"]!=shape or item["dtype"]!="float32" or len(item["values"])!=len(effective):
+        if item["shape"]!=shape or item["dtype"]!="float32" or len(item["values"])!=len(targets):
             errors.append({"id":key,"reason":"shape_dtype_or_count"})
             continue
-        values=[rational(v) for v in item["values"]]
-        if any(w==0 and v!=0 for w,v in zip(effective,values)):
+        # Validate every returned scalar, even after a zero-weight
+        # mismatch, without materializing a Fraction per element. Group
+        # repeated literal values in a small bounded cache; uncommon
+        # values use the original exact rational addition.
+        cache={}
+        counts=Counter()
+        subtotal=Fraction(0)
+        invalid_zero=False
+        for t,raw in zip(targets,item["values"]):
+            if type(raw) is str and raw in cache:
+                v=cache[raw]
+                counts[raw]+=1
+            else:
+                v=rational(raw)
+                if len(cache)<256:
+                    cache[raw]=v
+                    counts[raw]=1
+                elif v:
+                    subtotal+=v
+            if v and (t==ignore or weights[t]==0):
+                invalid_zero=True
+        if invalid_zero:
             errors.append({"id":key,"reason":"nonzero_loss_at_zero_effective_weight"})
             continue
         # Values are already weighted. Multiplying a second time is incorrect.
-        numerator+=sum(values,Fraction(0))
+        numerator+=subtotal+sum((v*counts[k] for k,v in cache.items()),Fraction(0))
     errors.extend({"id":key,"reason":"unexpected"} for key in got.keys()-expected.keys())
     errors.sort(key=lambda v:(v["id"],v["reason"]))
     ok=not errors
