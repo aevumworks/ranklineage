@@ -2,7 +2,9 @@ from fractions import Fraction as F
 from io import StringIO
 import unittest
 
-from rankdiff import aggregate, assess, compare_order, load_rows, winners
+from rankdiff import aggregate, assess, compare_order, load_rows, winners, grid, ranking, _omission_support
+from itertools import product, combinations
+from random import Random
 
 HEAD = "model,stage,phase,episode,warmup_ticks,score,annot\n"
 
@@ -48,6 +50,36 @@ class TestRankLineage(unittest.TestCase):
         missing={k:v for k,v in full.items() if k!=("B","s1","blind","e29")}
         with self.assertRaisesRegex(ValueError,"balanced"):
             assess(full,missing,"blind")
+
+    def test_cached_omissions_match_direct_fraction_ranking(self):
+        rng=Random(1625)
+        for case in range(24):
+            models=["A","B","C","D"]
+            stage_counts=[2,3,4]
+            text=[]
+            for model in models:
+                for stage,count in enumerate(stage_counts):
+                    for start in range(count):
+                        value=0 if case%3==0 and stage==0 and model=="A" else rng.randint(0,9)
+                        text.append(f"{model},s{stage},blind,e{start},{start},{value}.125,fixture\n" if value else
+                                    f"{model},s{stage},blind,e{start},{start},0,fixture\n")
+            dataset=grid(load_rows(StringIO(HEAD+"".join(text))),"blind")
+            pairs=list(combinations(models,2))
+            expected={pair:[0,0] for pair in pairs}
+            for starts in product(*dataset[1].values()):
+                leave=dict(zip(dataset[1],starts))
+                ar=ranking(dataset,"arithmetic",models,leave)
+                h=ranking(dataset,"harmonic",models,leave)
+                for x,y in pairs:
+                    d=(ar[x]-ar[y])*(h[x]-h[y])
+                    expected[x,y][0]+=d<0
+                    expected[x,y][1]+=d==0
+            report=_omission_support(dataset,pairs)
+            self.assertEqual(report["subsets"],24)
+            self.assertEqual(report["old_rows_formula_reversals"],[
+                {"pair":list(pair),"reversed_subsets":v[0],"tied_subsets":v[1]}
+                for pair,v in expected.items()])
+            self.assertEqual(_omission_support(dataset,[]),{"subsets":24,"old_rows_formula_reversals":[]})
 
     def test_common_scope_and_order(self):
         self.assertEqual(compare_order({"a":7},{"b":9})["eligible_pairs"],0)

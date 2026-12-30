@@ -98,6 +98,53 @@ def compare_order(a,b):
     return result
 
 
+def _omission_support(data, pairs):
+    """Count exact reversals and ties with reused leave-one-out stage means."""
+    _, design, cells = data
+    support = {tuple(p): 0 for p in pairs}
+    ties = dict.fromkeys(support, 0)
+    count = prod(map(len, design.values()))
+    if count > 10000:
+        raise ValueError("over 10000 matched omissions; use --no-omissions")
+    if not support:
+        return {"subsets":count,"old_rows_formula_reversals":[]}
+
+    # Only the models in the requested contrasts can affect these counts.
+    models = sorted({m for pair in support for m in pair})
+    cached = {}
+    for m in models:
+        stages = []
+        for stage, starts in design.items():
+            scores = cells[m,stage]
+            total = sum(scores[s] for s in starts)
+            means = [(total-scores[s])/(len(starts)-1) for s in starts]
+            stages.append([(v, None if not v else 1/v) for v in means])
+        cached[m] = stages
+
+    # The arithmetic divisor and harmonic numerator are the same for
+    # both models. Compare totals and reversed reciprocal totals directly.
+    def sign(a,b):
+        return (a>b)-(a<b)
+    for positions in product(*(range(len(starts)) for starts in design.values())):
+        sums = {}
+        for m in models:
+            selected = [stage[i] for stage,i in zip(cached[m],positions)]
+            arithmetic = sum(v for v,_ in selected)
+            reciprocal = None if any(r is None for _,r in selected) else sum(r for _,r in selected)
+            sums[m] = (arithmetic,reciprocal)
+        for x,y in support:
+            ax,hx=sums[x]
+            ay,hy=sums[y]
+            # A zero stage gives harmonic score zero, not an infinite Fraction.
+            harmonic = (sign(hy,hx) if hx is not None and hy is not None else
+                        sign(hx is not None,hy is not None))
+            d=harmonic*sign(ax,ay)
+            support[x,y] += d < 0
+            ties[x,y] += d == 0
+    return {"subsets":count,"old_rows_formula_reversals":[
+        {"pair":list(k),"reversed_subsets":n,"tied_subsets":ties[k]} for k,n in support.items()]}
+
+
 def assess(old,new,phase,with_omissions=True):
     shared_keys=set(old)&set(new)
     changed={k for k in shared_keys if old[k][0] != new[k][0]}
@@ -131,21 +178,7 @@ def assess(old,new,phase,with_omissions=True):
         removed_models=sorted(set(a[0])-set(b[0])),counterfactuals=cells,contrasts=effects)
     designs=a[1]
     if with_omissions and all(len(v)>1 for v in designs.values()):
-        count=prod(map(len,designs.values()))
-        if count > 10000:
-            raise ValueError("over 10000 matched omissions; use --no-omissions")
-        support={tuple(p):0 for p in effects["formula_with_old_rows"]["reversals"]}
-        ties={k:0 for k in support}
-        for values in product(*designs.values()):
-            leave=dict(zip(designs,values))
-            h=ranking(a,"harmonic",shared,leave)
-            ar=ranking(a,"arithmetic",shared,leave)
-            for x,y in support:
-                d=(h[x]-h[y])*(ar[x]-ar[y])
-                support[x,y] += d < 0
-                ties[x,y] += d == 0
-        summary["matched_omissions"]={"subsets":count,"old_rows_formula_reversals":[
-            {"pair":list(k),"reversed_subsets":n,"tied_subsets":ties[k]} for k,n in support.items()]}
+        summary["matched_omissions"] = _omission_support(a,effects["formula_with_old_rows"]["reversals"])
     else:
         summary["matched_omissions"]=None
     return summary

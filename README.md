@@ -212,6 +212,32 @@ on robustness and resampling. This project focuses on auditing a particular
 **revision** by accounting for input-row lineage and replaying matched
 counterfactuals. It does not claim that aggregation sensitivity itself is new.
 
+### Faster exact matched-omission counts
+
+The original matched-omission comparison evaluated both ranking rules
+from scratch for every Cartesian selection of omitted starts. The
+current implementation caches the exact stage mean and reciprocal for
+each possible omission, only for models belonging to the reported
+formula reversals. Arithmetic totals share a divisor; positive harmonic
+scores share a numerator, so comparing the reciprocal totals in reverse
+order preserves their exact ordering. Zero stages still give harmonic
+score zero. The existing 10,000-subset bound and all tie semantics stay
+unchanged.
+
+```sh
+python -S -B omission_support_benchmark.py
+```
+
+A local synthetic experiment with 12 models, four stages, eight starts
+and 4,096 matched omissions gave identical complete previous/current
+reports and reduced one observed end-to-end run from 7.386 to 0.456
+seconds. The dependency-free benchmark separately compared direct
+reranking with cached comparisons on another deterministic fixture:
+6.456 to 0.287 seconds with identical exact support counts for both
+reversal pairs. Timing varies by machine; these are not model-accuracy
+or speed guarantees. The independent test checks direct Fraction
+ranking, including zero-stage and tie controls, across 576 subsets.
+
 ## Exact paired start-resampling sensitivity
 
 The three-stage snapshot above contains three blind starts per stage.
