@@ -2022,3 +2022,7 @@ independent exact shapes/values and NumPy controls.
 [Native migration receipt](SOFTMAX-MIGRATION-RECEIPT.md): 90 CPU runs,
 8/15 naive opset changes alter probabilities with all output shapes
 unchanged; official conversion preserves the tested original semantics.
+
+### Nearest-resize sampling after an opset migration
+
+[Native legacy resize receipt](RESIZE-LEGACY-RECEIPT.md): five of nine actual converted coordinate rosters differ despite matching shapes; explicit per-axis sampling preserves all nine tested synthetic inputs.
