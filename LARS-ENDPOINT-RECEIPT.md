@@ -143,3 +143,35 @@ that from two matching endpoints (one fractional), a missing record,
 a reordered delivery, duplicate ID, wrong pin and rank-deficient design.
 All files are synthetic, temporary and verified unchanged. No NumPy
 installation, native model fitting, network, or user data in this trial.
+
+### Compare several deliveries against one approved design
+
+The exact mode accepts multiple explicit candidate paths:
+
+```sh
+python -S -B lars_endpoint_file_review.py approved.json run-a.json run-b.json --plan-sha256 EXPECTED_SHA256 --engine exact
+```
+
+For up to 256 candidate files, the receiver reads and solves the pinned
+approved design once, and evaluates each candidate independently. Each
+result is returned in the supplied order with the same fields and
+values as a single-file check. The aggregate is unavailable when any
+candidate is unavailable, otherwise different when any is different,
+otherwise match. An unavailable approved design yields no candidate
+verdicts. This is a single invocation snapshot, not a persistent cache;
+a subsequent invocation verifies the pin from scratch.
+
+A local benchmark used 48 actual prediction files made from two
+synthetic native fits (repeated deliveries, not 48 independent models).
+Every repeated batch and single-file receipt was identical, and inputs
+remained byte-identical. Across three runs per version, median total
+runtime was 2.057 s vs 0.426 s on scikit-learn 1.8.0 (4.8×), and
+1.728 s vs 0.360 s on 1.9.1 (4.8×). The same 24 accepted/24 different
+file outcomes were observed. Times are machine-specific observations,
+not performance guarantees or CI thresholds. The native benchmark
+asserts semantic receipt equality, not a speed threshold.
+
+```sh
+python -S -B -m unittest test_lars_exact_batch
+python -B lars_exact_batch_benchmark.py
+```

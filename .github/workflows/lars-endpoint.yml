@@ -1,9 +1,9 @@
 name: Native full LARS endpoint receipt
 on:
   push:
-    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','try_lars_exact_delivery.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
+    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','try_lars_exact_delivery.py','test_lars_exact_batch.py','lars_exact_batch_benchmark.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','try_lars_exact_delivery.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
+    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','try_lars_exact_delivery.py','test_lars_exact_batch.py','lars_exact_batch_benchmark.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_lars_endpoint_replay test_lars_endpoint_exact test_lars_endpoint_exact_file
+      - run: python -S -B -m unittest test_lars_endpoint_replay test_lars_endpoint_exact test_lars_endpoint_exact_file test_lars_exact_batch
       - run: python -m pip install scikit-learn==${{ matrix.version }} numpy==2.3.5 scipy==1.17.0 narwhals==2.31.0 joblib==1.5.3 threadpoolctl==3.6.0
       - run: |
           python -B lars_endpoint_replay.py > observed.json
@@ -49,3 +49,4 @@ jobs:
           assert a['version']==b['sklearn'] and a['actual_fits']==b['cases']
           assert [[r[k] for k in keys] for r in a['rows']]==[[r[k] for k in keys] for r in b['rows']]
           PYTHON
+      - run: python -B lars_exact_batch_benchmark.py
