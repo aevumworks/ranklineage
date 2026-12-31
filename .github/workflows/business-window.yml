@@ -1,0 +1,29 @@
+name: Native business-day window receipt
+on:
+  push:
+    paths: ['.github/workflows/business-window.yml','business_window_*.py','test_business_window_receipt.py','business-window-*-observed.json','BUSINESS-WINDOW-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/business-window.yml','business_window_*.py','test_business_window_receipt.py','business-window-*-observed.json','BUSINESS-WINDOW-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2.2.3', report: '223'}
+          - {version: '3.1.2', report: '312'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -OB -m unittest test_business_window_receipt
+      - run: python -m pip install pandas==${{ matrix.version }} numpy==2.3.5
+      - run: |
+          python -B business_window_replay.py > observed.json
+          python -c "import json; assert json.load(open('observed.json')) == json.load(open('business-window-${{ matrix.report }}-observed.json'))"

@@ -1,0 +1,263 @@
+{
+  "counts": {
+    "asc/both": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 0,
+      "wrong_rows": 0
+    },
+    "asc/left": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 0,
+      "wrong_rows": 0
+    },
+    "asc/neither": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 0,
+      "wrong_rows": 0
+    },
+    "asc/right": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 0,
+      "wrong_rows": 0
+    },
+    "desc/both": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 16,
+      "wrong_rows": 61
+    },
+    "desc/left": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 16,
+      "wrong_rows": 61
+    },
+    "desc/neither": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 0,
+      "wrong_rows": 0
+    },
+    "desc/right": {
+      "cases": 24,
+      "rows": 144,
+      "wrong_cases": 0,
+      "wrong_rows": 0
+    }
+  },
+  "examples": [
+    {
+      "actual": [
+        {
+          "id": "0",
+          "sum": 0
+        },
+        {
+          "id": "1",
+          "sum": 0
+        },
+        {
+          "id": "2",
+          "sum": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "0",
+          "sum": 0
+        },
+        {
+          "id": "1",
+          "sum": 1
+        },
+        {
+          "id": "2",
+          "sum": 2
+        }
+      ],
+      "plan": {
+        "business_days": 1,
+        "closed": "left",
+        "direction": "desc",
+        "rows": [
+          {
+            "date": "2020-01-08",
+            "id": "0",
+            "value": 1
+          },
+          {
+            "date": "2020-01-07",
+            "id": "1",
+            "value": 2
+          },
+          {
+            "date": "2020-01-06",
+            "id": "2",
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        {
+          "id": "0",
+          "sum": 1
+        },
+        {
+          "id": "1",
+          "sum": 2
+        },
+        {
+          "id": "2",
+          "sum": 4
+        }
+      ],
+      "expected": [
+        {
+          "id": "0",
+          "sum": 1
+        },
+        {
+          "id": "1",
+          "sum": 3
+        },
+        {
+          "id": "2",
+          "sum": 6
+        }
+      ],
+      "plan": {
+        "business_days": 1,
+        "closed": "both",
+        "direction": "desc",
+        "rows": [
+          {
+            "date": "2020-01-08",
+            "id": "0",
+            "value": 1
+          },
+          {
+            "date": "2020-01-07",
+            "id": "1",
+            "value": 2
+          },
+          {
+            "date": "2020-01-06",
+            "id": "2",
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        {
+          "id": "0",
+          "sum": 0
+        },
+        {
+          "id": "1",
+          "sum": 1
+        },
+        {
+          "id": "2",
+          "sum": 2
+        }
+      ],
+      "expected": [
+        {
+          "id": "0",
+          "sum": 0
+        },
+        {
+          "id": "1",
+          "sum": 1
+        },
+        {
+          "id": "2",
+          "sum": 3
+        }
+      ],
+      "plan": {
+        "business_days": 2,
+        "closed": "left",
+        "direction": "desc",
+        "rows": [
+          {
+            "date": "2020-01-08",
+            "id": "0",
+            "value": 1
+          },
+          {
+            "date": "2020-01-07",
+            "id": "1",
+            "value": 2
+          },
+          {
+            "date": "2020-01-06",
+            "id": "2",
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "actual": [
+        {
+          "id": "0",
+          "sum": 1
+        },
+        {
+          "id": "1",
+          "sum": 3
+        },
+        {
+          "id": "2",
+          "sum": 6
+        }
+      ],
+      "expected": [
+        {
+          "id": "0",
+          "sum": 1
+        },
+        {
+          "id": "1",
+          "sum": 3
+        },
+        {
+          "id": "2",
+          "sum": 7
+        }
+      ],
+      "plan": {
+        "business_days": 2,
+        "closed": "both",
+        "direction": "desc",
+        "rows": [
+          {
+            "date": "2020-01-08",
+            "id": "0",
+            "value": 1
+          },
+          {
+            "date": "2020-01-07",
+            "id": "1",
+            "value": 2
+          },
+          {
+            "date": "2020-01-06",
+            "id": "2",
+            "value": 4
+          }
+        ]
+      }
+    }
+  ],
+  "pandas": "3.1.2"
+}
