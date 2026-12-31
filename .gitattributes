@@ -45,3 +45,5 @@ examples/forecast-roster-predictions.csv -text
 /graphical-objective-*-observed.json -text
 
 /observed-parameter-grid-*.json -text
+
+/parameter-grid-native-trial-*.json -text

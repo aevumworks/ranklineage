@@ -53,6 +53,14 @@
       "sha256": "3cdeeeba86a2761b0b4ad9f60d867e7af2e717bfa6a8c0f7e537d3a3f8a551ae"
     },
     {
+      "path": "parameter-grid-native-trial-180.json",
+      "sha256": "f9a00cecc111daeb1feedb23f71bfe75b4a016423838cb17f825a744500ed2d0"
+    },
+    {
+      "path": "parameter-grid-native-trial-191.json",
+      "sha256": "b94c1264228c7d5b9992f9f4cdbddd9cb5f1c62376bece516b4855e6c3f5ce22"
+    },
+    {
       "path": "percentage-trial-captured.json",
       "sha256": "399859826b05202394f54cf9865cac58632301bfd6268e89a34bb92147d996e9"
     },
