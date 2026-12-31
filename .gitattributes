@@ -39,3 +39,5 @@ examples/forecast-roster-predictions.csv -text
 
 # Native sparse threshold sweep captures
 /sparse-threshold-*-observed.json -text
+
+/sparse-threshold-*-captured.json -text

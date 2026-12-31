@@ -41,12 +41,24 @@
       "sha256": "399859826b05202394f54cf9865cac58632301bfd6268e89a34bb92147d996e9"
     },
     {
+      "path": "sparse-threshold-18-captured.json",
+      "sha256": "a419f9cb3246f7519ec3ffed457a8f89fe0e0c8fb669cd40ab102203ceb8e889"
+    },
+    {
       "path": "sparse-threshold-18-observed.json",
       "sha256": "24b863c13b1d65a7e738ba27f596a35bb973ecdb06462fba6faf2f0e611f88b7"
     },
     {
+      "path": "sparse-threshold-191-captured.json",
+      "sha256": "5a53d5fc47a76ebbd4769e5014137dfba82e83e365a9d4c908de3a3d1f0ea3b5"
+    },
+    {
       "path": "sparse-threshold-191-observed.json",
       "sha256": "5aa55ef926474e19905346594b187bde58807160b9d9381f541d6b6485dcff1e"
+    },
+    {
+      "path": "sparse-threshold-trial-observed.json",
+      "sha256": "a8555a51818ac81a04696b922d58cd9062febdd3e59c62dcc21327f70794af55"
     },
     {
       "path": "studies/scale-moments/native--700.json",

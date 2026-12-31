@@ -56,3 +56,25 @@ Every threshold must be present exactly once. The complete best-set is
 not reported for incomplete evidence. A correct first prediction does not
 excuse mutation of the approved source. This receipt is not a general
 recommendation to select a threshold on the test set.
+
+## Try real captures without numerical dependencies
+
+```sh
+python -S -B try_sparse_threshold_sweep.py
+```
+
+This replays actual captured producer rows and storage digests from both
+reviewed scikit-learn versions, using the published standard-library CLI.
+Each version includes binary CSR matrix and multilabel CSC array, two
+sweep orders and two input ownership policies (eight genuine sweeps,
+24 actual threshold calls). The four fresh-copy cases pass; all four
+reuse cases fail with source mutation and wrong predictions. Three
+additional explicitly synthetic controls check: correct predictions with
+a mutated source digest, a missing threshold, and an invalid plan pin.
+The 22 CLI verdicts across both versions preserve all plan/output bytes
+and run in temporary Unicode/space filenames.
+
+The actual captures can be regenerated with
+`python -B capture_sparse_threshold_sweep.py` in each pinned numerical
+environment. They are independently byte-pinned; neither native dependencies
+nor a download is needed for the receipt trial after obtaining this source.
