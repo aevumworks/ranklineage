@@ -75,3 +75,10 @@ heuristic for literal pins, not a general parser of computed/external
 digests. All 23 currently matched files passed. Its isolated native Git
 regression reproduces a translated checkout, detects the missing rule,
 and proves the same initial fixture digest passes with `-text`.
+
+CI also requires the separately reviewed [23-file roster](pinned-fixture-roster.json),
+so changing or removing one index blob cannot silently shrink the discovered
+set. A native Git regression replaces one of two pinned files: discovery
+alone still passes the remaining file; the approved roster detects the loss.
+New or deliberately changed captures require a reviewed roster update.
+This is a repository-local consistency contract, not a signature.

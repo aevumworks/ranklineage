@@ -13,7 +13,7 @@ MAX_BYTES=8*1024*1024
 def git(root,*args):
     return subprocess.check_output(["git","-C",str(root),*args],timeout=30)
 
-def audit(root):
+def audit(root, roster=None):
     root=Path(root).resolve()
     # Git index hashes, not checked-out text: this still recognizes the
     # approved LF blob if an actual Windows checkout translated it.
@@ -42,12 +42,41 @@ def audit(root):
         path=root/name
         actual=hashlib.sha256(path.read_bytes()).hexdigest() if not path.is_symlink() and path.is_file() and path.stat().st_size<=MAX_BYTES else None
         matches.append({"path":name,"sha256":digest,"protected":protected,"checkout_matches":actual==digest})
-    return {"scope":"tracked_fixture_digest_literals_only","matched_files":len(matches),"files":matches,
+    result={"scope":"tracked_fixture_digest_literals_only","matched_files":len(matches),"files":matches,
             "matches":bool(matches) and all(r["protected"] and r["checkout_matches"] for r in matches)}
+    if roster is not None:
+        if not isinstance(roster,dict) or set(roster)!={"version","files"} or type(roster["version"]) is not int or roster["version"]!=1:
+            raise ValueError("explicit roster version required")
+        approved=roster["files"]
+        if not isinstance(approved,list) or not 1<=len(approved)<=4096:raise ValueError("bounded nonempty roster required")
+        wanted={}
+        for row in approved:
+            if not isinstance(row,dict) or set(row)!={"path","sha256"} or not isinstance(row["path"],str) or not isinstance(row["sha256"],str) or not re.fullmatch("[0-9a-f]{64}",row["sha256"]) or row["path"] in wanted:
+                raise ValueError("unique explicit roster entries required")
+            wanted[row["path"]]=row["sha256"]
+        actual={r["path"]:r["sha256"] for r in matches}
+        result["roster_missing_or_changed"]=sorted(k for k,v in wanted.items() if actual.get(k)!=v)
+        result["roster_unlisted"]=sorted(actual.keys()-wanted.keys())
+        result["roster_matches"]=wanted==actual
+        result["matches"]=result["matches"] and result["roster_matches"]
+    return result
+
+def unique(pairs):
+    result={}
+    for k,v in pairs:
+        if k in result:raise ValueError("duplicate roster member")
+        result[k]=v
+    return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--root",type=Path,default=Path(__file__).resolve().parent);a=p.parse_args()
-    try:r=audit(a.root)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--root",type=Path,default=Path(__file__).resolve().parent);p.add_argument("--roster",type=Path);a=p.parse_args()
+    try:
+        expected=None
+        if a.roster is not None:
+            with a.roster.open("rb") as f:raw=f.read(1024*1024+1)
+            if len(raw)>1024*1024:raise ValueError("roster byte budget")
+            expected=json.loads(raw,object_pairs_hook=unique)
+        r=audit(a.root,expected)
     except (OSError,ValueError,subprocess.SubprocessError):p.exit(2,"fixture checkout evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matches"])
 if __name__=="__main__":raise SystemExit(main())

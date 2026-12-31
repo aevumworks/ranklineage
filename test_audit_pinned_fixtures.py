@@ -23,4 +23,21 @@ class FixtureAuditTests(unittest.TestCase):
             self.assertEqual((p/"capture.json").read_bytes(),raw)
             (p/"capture.json").write_bytes(raw+b" ")
             self.assertFalse(audit(p)["files"][0]["checkout_matches"])
+    def test_approved_roster_detects_disappearing_digest_in_index(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);subprocess.run(["git","init","-q",str(p)],check=True)
+            raws={"a.json":b"{}\n","b.json":b"[]\n"}
+            approved={"version":1,"files":[{"path":k,"sha256":hashlib.sha256(v).hexdigest()} for k,v in raws.items()]}
+            for k,v in raws.items():(p/k).write_bytes(v)
+            (p/"demo.py").write_text(repr([x["sha256"] for x in approved["files"]]))
+            (p/".gitattributes").write_text("*.json -text\n")
+            def stage():subprocess.run(["git","-C",str(p),"add","."],check=True,capture_output=True)
+            stage();self.assertTrue(audit(p,approved)["matches"])
+            (p/"a.json").write_bytes(b'{"wrong":1}\n');stage()
+            self.assertTrue(audit(p)["matches"])
+            result=audit(p,approved)
+            self.assertFalse(result["matches"])
+            self.assertEqual(result["roster_missing_or_changed"],["a.json"])
+            self.assertEqual(result["roster_unlisted"],[])
+
 if __name__=="__main__":unittest.main()

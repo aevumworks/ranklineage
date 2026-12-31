@@ -25,7 +25,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Check staged literal byte-pinned fixture attributes
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
-        run: python -S -B audit_pinned_fixtures.py
+        run: python -S -B audit_pinned_fixtures.py --roster pinned-fixture-roster.json
       - name: Run offline suite without site packages
         run: python -S -B -m unittest discover -v
       - name: Reproduce pinned PlayBench rank distributions
