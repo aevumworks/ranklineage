@@ -1,0 +1,208 @@
+{
+  "counts": {
+    "binary/csc_array/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "binary/csc_array/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "binary/csc_matrix/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "binary/csc_matrix/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "binary/csr_array/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "binary/csr_array/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "binary/csr_matrix/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "binary/csr_matrix/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "binary/dense/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 0,
+      "wrong_predictions": 0
+    },
+    "binary/dense/reuse": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 0,
+      "wrong_predictions": 0
+    },
+    "multilabel/csc_array/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "multilabel/csc_array/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "multilabel/csc_matrix/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "multilabel/csc_matrix/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "multilabel/csr_array/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "multilabel/csr_array/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "multilabel/csr_matrix/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 18,
+      "wrong_predictions": 0
+    },
+    "multilabel/csr_matrix/reuse": {
+      "best_changed": 6,
+      "calls": 18,
+      "source_mutated": 18,
+      "sweeps": 6,
+      "used_input_mutated": 6,
+      "wrong_predictions": 12
+    },
+    "multilabel/dense/copy": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 0,
+      "wrong_predictions": 0
+    },
+    "multilabel/dense/reuse": {
+      "best_changed": 0,
+      "calls": 18,
+      "source_mutated": 0,
+      "sweeps": 6,
+      "used_input_mutated": 0,
+      "wrong_predictions": 0
+    }
+  },
+  "scipy": "1.17.0",
+  "selected": [
+    {
+      "actual_best": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "actual_f1": {
+        "0.25": "3/4",
+        "0.5": "3/4",
+        "0.75": "3/4"
+      },
+      "expected_best": [
+        0.5
+      ],
+      "expected_f1": {
+        "0.25": "3/4",
+        "0.5": "6/7",
+        "0.75": "4/5"
+      },
+      "mode": "reuse"
+    },
+    {
+      "actual_best": [
+        0.5
+      ],
+      "actual_f1": {
+        "0.25": "3/4",
+        "0.5": "6/7",
+        "0.75": "4/5"
+      },
+      "expected_best": [
+        0.5
+      ],
+      "expected_f1": {
+        "0.25": "3/4",
+        "0.5": "6/7",
+        "0.75": "4/5"
+      },
+      "mode": "copy"
+    }
+  ],
+  "sklearn": "1.8.0"
+}

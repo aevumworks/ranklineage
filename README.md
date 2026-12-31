@@ -13,6 +13,7 @@ and reports ties rather than breaking them by name.
 
 [Business-day rolling windows](BUSINESS-WINDOW-RECEIPT.md): exact integer acceptance of both inclusive endpoints in increasing or decreasing date order.
 [Strict merge-tree cuts](THRESHOLD-TREE-RECEIPT.md): detect cluster membership that violates an approved distance threshold even when cluster counts look plausible.
+[Sparse threshold sweep receipt](SPARSE-THRESHOLD-SWEEP-RECEIPT.md): verify the original score source and every threshold before trusting F1 selection.
 
 **Statistical QA:** [Run three real captured failure studies](STATISTICAL-EVIDENCE-TRIAL.md)
 with a single Python-only command. It checks grouped aggregation, extreme-scale

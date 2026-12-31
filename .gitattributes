@@ -36,3 +36,6 @@ examples/forecast-roster-predictions.csv -text
 
 # Native Ward threshold captures
 /ward-threshold-*-observed.json -text
+
+# Native sparse threshold sweep captures
+/sparse-threshold-*-observed.json -text

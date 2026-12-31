@@ -41,6 +41,14 @@
       "sha256": "399859826b05202394f54cf9865cac58632301bfd6268e89a34bb92147d996e9"
     },
     {
+      "path": "sparse-threshold-18-observed.json",
+      "sha256": "24b863c13b1d65a7e738ba27f596a35bb973ecdb06462fba6faf2f0e611f88b7"
+    },
+    {
+      "path": "sparse-threshold-191-observed.json",
+      "sha256": "5aa55ef926474e19905346594b187bde58807160b9d9381f541d6b6485dcff1e"
+    },
+    {
       "path": "studies/scale-moments/native--700.json",
       "sha256": "9ab78344afb45a87dc06df98fe893ca2b0e1780d4f974b7c64c1e2545234d89e"
     },

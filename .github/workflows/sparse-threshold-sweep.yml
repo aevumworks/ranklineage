@@ -1,0 +1,32 @@
+name: Native sparse threshold sweep receipt
+on:
+  push:
+    paths: ['.github/workflows/sparse-threshold-sweep.yml','sparse_threshold_sweep*.py','test_sparse_threshold_sweep_receipt.py','sparse-threshold-*-observed.json','SPARSE-THRESHOLD-SWEEP-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/sparse-threshold-sweep.yml','sparse_threshold_sweep*.py','test_sparse_threshold_sweep_receipt.py','sparse-threshold-*-observed.json','SPARSE-THRESHOLD-SWEEP-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    strategy:
+      matrix:
+        include:
+          - {version: '1.8.0', report: '18'}
+          - {version: '1.9.1', report: '191'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -OB -m unittest test_sparse_threshold_sweep_receipt
+      - run: python -m pip install scikit-learn==${{ matrix.version }} numpy==2.3.5 scipy==1.17.0 narwhals==2.31.0 joblib==1.5.3 threadpoolctl==3.6.0
+      - run: |
+          python -B sparse_threshold_sweep_replay.py > observed.json
+          python -c "import json; assert json.load(open('observed.json'))==json.load(open('sparse-threshold-${{ matrix.report }}-observed.json'))"
