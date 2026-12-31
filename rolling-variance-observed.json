@@ -1,0 +1,1 @@
+{"bottleneck":"1.6.1","counts":[{"calls":24,"ddof":0,"fast":false,"mismatches":0},{"calls":24,"ddof":1,"fast":false,"mismatches":0},{"calls":24,"ddof":2,"fast":false,"mismatches":0},{"calls":24,"ddof":0,"fast":true,"mismatches":0},{"calls":24,"ddof":1,"fast":true,"mismatches":19},{"calls":24,"ddof":2,"fast":true,"mismatches":20}],"numpy":"2.3.5","xarray":"2026.12.0"}
