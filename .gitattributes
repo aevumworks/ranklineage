@@ -49,3 +49,5 @@ examples/forecast-roster-predictions.csv -text
 /parameter-grid-native-trial-*.json -text
 
 /lars-endpoint-*.json -text
+
+/examples/statistics-batch/plan.json -text

@@ -25,6 +25,10 @@
       "sha256": "541da3b19e5cd441c71799ae3321c8c4ee9dd3aef8e035be6a95442afdd94259"
     },
     {
+      "path": "examples/statistics-batch/plan.json",
+      "sha256": "22952052ffc278c5f0fef4f18fd085e3fe2ff48947a7b793a4cb5f3323a67f11"
+    },
+    {
       "path": "graphical-objective-180-observed.json",
       "sha256": "5fa8bed4ff2a828c2214d09b4a0d8d4ba95a9c4fa8150d1bac583a0b00eeb167"
     },
