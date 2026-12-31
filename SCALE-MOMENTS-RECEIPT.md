@@ -64,3 +64,36 @@ rescaled counterparts pass; stale source pins are refused. All
 inputs remain byte-identical. Native calibration can separately be
 recreated with `python -B capture_scale_moments_demo.py OUTPUT_DIRECTORY`
 using the pinned SciPy and NumPy versions.
+
+## Exact integer reduction
+
+All finite binary64 denominators are powers of two. Instead of reducing
+each fraction throughout centering and moment computations, align each
+number once to the largest denominator, center the aligned integer
+numerators by multiplying each by n and subtracting their sum, and cancel
+the common denominator in the final standardized ratios. This preserves
+the exact mathematical oracle and float conversions. The original
+per-value Fraction implementation remains the independent baseline used
+in regression and performance measurements.
+
+Actual local Linux x86_64/Python 3.12.16 measurement compared the prior
+implementation from commit `1fdd14c69fc421f47d06e9ce80bf947c580db294`
+with the aligned integer implementation. All metrics matched exactly as
+`float.hex()` for 82 vectors and 24,742 inputs, including subnormals,
+large mixed exponents, and very close values. Existing SciPy two-version
+captures and demo receipts remain identical.
+
+With 4,096 values, three repetitions per implementation (median wall
+times; host contention not controlled):
+
+| synthetic vector | prior Fraction | aligned integer | speedup |
+|---|---:|---:|---:|
+| ordinary | 0.13564 s | 0.02204 s | 6.15× |
+| mixed exponents | 2.62352 s | 0.65710 s | 3.99× |
+| subnormal | 0.19949 s | 0.00958 s | 20.83× |
+
+See `scale-moments-integer-benchmark-observed.json`. To repeat with the
+exact previous source file, obtain the prior commit's
+`scale_moments_receipt.py` and pass its path to
+`python -B benchmark_scale_moments.py OLD_SOURCE.py`; its SHA-256 is
+checked before importing. Timings are recorded measurements, not CI floors.

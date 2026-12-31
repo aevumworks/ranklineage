@@ -8,17 +8,22 @@ def reference(values):
     if (type(values) is not list or not 2<=len(values)<=MAX_COUNT
             or any(type(v) is not float or not math.isfinite(v) for v in values)):
         raise ValueError("2..4096 finite binary64 values required")
-    exact=[Fraction.from_float(v) for v in values]
-    n=len(exact);mean=sum(exact,Fraction())/n
-    centered=[v-mean for v in exact]
-    m2=sum((v*v for v in centered),Fraction())/n
-    if not m2:raise ValueError("constant sample: standardized moments undefined")
-    m3=sum((v**3 for v in centered),Fraction())/n
-    m4=sum((v**4 for v in centered),Fraction())/n
-    # Ratios are bounded; convert only after eliminating all huge/tiny powers.
-    z=[math.copysign(math.sqrt(float(v*v/m2)), -1 if v<0 else 1) for v in centered]
-    skew=math.copysign(math.sqrt(float(m3*m3/m2**3)), -1 if m3<0 else 1)
-    kurtosis=float(m4/(m2*m2)-3)
+    # All binary64 denominators are powers of two. Align once to a shared
+    # denominator and cancel the common centering factor in each final ratio.
+    ratios=[v.as_integer_ratio() for v in values]
+    denominator=max(q for _,q in ratios)
+    aligned=[p*(denominator//q) for p,q in ratios]
+    n=len(aligned);total=sum(aligned)
+    centered=[n*v-total for v in aligned]
+    # Compute integer powers; no intermediate Fraction GCD/reduction is needed.
+    s2=s3=s4=0
+    for v in centered:
+        sq=v*v
+        s2+=sq;s3+=sq*v;s4+=sq*sq
+    if not s2:raise ValueError("constant sample: standardized moments undefined")
+    z=[math.copysign(math.sqrt(float(Fraction(n*v*v,s2))), -1 if v<0 else 1) for v in centered]
+    skew=math.copysign(math.sqrt(float(Fraction(n*s3*s3,s2**3))), -1 if s3<0 else 1)
+    kurtosis=float(Fraction(n*s4-3*s2*s2,s2*s2))
     return {"zscore":z,"skew":skew,"kurtosis":kurtosis}
 
 def classify(actual,expected,tolerance=1e-12):
