@@ -1,0 +1,28 @@
+name: Native Manders overlap receipt
+on:
+  push:
+    paths: ['manders_overlap*.py','test_manders_overlap_receipt.py','manders-*.json','MANDERS-OVERLAP-RECEIPT.md','.github/workflows/manders-overlap.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '0.25.2'
+            capture: '0252'
+          - version: '0.26.0'
+            capture: '0260'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_manders_overlap_receipt
+      - run: python -m pip install scikit-image==${{ matrix.version }} numpy==2.3.5 scipy==1.17.0
+      - run: python -B manders_overlap_native.py > actual.json && cmp actual.json manders-${{ matrix.capture }}.json

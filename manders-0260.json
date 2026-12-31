@@ -1,0 +1,22 @@
+{
+  "by_dtype": {
+    "float64": {
+      "matched": 24
+    },
+    "int32": {
+      "matched": 24
+    },
+    "uint16": {
+      "matched": 24
+    },
+    "uint8": {
+      "different": 7,
+      "matched": 14,
+      "outside": 3
+    }
+  },
+  "cases": 96,
+  "numpy": "2.3.5",
+  "rows_sha256": "94868b23ed57c175d67fff2e88a0492ba228cdb4fe99e69655c6717c5570ed88",
+  "scikit_image": "0.26.0"
+}
