@@ -1,0 +1,9 @@
+{
+  "cases": 60,
+  "mismatched_fields": {
+    "latency_variance": 45
+  },
+  "numpy": "2.3.5",
+  "rows_sha256": "4092aa2f1e2de723bda1a0df31c5aee54fbc9c89ca29a81223d7d236227a4328",
+  "source_sha256": "d9a3701e5f548bda8e55bb83922b7249154bd523f1f448d1833700d64af7b274"
+}

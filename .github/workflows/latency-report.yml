@@ -1,0 +1,26 @@
+name: Native latency report receipt
+on:
+  push:
+    paths: ['latency_report*.py','test_latency_report_receipt.py','latency-report-observed.json','LATENCY-REPORT-RECEIPT.md','.github/workflows/latency-report.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_latency_report_receipt
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          for rev in 8a1c963f3afc7e354ab4eaac5141c9537e5a1afb 789e8aba2d5e5788f8702f2530e2857c0b15eb65; do
+            curl -fsSL "https://raw.githubusercontent.com/microsoft/onnxruntime/$rev/onnxruntime/python/tools/transformers/benchmark_helper.py" -o helper.py
+            python -B latency_report_native.py helper.py > actual.json
+            cmp actual.json latency-report-observed.json
+          done

@@ -49,6 +49,7 @@ receipts. It does not execute the model runtime itself.
 
 | What you need to validate | Start here |
 |---|---|
+| Latency statistics use inconsistent physical units | [Exact latency benchmark receipt](LATENCY-REPORT-RECEIPT.md) |
 | Quantitative image overlap changes with integer dtype | [Exact masked Manders overlap receipt](MANDERS-OVERLAP-RECEIPT.md) |
 | Changed ranking, aggregation or roster | [Leaderboard comparison](REFERENCE.md#compare-your-own-snapshots) |
 | Train/test overlap | [Exact feature overlap](REFERENCE.md#exact-feature-overlap-can-change-which-model-wins) |
