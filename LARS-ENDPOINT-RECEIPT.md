@@ -76,3 +76,32 @@ states and rank refusal. With both native scikit-learn versions the
 prediction file receipts: 380 matches, four differences, zero
 unavailable. Every verdict matched its independent native reference,
 and both files stayed unchanged after each review.
+
+## Check the numerical oracle without a floating-point solver
+
+For small, full-column-rank designs, the separate
+`lars_endpoint_exact.py` calculates the ordinary least-squares endpoint
+with exact rational normal equations. The actual supplied binary64
+values are interpreted as exact rationals, not as intended decimal
+inputs. Gauss-Jordan elimination is exact, and the exact residual
+orthogonality invariant is checked before the predictions are reviewed.
+The squared norm comparisons do not round a square root or use a BLAS
+implementation. The oracle is intentionally limited to 64 rows, 10
+columns and bounded, finite numeric inputs; it refuses rank deficiency
+rather than using a pseudoinverse. It is not a production large-design
+solver or a model-quality metric.
+
+```sh
+python -S -B -m unittest test_lars_endpoint_exact
+```
+
+The tests include the case where an incorrect prediction vector has
+an orthogonal residual: the normal-equation check alone passes, but
+the independent prediction comparison correctly fails.
+
+With scikit-learn installed, `python -B lars_endpoint_exact_trials.py`
+compares actual fits on the same synthetic designs. In both tested
+versions the exact-rational verdicts matched all 384 floating-reference
+verdicts: 380 accepted, four rejected. No new failure-rate extrapolation
+is made. This provides an independent validation of the numerical
+reference rather than another model implementation.
