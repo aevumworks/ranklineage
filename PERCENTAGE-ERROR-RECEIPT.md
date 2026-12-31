@@ -66,3 +66,12 @@ failure: the capture became 15,172 bytes instead of the approved 15,171,
 although the JSON values were unchanged. The path-specific `-text`
 attribute preserves the approved digest without changing the receipt's
 pin or accepting translated bytes. The source ZIP trial is unchanged.
+
+A repository-level `python -S -B audit_pinned_fixtures.py` check now runs
+before the Linux CI offline suite. It compares tracked index bytes to literal
+64-hex digests in tracked Python source, and checks matching JSON/CSV/SSE/TXT
+fixtures' explicit Git attributes and working bytes. It is a conservative
+heuristic for literal pins, not a general parser of computed/external
+digests. All 23 currently matched files passed. Its isolated native Git
+regression reproduces a translated checkout, detects the missing rule,
+and proves the same initial fixture digest passes with `-text`.
