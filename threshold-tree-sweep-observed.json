@@ -1,0 +1,22 @@
+[
+  {
+    "counts_sha256": "5b2a710ac01d7dc4dc3c98c902f1083eeecf7d08a2f1e6c3bd48558730c26aa6",
+    "leaves": 20000,
+    "median_seconds": {
+      "repeated": 7.509561633999965,
+      "sweep": 0.0384472299999743
+    },
+    "shape": "chain",
+    "thresholds": 128
+  },
+  {
+    "counts_sha256": "e327b5de143f4aa9905f2fde6bf3ae3650f04d2bd0a259094ad92cc0c900987e",
+    "leaves": 8192,
+    "median_seconds": {
+      "repeated": 2.858136327000011,
+      "sweep": 0.015253986999937297
+    },
+    "shape": "balanced",
+    "thresholds": 128
+  }
+]

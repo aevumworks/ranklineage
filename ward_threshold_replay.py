@@ -5,6 +5,7 @@ import sklearn
 from sklearn.cluster import AgglomerativeClustering
 from scipy.cluster.hierarchy import fcluster
 from threshold_tree_receipt import expected,review
+from threshold_tree_sweep import sweep
 
 def partition(labels):
     groups=defaultdict(list)
@@ -41,6 +42,8 @@ def run():
             for j,(a,b) in enumerate(children,n):sizes[j]=sizes[a]+sizes[b]
             scipy_z=np.column_stack((children,distances,sizes[n:]))
             thresholds=sorted({0.,.5,1.,2.,4.,*(float(x) for x in distances),*(float(np.nextafter(x,np.inf)) for x in distances)})
+            sweep_plan={'leaf_ids':[str(i) for i in range(n)],'merges':[{'children':[int(a),int(b)],'distance_hex':float(d).hex()} for (a,b),d in zip(children,distances)],'threshold_hex':0.0.hex()}
+            swept={row["threshold_hex"]:row["clusters"] for row in sweep(sweep_plan,[t.hex() for t in thresholds])}
             c=counts.setdefault(mode,dict(trees=0,inverted_trees=0,calls=0,wrong=0,control_wrong=0,tree_changed=0))
             c['trees']+=1
             c['inverted_trees']+=bool(np.any(np.diff(distances)<0))
@@ -50,6 +53,7 @@ def run():
                 if not np.array_equal(children,native.children_) or not np.array_equal(distances,native.distances_):
                     c['tree_changed']+=1
                 expect=cut(native.children_,native.distances_,t,n)
+                if swept[t.hex()]!=len(expect):raise ValueError('sweep versus independent subtree height oracle')
                 actual=partition(native.labels_)
                 plan={'leaf_ids':[str(i) for i in range(n)],'merges':[{'children':[int(a),int(b)],'distance_hex':float(d).hex()} for (a,b),d in zip(native.children_,native.distances_)],'threshold_hex':t.hex()}
                 approved=sorted(tuple(sorted(int(x) for x in group)) for group in expected(plan))

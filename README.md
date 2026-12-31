@@ -56,6 +56,7 @@ receipts. It does not execute the model runtime itself.
 | Missing rolling degrees of freedom | [Rolling variance](ROLLING-VARIANCE-RECEIPT.md) |
 | Different coordinate/weight rosters | [Labeled covariance](LABELED-COVARIANCE-RECEIPT.md) |
 | Group membership after a permutation | [Grouped permutation](GROUPED-PERMUTATION-RECEIPT.md) |
+| Many thresholds on one clustering tree | [Strict cluster-count sweep](THRESHOLD-TREE-RECEIPT.md#query-many-strict-cuts-of-one-approved-tree) |
 | Sharded Top-K selection | [Quota receipt](NULLABLE-TOPK-RECEIPT.md) |
 | ONNX operator outputs | [Operator receipts](OPERATOR-RECEIPTS-DEMO.md) |
 
