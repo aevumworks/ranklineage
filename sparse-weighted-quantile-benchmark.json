@@ -1,0 +1,11 @@
+{
+  "columns": 32,
+  "dense_logical_values": 1280000,
+  "median_seconds": {
+    "dense_column_control": 0.0711256910000202,
+    "sparse": 0.005792971000005309
+  },
+  "rows": 40000,
+  "same_quantiles": true,
+  "stored_entries": 8192
+}

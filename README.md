@@ -57,6 +57,7 @@ receipts. It does not execute the model runtime itself.
 | Different coordinate/weight rosters | [Labeled covariance](LABELED-COVARIANCE-RECEIPT.md) |
 | Group membership after a permutation | [Grouped permutation](GROUPED-PERMUTATION-RECEIPT.md) |
 | Many thresholds on one clustering tree | [Strict cluster-count sweep](THRESHOLD-TREE-RECEIPT.md#query-many-strict-cuts-of-one-approved-tree) |
+| Sparse weighted feature quantiles | [Exact sparse inverse-CDF](SPARSE-WEIGHTED-QUANTILE.md) |
 | Sharded Top-K selection | [Quota receipt](NULLABLE-TOPK-RECEIPT.md) |
 | ONNX operator outputs | [Operator receipts](OPERATOR-RECEIPTS-DEMO.md) |
 
