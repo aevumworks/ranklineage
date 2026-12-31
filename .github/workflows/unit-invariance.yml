@@ -1,0 +1,33 @@
+name: Native regression unit invariance
+on:
+  push:
+    paths: ['.github/workflows/unit-invariance.yml','unit_invariance*.py','test_unit_invariance_receipt.py','unit-invariance-*-observed.json','UNIT-INVARIANCE-RECEIPT.md','scale_moments_receipt.py']
+  pull_request:
+    paths: ['.github/workflows/unit-invariance.yml','unit_invariance*.py','test_unit_invariance_receipt.py','unit-invariance-*-observed.json','UNIT-INVARIANCE-RECEIPT.md','scale_moments_receipt.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: '1.8.0', report: '18'}
+          - {version: '1.9.1', report: '191'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_unit_invariance_receipt -v
+      - run: python -m pip install scikit-learn==${{ matrix.version }} numpy==2.3.5 scipy==1.17.0 narwhals==2.28.0 joblib==1.5.3 threadpoolctl==3.6.0
+      - run: |
+          python -B unit_invariance_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('unit-invariance-${{ matrix.report }}-observed.json'))"

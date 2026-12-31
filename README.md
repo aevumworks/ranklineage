@@ -2062,3 +2062,5 @@ unchanged; official conversion preserves the tested original semantics.
 108 synthetic metric comparisons, plus 24 from actual held-out regression
 predictions; 2 of 4 real-data splits reverse the selected winner when
 switching between nonzero MAPE and all-row WAPE. No model substitution. Run `python -S -B try_percentage_error.py` to replay one captured native split without installing or fitting models.
+
+[Regression feature-unit invariance](UNIT-INVARIANCE-RECEIPT.md): 168 native fits of a full-rank design and six collinear controls distinguish correct held-out predictions from rank truncation.
