@@ -1,0 +1,119 @@
+{
+  "approved_sha256": "167ad2608d341de5602e8ca123231c4dd95da890bac4cc32d0164b85f4840d4c",
+  "native_capture_pins": {
+    "180": [
+      "1.8.0",
+      "f9a00cecc111daeb1feedb23f71bfe75b4a016423838cb17f825a744500ed2d0"
+    ],
+    "191": [
+      "1.9.1",
+      "b94c1264228c7d5b9992f9f4cdbddd9cb5f1c62376bece516b4855e6c3f5ce22"
+    ]
+  },
+  "outcomes": {
+    "duplicate": {
+      "exit": 2,
+      "report": null
+    },
+    "enumerated": {
+      "exit": 0,
+      "report": {
+        "accepted": true,
+        "changed_ids": [],
+        "expected_queries": 16,
+        "extra_ids": [],
+        "grid_size": 7,
+        "missing_ids": [],
+        "observed_queries": 16
+      }
+    },
+    "extra": {
+      "exit": 1,
+      "report": {
+        "accepted": false,
+        "changed_ids": [],
+        "expected_queries": 16,
+        "extra_ids": [
+          "unplanned"
+        ],
+        "grid_size": 7,
+        "missing_ids": [],
+        "observed_queries": 17
+      }
+    },
+    "missing": {
+      "exit": 1,
+      "report": {
+        "accepted": false,
+        "changed_ids": [],
+        "expected_queries": 16,
+        "extra_ids": [],
+        "grid_size": 7,
+        "missing_ids": [
+          "index--9"
+        ],
+        "observed_queries": 15
+      }
+    },
+    "native-1.8.0": {
+      "exit": 1,
+      "report": {
+        "accepted": false,
+        "changed_ids": [
+          "index--1",
+          "index--2",
+          "index--3",
+          "index--4",
+          "index--5",
+          "index--6",
+          "index--7",
+          "index--8",
+          "index--9"
+        ],
+        "expected_queries": 16,
+        "extra_ids": [],
+        "grid_size": 7,
+        "missing_ids": [],
+        "observed_queries": 16
+      }
+    },
+    "native-1.9.1": {
+      "exit": 1,
+      "report": {
+        "accepted": false,
+        "changed_ids": [
+          "index--1",
+          "index--2",
+          "index--3",
+          "index--4",
+          "index--5",
+          "index--6",
+          "index--7",
+          "index--8",
+          "index--9"
+        ],
+        "expected_queries": 16,
+        "extra_ids": [],
+        "grid_size": 7,
+        "missing_ids": [],
+        "observed_queries": 16
+      }
+    },
+    "reverse-ledger": {
+      "exit": 0,
+      "report": {
+        "accepted": true,
+        "changed_ids": [],
+        "expected_queries": 16,
+        "extra_ids": [],
+        "grid_size": 7,
+        "missing_ids": [],
+        "observed_queries": 16
+      }
+    },
+    "stale-plan": {
+      "exit": 2,
+      "report": null
+    }
+  }
+}

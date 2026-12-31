@@ -1,9 +1,9 @@
 name: Native parameter grid index receipt
 on:
   push:
-    paths: ['.github/workflows/parameter-grid-native.yml','parameter_grid_receipt.py','parameter_grid_replay.py','test_parameter_grid_receipt.py','observed-parameter-grid-*.json','PARAMETER-GRID-RECEIPT.md','parameter_grid_file_review.py','test_parameter_grid_file_review.py']
+    paths: ['.github/workflows/parameter-grid-native.yml','parameter_grid_receipt.py','parameter_grid_replay.py','test_parameter_grid_receipt.py','observed-parameter-grid-*.json','PARAMETER-GRID-RECEIPT.md','parameter_grid_file_review.py','test_parameter_grid_file_review.py','parameter_grid_native_trial.py','parameter-grid-native-trial-*.json','try_parameter_grid.py','try-parameter-grid-observed.json','test_try_parameter_grid.py']
   pull_request:
-    paths: ['.github/workflows/parameter-grid-native.yml','parameter_grid_receipt.py','parameter_grid_replay.py','test_parameter_grid_receipt.py','observed-parameter-grid-*.json','PARAMETER-GRID-RECEIPT.md','parameter_grid_file_review.py','test_parameter_grid_file_review.py']
+    paths: ['.github/workflows/parameter-grid-native.yml','parameter_grid_receipt.py','parameter_grid_replay.py','test_parameter_grid_receipt.py','observed-parameter-grid-*.json','PARAMETER-GRID-RECEIPT.md','parameter_grid_file_review.py','test_parameter_grid_file_review.py','parameter_grid_native_trial.py','parameter-grid-native-trial-*.json','try_parameter_grid.py','try-parameter-grid-observed.json','test_try_parameter_grid.py']
 permissions:
   contents: read
 jobs:
@@ -22,8 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -O -m unittest test_parameter_grid_receipt test_parameter_grid_file_review
+      - run: python -S -B -O -m unittest test_parameter_grid_receipt test_parameter_grid_file_review test_try_parameter_grid
       - run: python -m pip install numpy==2.3.5 scipy==1.17.0 narwhals==2.28.0 scikit-learn==${{ matrix.version }}
       - run: |
           python -B parameter_grid_replay.py > actual.json
           python -c "import json; assert json.load(open('actual.json'))==json.load(open('observed-parameter-grid-${{ matrix.tag }}.json'))"
+      - run: |
+          python -B parameter_grid_native_trial.py > trial-native.json
+          python -c "import json; assert json.load(open('trial-native.json'))==json.load(open('parameter-grid-native-trial-${{ matrix.tag }}.json'))"

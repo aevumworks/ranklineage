@@ -58,3 +58,17 @@ no installation and no change to original files. The direct large-grid
 check covers 3^30 possible combinations with two queries. The file tests
 also cover stale source pin, Chinese/space filenames, missing and wrong
 returned values.
+
+## Try real native evidence without installing scikit-learn
+
+Run `python -S -B try_parameter_grid.py` from this checkout. Two pinned
+captures contain the actual direct lookup results for the same seven-point
+ordered sweep on scikit-learn 1.8.0 and 1.9.1. The tool checks 16 query IDs
+per version, rejecting all nine wrong negative-index results (including
+two out-of-range queries), while an enumerated independent control passes.
+A reversed ledger also passes; missing, extra, duplicate and stale-plan
+controls distinguish a discrepancy from unavailable evidence. Eight actual
+CLI invocations leave the input files unchanged. The replay itself does
+not execute either native producer. With the selected native version
+installed, `python -B parameter_grid_native_trial.py` regenerates the
+matching JSON capture.
