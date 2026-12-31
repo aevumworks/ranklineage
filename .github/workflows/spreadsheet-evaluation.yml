@@ -1,0 +1,25 @@
+name: Native spreadsheet evaluation identity
+on:
+  push:
+    paths: ['.github/workflows/spreadsheet-evaluation.yml','spreadsheet_evaluation_replay.py','test_spreadsheet_evaluation_replay.py','spreadsheet-evaluation-observed.json','class_probability_receipt.py']
+  pull_request:
+    paths: ['.github/workflows/spreadsheet-evaluation.yml','spreadsheet_evaluation_replay.py','test_spreadsheet_evaluation_replay.py','spreadsheet-evaluation-observed.json','class_probability_receipt.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RANKLINEAGE_NATIVE_SPREADSHEET: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5 scikit-learn==1.8.0 numpy==2.3.5
+      - run: python -B -m unittest test_spreadsheet_evaluation_replay

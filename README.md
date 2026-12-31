@@ -57,6 +57,7 @@ receipts. It does not execute the model runtime itself.
 | Changed ranking, aggregation or roster | [Leaderboard comparison](REFERENCE.md#compare-your-own-snapshots) |
 | Train/test overlap | [Exact feature overlap](REFERENCE.md#exact-feature-overlap-can-change-which-model-wins) |
 | Probability column identity | [Class probability acceptance](REFERENCE.md#bind-probability-scores-to-class-identity-before-ranking) |
+| Spreadsheet export corrupts model sample IDs without changing joined row count | [Spreadsheet evaluation identity](SPREADSHEET-EVALUATION-RECEIPT.md) |
 | Statistical results | [Batch numerical checks](STATISTICS-BATCH-RECEIPT.md) · [Captured native studies](STATISTICAL-EVIDENCE-TRIAL.md) |
 | Missing rolling degrees of freedom | [Rolling variance](ROLLING-VARIANCE-RECEIPT.md) |
 | Different coordinate/weight rosters | [Labeled covariance](LABELED-COVARIANCE-RECEIPT.md) |
