@@ -33,3 +33,6 @@ examples/forecast-roster-predictions.csv -text
 
 # Native business-day window captures
 /business-window-*-observed.json -text
+
+# Native Ward threshold captures
+/ward-threshold-*-observed.json -text

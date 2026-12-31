@@ -107,6 +107,14 @@
     {
       "path": "unit-invariance-191-captured.json",
       "sha256": "36ec2830bf14d5367b9de096a6ddf257a952a323d0a63fa5a97525b84a1e4ded"
+    },
+    {
+      "path": "ward-threshold-18-observed.json",
+      "sha256": "9c7ccb8fea898d9c22fcd59cbbc3bae675e82be4b1494a94bef8ce8cffe3db8d"
+    },
+    {
+      "path": "ward-threshold-191-observed.json",
+      "sha256": "2908515ee501be2f1c9bd88c5a69f17bbd0b0a9190358c63240e4c0bd2f5eb2e"
     }
   ],
   "version": 1
