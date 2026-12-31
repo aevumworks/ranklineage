@@ -1,9 +1,9 @@
 name: Native full LARS endpoint receipt
 on:
   push:
-    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
+    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
+    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -37,3 +37,5 @@ jobs:
           fields=('seed','scaled','intercept','model','accepted')
           assert [[r[k] for k in fields] for r in a['rows']]==[[r[k] for k in fields] for r in b['rows']]
           PY
+      - run: python -B -m unittest lars_endpoint_file_native_checks
+      - run: python -B lars_endpoint_file_trials.py
