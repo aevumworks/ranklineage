@@ -1,0 +1,39 @@
+# Index identity for reproducible parameter sweeps
+
+A parameter sweep can preserve its advertised size yet associate an experiment
+with a different parameter set if its lookup index is interpreted incorrectly.
+Motivation: [scikit-learn #35857](https://github.com/scikit-learn/scikit-learn/issues/35857),
+which is awaiting triage. No upstream change is claimed.
+
+An independent mixed-radix lookup normalizes a negative index once against the
+whole ordered list of grid blocks, validates the range, then selects a block
+and a Cartesian coordinate using the sorted parameter keys. It does not
+materialize the Cartesian product for a lookup. For bounded synthetic cases
+we independently enumerate the Cartesian product to check both the selected
+value and expected error outcome. Native iteration is separately verified.
+
+Two released native scikit-learn versions (1.8.0 and 1.9.1) produced identical
+results across 258 synthetic grids, including empty blocks, multiple blocks,
+multi-axis grids, literal strings, integers, booleans and null:
+
+| Index category | Per-version comparisons | Wrong native results |
+|---|---:|---:|
+| Valid nonnegative | 1,573 | 0 |
+| Valid negative | 1,573 | 1,209 |
+| Too negative | 516 | 510 returned a value instead of raising |
+| Too high | 516 | 0 |
+
+The independent receipt agreed with an enumerated oracle on all 8,356 native
+comparisons, rejecting 3,438 incorrect results. The simple direct lookup
+also passes an isolated 30-axis, 3^30-combination plan test without expanding
+the product. The receipt checks exact literal types/values and the distinct
+out-of-range outcome; it does not train a model or optimize a search.
+
+Run `python -S -B -m unittest test_parameter_grid_receipt` for the offline
+receipt tests or, with the desired scikit-learn release installed,
+`python -B parameter_grid_replay.py` for native evidence. Only finite lists
+of literal string/integer/boolean/null values and string keys are supported;
+NumPy arrays, floating-point parameter values and arbitrary objects are
+outside the receipt. Duplicate grid combinations are allowed, as their index
+positions are meaningful. The approved grid and order must be supplied
+independently, not reconstructed from reported results.

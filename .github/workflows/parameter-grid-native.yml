@@ -1,0 +1,29 @@
+name: Native parameter grid index receipt
+on:
+  push:
+    paths: ['.github/workflows/parameter-grid-native.yml','parameter_grid_receipt.py','parameter_grid_replay.py','test_parameter_grid_receipt.py','observed-parameter-grid-*.json','PARAMETER-GRID-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/parameter-grid-native.yml','parameter_grid_receipt.py','parameter_grid_replay.py','test_parameter_grid_receipt.py','observed-parameter-grid-*.json','PARAMETER-GRID-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '1.8.0', tag: '180'}
+          - {version: '1.9.1', tag: '191'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -O -m unittest test_parameter_grid_receipt
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 narwhals==2.28.0 scikit-learn==${{ matrix.version }}
+      - run: |
+          python -B parameter_grid_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('observed-parameter-grid-${{ matrix.tag }}.json'))"

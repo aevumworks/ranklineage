@@ -43,3 +43,5 @@ examples/forecast-roster-predictions.csv -text
 /sparse-threshold-*-captured.json -text
 
 /graphical-objective-*-observed.json -text
+
+/observed-parameter-grid-*.json -text
