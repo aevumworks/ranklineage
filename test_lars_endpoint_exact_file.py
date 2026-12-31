@@ -36,4 +36,14 @@ class ExactFileTests(unittest.TestCase):
                 plan.write_bytes(json.dumps(dict(base,**patch)).encode())
                 self.assertEqual(review(plan,obs,hashlib.sha256(plan.read_bytes()).hexdigest(),engine="exact")["status"],"unavailable")
 
+    def test_no_install_trial(self):
+        from try_lars_exact_delivery import main
+        r=main()
+        self.assertTrue(r["files_unchanged"])
+        self.assertEqual(r["native_model_fits"],0)
+        self.assertEqual([x["exit"] for x in r["cases"]],[0,1,1,1,2,2,2,0])
+        self.assertTrue(r["cases"][1]["normal_equation_accepted"])
+        self.assertFalse(r["cases"][1]["prediction_accepted"])
+
+
 if __name__=="__main__":unittest.main()

@@ -130,3 +130,16 @@ The dependency-free test is `python -S -B -m unittest test_lars_endpoint_exact_f
 The native producer comparison checks both engines on the same written
 prediction files; it does not require or execute a producer when
 checking a supplied file.
+
+Try eight actual CLI file controls with just standard Python:
+
+```sh
+python -S -B try_lars_exact_delivery.py
+```
+
+The intentionally incorrect three-row prediction has exactly zero
+normal-equation residual but is not the endpoint. The trial distinguishes
+that from two matching endpoints (one fractional), a missing record,
+a reordered delivery, duplicate ID, wrong pin and rank-deficient design.
+All files are synthetic, temporary and verified unchanged. No NumPy
+installation, native model fitting, network, or user data in this trial.

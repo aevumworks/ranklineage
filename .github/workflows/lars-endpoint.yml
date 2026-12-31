@@ -1,9 +1,9 @@
 name: Native full LARS endpoint receipt
 on:
   push:
-    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
+    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','try_lars_exact_delivery.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
+    paths: ['.github/workflows/lars-endpoint.yml','lars_endpoint_replay.py','lars_endpoint_exact.py','lars_endpoint_exact_trials.py','test_lars_endpoint_exact.py','lars_endpoint_file_review.py','lars_endpoint_file_trials.py','lars_endpoint_file_native_checks.py','test_lars_endpoint_exact_file.py','try_lars_exact_delivery.py','test_lars_endpoint_replay.py','lars-endpoint-*.json','LARS-ENDPOINT-RECEIPT.md']
 permissions:
   contents: read
 jobs:
