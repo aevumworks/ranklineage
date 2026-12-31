@@ -1,0 +1,47 @@
+{
+  "captured_seed": 3,
+  "cases": [
+    {
+      "case": "mape",
+      "exit": 0,
+      "winners": [
+        "knn"
+      ]
+    },
+    {
+      "case": "wape",
+      "exit": 0,
+      "winners": [
+        "ridge"
+      ]
+    },
+    {
+      "case": "floor",
+      "exit": 0,
+      "winners": [
+        "knn"
+      ]
+    },
+    {
+      "case": "reordered",
+      "exit": 0,
+      "winners": [
+        "ridge"
+      ]
+    },
+    {
+      "case": "missing",
+      "exit": 2,
+      "winners": null
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2,
+      "winners": null
+    }
+  ],
+  "files_unchanged": true,
+  "model_fits_this_run": 0,
+  "models": 3,
+  "rows": 111
+}

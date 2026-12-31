@@ -42,3 +42,20 @@ roster. The reader does not train or modify files. Explicit bounded
 literal decimal input, at most 512 rows and 32 models; equal row sets
 are enforced by ID, not order. No metric is universally preferred.
 Native replay: `python -B percentage_error_replay.py` with pinned libraries.
+
+## One-command offline trial with actual captured predictions
+
+```sh
+python -S -B try_percentage_error.py
+```
+
+No model, API or package installation. The pinned [captured seed 3
+roster](percentage-trial-captured.json) has 111 held-out rows and three
+actual model outputs with eight-decimal literal capture, plus native
+metrics at six decimal places. The trial independently recomputes the
+scores from those rows using the actual CLI and checks six verdicts,
+including reorder invariance, missing row, and wrong approval pin. The
+MAPE winner is kNN, WAPE is Ridge. It does not train models or alter
+inputs. [Observed replay](percentage-trial-observed.json). To regenerate
+the original public toy-data capture with pinned native libraries:
+`python -B capture_percentage_trial.py` (stdout only).

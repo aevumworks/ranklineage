@@ -1,9 +1,9 @@
 name: Native percentage error policy
 on:
   push:
-    paths: ['.github/workflows/percentage-error.yml','percentage_error*.py','test_percentage_error_receipt.py','percentage-error-observed.json','PERCENTAGE-ERROR-RECEIPT.md']
+    paths: ['.github/workflows/percentage-error.yml','percentage_error*.py','test_percentage_error_receipt.py','percentage-error-observed.json','PERCENTAGE-ERROR-RECEIPT.md','try_percentage_error.py','test_try_percentage_error.py','capture_percentage_trial.py','percentage-trial-captured.json','percentage-trial-observed.json']
   pull_request:
-    paths: ['.github/workflows/percentage-error.yml','percentage_error*.py','test_percentage_error_receipt.py','percentage-error-observed.json','PERCENTAGE-ERROR-RECEIPT.md']
+    paths: ['.github/workflows/percentage-error.yml','percentage_error*.py','test_percentage_error_receipt.py','percentage-error-observed.json','PERCENTAGE-ERROR-RECEIPT.md','try_percentage_error.py','test_try_percentage_error.py','capture_percentage_trial.py','percentage-trial-captured.json','percentage-trial-observed.json']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_percentage_error_receipt -v
+      - run: python -S -B -m unittest test_percentage_error_receipt test_try_percentage_error -v
+      - run: |
+          python -S -B try_percentage_error.py > trial.json
+          cmp trial.json percentage-trial-observed.json
       - run: python -m pip install scikit-learn==1.8.0 numpy==2.3.5 scipy==1.17.0
       - run: |
           python -B percentage_error_replay.py > actual.json
