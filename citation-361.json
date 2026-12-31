@@ -1,0 +1,8 @@
+{
+  "cases": 64,
+  "inclusive_mismatches": 5,
+  "mismatches": 14,
+  "networkx": "3.6.1",
+  "rows_sha256": "ce294bcd4dc026a16a85fbbb7fb3f1eda7d6704ae18e4224d9f88a91c25ec6aa",
+  "strict_mismatches": 9
+}
