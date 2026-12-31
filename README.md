@@ -46,6 +46,7 @@ receipts. It does not execute the model runtime itself.
 [Observed ONNX evidence](OPERATOR-RECEIPTS-DEMO.md).
 
 ## Choose a check
+[Large leaderboard count-only mode](RANK-ORDER-COUNTS.md) reports exact pair reversals and ties without enumerating every pair.
 
 | What you need to validate | Start here |
 |---|---|

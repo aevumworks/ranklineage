@@ -1,0 +1,40 @@
+[
+  {
+    "counts": {
+      "eligible_pairs": 79800,
+      "reversal_count": 39127,
+      "ties_broken_count": 824,
+      "ties_formed_count": 839
+    },
+    "measurements": {
+      "counts": {
+        "median_seconds": 0.004869,
+        "peak_traced_bytes": 70912
+      },
+      "enumerate": {
+        "median_seconds": 0.17965,
+        "peak_traced_bytes": 3304336
+      }
+    },
+    "models": 400
+  },
+  {
+    "counts": {
+      "eligible_pairs": 499500,
+      "reversal_count": 243191,
+      "ties_broken_count": 4975,
+      "ties_formed_count": 4944
+    },
+    "measurements": {
+      "counts": {
+        "median_seconds": 0.01664,
+        "peak_traced_bytes": 104200
+      },
+      "enumerate": {
+        "median_seconds": 2.019513,
+        "peak_traced_bytes": 20375176
+      }
+    },
+    "models": 1000
+  }
+]

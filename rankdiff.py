@@ -1,6 +1,6 @@
 """RankLineage: exact offline counterfactuals for a compatible benchmark CSV pair."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
@@ -98,6 +98,51 @@ def compare_order(a,b):
     return result
 
 
+def compare_order_counts(a,b):
+    """Exact pair counts without materializing pair identities (O(n log n))."""
+    shared=a.keys()&b.keys()
+    rows=sorted((a[m],b[m]) for m in shared)
+    scores=sorted({new for _,new in rows})
+    ranks={v:i+1 for i,v in enumerate(scores)}
+    tree=[0]*(len(scores)+1)
+
+    def prefix(i):
+        count=0
+        while i:
+            count+=tree[i]
+            i-=i&-i
+        return count
+
+    def add(i):
+        while i<len(tree):
+            tree[i]+=1
+            i+=i&-i
+
+    def pairs(counts):
+        return sum(n*(n-1)//2 for n in counts.values())
+
+    old_ties=pairs(Counter(old for old,_ in rows))
+    new_ties=pairs(Counter(new for _,new in rows))
+    joint_ties=pairs(Counter(rows))
+    seen=reversals=0
+    i=0
+    while i<len(rows):
+        j=i+1
+        while j<len(rows) and rows[j][0]==rows[i][0]:
+            j+=1
+        # Query one whole equal-old group before inserting it. Strictly
+        # greater new scores are reversals; equal values are not.
+        for k in range(i,j):
+            reversals+=seen-prefix(ranks[rows[k][1]])
+        for k in range(i,j):
+            add(ranks[rows[k][1]])
+        seen+=j-i
+        i=j
+    return {"eligible_pairs":len(rows)*(len(rows)-1)//2,
+            "reversal_count":reversals,"ties_formed_count":new_ties-joint_ties,
+            "ties_broken_count":old_ties-joint_ties}
+
+
 def _omission_support(data, pairs):
     """Count exact reversals and ties with reused leave-one-out stage means."""
     _, design, cells = data
@@ -145,7 +190,9 @@ def _omission_support(data, pairs):
         {"pair":list(k),"reversed_subsets":n,"tied_subsets":ties[k]} for k,n in support.items()]}
 
 
-def assess(old,new,phase,with_omissions=True):
+def assess(old,new,phase,with_omissions=True,counts_only=False):
+    if counts_only and with_omissions:
+        raise ValueError("counts-only mode excludes omission pair identities")
     shared_keys=set(old)&set(new)
     changed={k for k in shared_keys if old[k][0] != new[k][0]}
     score_changes={k for k in changed if old[k][1] != new[k][1]}
@@ -164,11 +211,12 @@ def assess(old,new,phase,with_omissions=True):
             full=ranking(data,method,data[0])
             ranks[date,method]=s
             cells[f"{date}_{method}"]={"matched_winners":winners(s),"full_winners":winners(full)}
+    compare=compare_order_counts if counts_only else compare_order
     effects={
-        "formula_with_old_rows":compare_order(ranks["old","harmonic"],ranks["old","arithmetic"]),
-        "formula_with_new_rows":compare_order(ranks["new","harmonic"],ranks["new","arithmetic"]),
-        "rows_under_harmonic":compare_order(ranks["old","harmonic"],ranks["new","harmonic"]),
-        "rows_under_arithmetic":compare_order(ranks["old","arithmetic"],ranks["new","arithmetic"]),
+        "formula_with_old_rows":compare(ranks["old","harmonic"],ranks["old","arithmetic"]),
+        "formula_with_new_rows":compare(ranks["new","harmonic"],ranks["new","arithmetic"]),
+        "rows_under_harmonic":compare(ranks["old","harmonic"],ranks["new","harmonic"]),
+        "rows_under_arithmetic":compare(ranks["old","arithmetic"],ranks["new","arithmetic"]),
     }
     summary = dict(
         rows={"old":len(old),"new":len(new),"shared":len(shared_keys),"unchanged":len(shared_keys)-len(changed),
@@ -176,6 +224,8 @@ def assess(old,new,phase,with_omissions=True):
               "added":len(set(new)-set(old)),"removed":len(set(old)-set(new))},
         phase=phase,stages=list(a[1]),shared_roster=shared,added_models=sorted(set(b[0])-set(a[0])),
         removed_models=sorted(set(a[0])-set(b[0])),counterfactuals=cells,contrasts=effects)
+    if counts_only:
+        summary["contrast_mode"]="counts-only"
     designs=a[1]
     if with_omissions and all(len(v)>1 for v in designs.values()):
         summary["matched_omissions"] = _omission_support(a,effects["formula_with_old_rows"]["reversals"])
@@ -190,10 +240,11 @@ def main():
     p.add_argument("new")
     p.add_argument("--phase",default="blind")
     p.add_argument("--no-omissions",action="store_true")
+    p.add_argument("--counts-only",action="store_true",help="count pair reversals and ties without enumerating pair identities or omissions")
     a=p.parse_args()
     try:
         with open(a.old,encoding="utf-8-sig",newline="") as f, open(a.new,encoding="utf-8-sig",newline="") as g:
-            r=assess(load_rows(f),load_rows(g),a.phase,not a.no_omissions)
+            r=assess(load_rows(f),load_rows(g),a.phase,not (a.no_omissions or a.counts_only),a.counts_only)
     except (OSError,ValueError,UnicodeError,csv.Error) as e:
         p.exit(2,"cannot compare: "+str(e)+"\n")
     print(json.dumps(r,sort_keys=True,indent=2))
