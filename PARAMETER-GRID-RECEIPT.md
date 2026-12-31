@@ -37,3 +37,24 @@ NumPy arrays, floating-point parameter values and arbitrary objects are
 outside the receipt. Duplicate grid combinations are allowed, as their index
 positions are meaningful. The approved grid and order must be supplied
 independently, not reconstructed from reported results.
+
+## Validate an actual experiment index ledger
+
+The standard-library file adapter compares a separately pinned JSON plan
+with an observed lookup roster. The plan contains `grid` and `queries`:
+each query has a unique string `id` and integer `index`. Observations have
+the same unique ID and either `{"status":"returned","value":{...}}` or
+`{"status":"out-of-range","value":null}`. Reordering does not affect the
+verdict, but missing IDs, unexpected IDs, wrong values and wrong returned
+status do. Duplicate evidence IDs are unavailable, not silently deduplicated.
+
+```sh
+python -S -B parameter_grid_file_review.py plan.json observed.json --plan-sha256 APPROVED_DIGEST
+```
+
+Exit 0 matches, 1 differs, 2 unavailable/invalid. Maximum 2 MiB per JSON
+and 4,096 lookup queries; no model fitting, no Cartesian grid expansion,
+no installation and no change to original files. The direct large-grid
+check covers 3^30 possible combinations with two queries. The file tests
+also cover stale source pin, Chinese/space filenames, missing and wrong
+returned values.
