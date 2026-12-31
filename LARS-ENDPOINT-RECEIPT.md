@@ -105,3 +105,28 @@ versions the exact-rational verdicts matched all 384 floating-reference
 verdicts: 380 accepted, four rejected. No new failure-rate extrapolation
 is made. This provides an independent validation of the numerical
 reference rather than another model implementation.
+
+### Use the exact file receiver without installing NumPy
+
+For the same approved JSON and delivered predictions, select the small
+exact engine explicitly:
+
+```sh
+python -S -B lars_endpoint_file_review.py approved.json candidate.json --plan-sha256 EXPECTED_SHA256 --engine exact
+```
+
+The default NumPy engine is unchanged. The exact engine supports at most
+64 rows and 10 columns including the intercept, and requires exact full
+column rank of the supplied binary64 numbers. Unlike the numerical
+engine it does not use a condition-number cutoff: the result is the
+mathematical check for those represented values, not an assertion that
+an ill-conditioned real-world estimator is stable. Numeric inputs are
+interpreted as binary64 before rational arithmetic. The receipt reports
+separate prediction and normal-equation pass/fail values with the
+approved tolerance, not approximate error magnitudes. Both file hashes,
+row roster and exit-code semantics are retained.
+
+The dependency-free test is `python -S -B -m unittest test_lars_endpoint_exact_file`.
+The native producer comparison checks both engines on the same written
+prediction files; it does not require or execute a producer when
+checking a supplied file.

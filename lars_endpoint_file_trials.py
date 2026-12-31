@@ -13,6 +13,7 @@ from lars_endpoint_file_review import review
 
 def main():
     counts={"match":0,"different":0,"unavailable":0}
+    exact_counts=counts.copy()
     with tempfile.TemporaryDirectory() as temp:
         plan=Path(temp)/"批准 设计.json"
         observed=Path(temp)/"实际 预测.json"
@@ -33,8 +34,13 @@ def main():
                 assert r["status"]==("match" if check(A,y,pred)["accepted"] else "different")
                 assert hashlib.sha256(plan.read_bytes()).hexdigest()==pin and observed.read_bytes()==before
                 counts[r["status"]]+=1
+                exact=review(plan,observed,pin,engine="exact")
+                assert exact["status"]==r["status"]
+                assert hashlib.sha256(plan.read_bytes()).hexdigest()==pin and observed.read_bytes()==before
+                exact_counts[exact["status"]]+=1
     assert counts=={"match":190,"different":2,"unavailable":0}
-    print(json.dumps({"sklearn":sklearn.__version__,**counts},sort_keys=True))
+    assert exact_counts==counts
+    print(json.dumps({"sklearn":sklearn.__version__,**counts,"exact":exact_counts},sort_keys=True))
 
 if __name__=="__main__":
     main()

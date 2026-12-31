@@ -30,11 +30,14 @@ def _number(x):
         raise ValueError("bounded numeric values required")
     return float(x)
 
-def review(plan_path,observed_path,pin):
-    try:
-        import numpy as np
-    except ImportError:
+def review(plan_path,observed_path,pin,*,engine="numpy"):
+    if engine not in ("numpy","exact"):
         return {"status":"unavailable"}
+    if engine=="numpy":
+        try:
+            import numpy as np
+        except ImportError:
+            return {"status":"unavailable"}
     try:
         if not isinstance(pin,str) or len(pin)!=64:
             raise ValueError("approved hash required")
@@ -48,6 +51,8 @@ def review(plan_path,observed_path,pin):
         rows=plan["rows"]
         if type(rows) is not list or not 1<=len(rows)<=10000 or type(obs) is not list or len(obs)>10000:
             raise ValueError("row budget")
+        if engine=="exact" and len(rows)>64:
+            raise ValueError("exact row budget")
         keys=[];seen=set();X=[];y=[]
         for r in rows:
             if type(r) is not dict or set(r)!={"id","features","target"}:
@@ -55,6 +60,8 @@ def review(plan_path,observed_path,pin):
             k,z=r["id"],r["features"]
             if type(k) is not str or not k or k in seen or type(z) is not list or not 1<=len(z)<=128 or (X and len(z)!=len(X[0])):
                 raise ValueError("invalid design identity or dimension")
+            if engine=="exact" and len(z)+int(plan["fit_intercept"])>10:
+                raise ValueError("exact column budget")
             k.encode("utf-8");seen.add(k);keys.append(k);X.append([_number(v) for v in z]);y.append(_number(r["target"]))
         observed={}
         for row in obs:
@@ -67,6 +74,17 @@ def review(plan_path,observed_path,pin):
         missing=[i for i,k in enumerate(keys) if k not in observed]
         extra=[i for i,k in enumerate(observed) if k not in seen]
         order=[k for k in keys if k in observed]!=[k for k in observed if k in seen]
+        report={"plan_sha256":plan_sha,"observed_sha256":obs_sha,"rows":len(keys),
+                "missing_positions":missing,"extra_positions":extra,"order_changed":order}
+        if engine=="exact":
+            from lars_endpoint_exact import solve,check
+            design=[[1,*row] for row in X] if plan["fit_intercept"] else X
+            solved=solve(design,y)
+            if missing or extra or order:
+                return {"status":"different",**report,"numerical_review":None}
+            result=check(solved,[observed[k] for k in keys],tol)
+            return {"status":"match" if result["accepted"] else "different",**report,
+                    "numerical_review":{"engine":"exact-rational","tolerance":tol,**result}}
         A=np.asarray(X,dtype=np.float64);target=np.asarray(y,dtype=np.float64)
         if plan["fit_intercept"]:
             A=np.column_stack((np.ones(len(A)),A))
@@ -75,8 +93,6 @@ def review(plan_path,observed_path,pin):
         beta,_,rank,singular=np.linalg.lstsq(A,target,rcond=None)
         if rank!=A.shape[1] or singular[-1]<=0 or singular[0]/singular[-1]>1e8:
             raise ValueError("rank or conditioning outside scope")
-        report={"plan_sha256":plan_sha,"observed_sha256":obs_sha,"rows":len(keys),
-                "missing_positions":missing,"extra_positions":extra,"order_changed":order}
         if missing or extra or order:
             return {"status":"different",**report,"numerical_review":None}
         pred=np.asarray([observed[k] for k in keys])
@@ -89,16 +105,21 @@ def review(plan_path,observed_path,pin):
                 "numerical_review":{"prediction_relative_error":relative,"normal_equation_error":normal,"tolerance":tol}}
     except (OSError,ValueError,UnicodeError,RecursionError,ImportError,OverflowError):
         return {"status":"unavailable"}
-    except np.linalg.LinAlgError:
+    except ArithmeticError:
         return {"status":"unavailable"}
+    except Exception as e:
+        if engine=="numpy" and isinstance(e,np.linalg.LinAlgError):
+            return {"status":"unavailable"}
+        raise
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("plan")
     p.add_argument("observed")
     p.add_argument("--plan-sha256",required=True)
+    p.add_argument("--engine",choices=("numpy","exact"),default="numpy")
     a=p.parse_args()
-    r=review(a.plan,a.observed,a.plan_sha256)
+    r=review(a.plan,a.observed,a.plan_sha256,engine=a.engine)
     print(json.dumps(r,sort_keys=True))
     return {"match":0,"different":1,"unavailable":2}[r["status"]]
 
