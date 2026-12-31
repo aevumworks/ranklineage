@@ -1,0 +1,1 @@
+{"counts":[{"calls":18,"ddof":0,"mismatches":0,"route":"implicit"},{"calls":18,"ddof":1,"mismatches":12,"route":"implicit"},{"calls":18,"ddof":0,"mismatches":0,"route":"explicit"},{"calls":18,"ddof":1,"mismatches":0,"route":"explicit"}],"numpy":"2.3.5","xarray":"2026.12.0"}
