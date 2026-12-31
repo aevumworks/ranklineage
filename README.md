@@ -2056,3 +2056,9 @@ unchanged; official conversion preserves the tested original semantics.
 ### Nearest-resize sampling after an opset migration
 
 [Native legacy resize receipt](RESIZE-LEGACY-RECEIPT.md): five of nine actual converted coordinate rosters differ despite matching shapes; explicit per-axis sampling preserves all nine tested synthetic inputs.
+
+### Forecast percentage denominators
+[Exact percentage-error roster receipt](PERCENTAGE-ERROR-RECEIPT.md):
+108 synthetic metric comparisons, plus 24 from actual held-out regression
+predictions; 2 of 4 real-data splits reverse the selected winner when
+switching between nonzero MAPE and all-row WAPE. No model substitution.

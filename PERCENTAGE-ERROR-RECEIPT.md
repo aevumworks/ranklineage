@@ -1,0 +1,44 @@
+# Forecast evaluation: different percentage denominators, different winners
+
+A percentage error is not a single measure. On a fixed approved roster,
+nonzero-only mean absolute percentage error (MAPE) gives each nonzero
+actual value equal row weight, a declared positive denominator floor
+includes all rows, and weighted absolute percentage error (WAPE) uses
+the total absolute target magnitude. Zero-target policy and aggregation
+must be explicit. A zero denominator makes the relevant metric
+unavailable, not a perfect score. These are distinct known conventions,
+not a new forecasting algorithm. The [scikit-learn MAPE documentation](https://scikit-learn.org/1.8/modules/generated/sklearn.metrics.mean_absolute_percentage_error.html) discusses its small denominator floor; our nonzero-only policy invokes it only after explicitly selecting nonzero rows. We do not equate the library's zero handling to this policy.
+
+In 12 synthetic four-row cohorts, the exact Fraction receipt and native
+scikit-learn 1.8.0/NumPy 2.3.5 reproduced 108 metric comparisons.
+The MAPE-nonzero and WAPE-all winners differ in all 12 cohorts.
+
+The actual bundled [scikit-learn Diabetes regression dataset](https://scikit-learn.org/1.8/modules/generated/sklearn.datasets.load_diabetes.html) was also used
+with four fixed random train/test partitions and Ridge, 5-neighbor
+regression and a median baseline. Each held-out set has 111 rows; model
+predictions are explicitly captured to eight decimal places and reused
+unchanged for the two scores. In 24 native/exact comparisons all scores
+agree within the declared tolerance; **2 of 4** splits change the winner
+between MAPE and WAPE (seeds 3 and 42: kNN versus Ridge). This is a small
+regression evaluation, not a clinical or production forecast. Models,
+predictions and row membership stay fixed within each split.
+
+See [frozen evidence](percentage-error-observed.json).
+The local CLI requires a pinned independent plan with literal row IDs,
+truth decimal strings, model roster, selected metric and positive floor.
+Example:
+```json
+{"truth":[{"id":"a","value":"0"},{"id":"b","value":"100"}],"models":["A"],"metric":"wape_all","floor":"1"}
+```
+Observations:
+```json
+[{"model":"A","rows":[{"id":"a","value":"1"},{"id":"b","value":"95"}]}]
+```
+```sh
+python -S -B percentage_error_receipt.py plan.json observations.json --require-plan-sha256 APPROVED_DIGEST
+```
+Exit 0 selected result available, 2 unavailable, invalid or mismatched
+roster. The reader does not train or modify files. Explicit bounded
+literal decimal input, at most 512 rows and 32 models; equal row sets
+are enforced by ID, not order. No metric is universally preferred.
+Native replay: `python -B percentage_error_replay.py` with pinned libraries.

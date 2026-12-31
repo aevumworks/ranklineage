@@ -1,0 +1,514 @@
+{
+  "cases": [
+    {
+      "floor": 1,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 10,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "4/21"
+        },
+        "B": {
+          "mape_floor": "1/4",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/21"
+        },
+        "C": {
+          "mape_floor": "1/2",
+          "mape_nonzero": "0",
+          "wape_all": "2/21"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "A"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 10,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 10,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "4/21"
+        },
+        "B": {
+          "mape_floor": "1/40",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/21"
+        },
+        "C": {
+          "mape_floor": "1/20",
+          "mape_nonzero": "0",
+          "wape_all": "2/21"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 100,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 10,
+      "scores": {
+        "A": {
+          "mape_floor": "1/100",
+          "mape_nonzero": "2/15",
+          "wape_all": "4/21"
+        },
+        "B": {
+          "mape_floor": "1/400",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/21"
+        },
+        "C": {
+          "mape_floor": "1/200",
+          "mape_nonzero": "0",
+          "wape_all": "2/21"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 1,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 100,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "40/201"
+        },
+        "B": {
+          "mape_floor": "1/4",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/201"
+        },
+        "C": {
+          "mape_floor": "1/2",
+          "mape_nonzero": "0",
+          "wape_all": "2/201"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "A"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 10,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 100,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "40/201"
+        },
+        "B": {
+          "mape_floor": "1/40",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/201"
+        },
+        "C": {
+          "mape_floor": "1/20",
+          "mape_nonzero": "0",
+          "wape_all": "2/201"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 100,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 100,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "40/201"
+        },
+        "B": {
+          "mape_floor": "1/400",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/201"
+        },
+        "C": {
+          "mape_floor": "1/200",
+          "mape_nonzero": "0",
+          "wape_all": "2/201"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 1,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 1000,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "400/2001"
+        },
+        "B": {
+          "mape_floor": "1/4",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/2001"
+        },
+        "C": {
+          "mape_floor": "1/2",
+          "mape_nonzero": "0",
+          "wape_all": "2/2001"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "A"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 10,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 1000,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "400/2001"
+        },
+        "B": {
+          "mape_floor": "1/40",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/2001"
+        },
+        "C": {
+          "mape_floor": "1/20",
+          "mape_nonzero": "0",
+          "wape_all": "2/2001"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 100,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 1000,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "400/2001"
+        },
+        "B": {
+          "mape_floor": "1/400",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/2001"
+        },
+        "C": {
+          "mape_floor": "1/200",
+          "mape_nonzero": "0",
+          "wape_all": "2/2001"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 1,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 10000,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "4000/20001"
+        },
+        "B": {
+          "mape_floor": "1/4",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/20001"
+        },
+        "C": {
+          "mape_floor": "1/2",
+          "mape_nonzero": "0",
+          "wape_all": "2/20001"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "A"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 10,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 10000,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "4000/20001"
+        },
+        "B": {
+          "mape_floor": "1/40",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/20001"
+        },
+        "C": {
+          "mape_floor": "1/20",
+          "mape_nonzero": "0",
+          "wape_all": "2/20001"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    },
+    {
+      "floor": 100,
+      "native_comparisons": 9,
+      "nonzero_vs_wape_differ": true,
+      "scale": 10000,
+      "scores": {
+        "A": {
+          "mape_floor": "1/10",
+          "mape_nonzero": "2/15",
+          "wape_all": "4000/20001"
+        },
+        "B": {
+          "mape_floor": "1/400",
+          "mape_nonzero": "1/3",
+          "wape_all": "1/20001"
+        },
+        "C": {
+          "mape_floor": "1/200",
+          "mape_nonzero": "0",
+          "wape_all": "2/20001"
+        }
+      },
+      "winners": {
+        "mape_floor": [
+          "B"
+        ],
+        "mape_nonzero": [
+          "C"
+        ],
+        "wape_all": [
+          "B"
+        ]
+      }
+    }
+  ],
+  "native_comparisons": 108,
+  "native_dataset": [
+    {
+      "mape_winners": [
+        "knn"
+      ],
+      "scores": {
+        "knn": {
+          "mape_nonzero": "0.413279",
+          "wape_all": "0.299728"
+        },
+        "median": {
+          "mape_nonzero": "0.566953",
+          "wape_all": "0.412601"
+        },
+        "ridge": {
+          "mape_nonzero": "0.433731",
+          "wape_all": "0.294417"
+        }
+      },
+      "seed": 3,
+      "test_rows": 111,
+      "wape_winners": [
+        "ridge"
+      ]
+    },
+    {
+      "mape_winners": [
+        "ridge"
+      ],
+      "scores": {
+        "knn": {
+          "mape_nonzero": "0.469613",
+          "wape_all": "0.339646"
+        },
+        "median": {
+          "mape_nonzero": "0.664797",
+          "wape_all": "0.481049"
+        },
+        "ridge": {
+          "mape_nonzero": "0.443565",
+          "wape_all": "0.307330"
+        }
+      },
+      "seed": 11,
+      "test_rows": 111,
+      "wape_winners": [
+        "ridge"
+      ]
+    },
+    {
+      "mape_winners": [
+        "knn"
+      ],
+      "scores": {
+        "knn": {
+          "mape_nonzero": "0.371466",
+          "wape_all": "0.290932"
+        },
+        "median": {
+          "mape_nonzero": "0.581597",
+          "wape_all": "0.439431"
+        },
+        "ridge": {
+          "mape_nonzero": "0.373304",
+          "wape_all": "0.285509"
+        }
+      },
+      "seed": 42,
+      "test_rows": 111,
+      "wape_winners": [
+        "ridge"
+      ]
+    },
+    {
+      "mape_winners": [
+        "knn"
+      ],
+      "scores": {
+        "knn": {
+          "mape_nonzero": "0.371794",
+          "wape_all": "0.280286"
+        },
+        "median": {
+          "mape_nonzero": "0.595366",
+          "wape_all": "0.445333"
+        },
+        "ridge": {
+          "mape_nonzero": "0.403034",
+          "wape_all": "0.291679"
+        }
+      },
+      "seed": 55,
+      "test_rows": 111,
+      "wape_winners": [
+        "knn"
+      ]
+    }
+  ],
+  "native_dataset_comparisons": 24,
+  "native_dataset_winner_differences": 2,
+  "winner_differences": 12
+}
