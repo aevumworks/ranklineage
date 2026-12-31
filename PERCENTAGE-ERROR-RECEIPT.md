@@ -59,3 +59,10 @@ MAPE winner is kNN, WAPE is Ridge. It does not train models or alter
 inputs. [Observed replay](percentage-trial-observed.json). To regenerate
 the original public toy-data capture with pinned native libraries:
 `python -B capture_percentage_trial.py` (stdout only).
+
+The captured fixture is byte-pinned, including its final LF. An isolated
+Git checkout with `core.autocrlf=true` reproduced the Windows CI
+failure: the capture became 15,172 bytes instead of the approved 15,171,
+although the JSON values were unchanged. The path-specific `-text`
+attribute preserves the approved digest without changing the receipt's
+pin or accepting translated bytes. The source ZIP trial is unchanged.

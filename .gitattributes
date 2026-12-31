@@ -24,3 +24,6 @@ observed-partition-topk-223.json -text
 # Pinned forecast roster and exact raw CSV bytes
 examples/forecast-roster-plan.json -text
 examples/forecast-roster-predictions.csv -text
+
+# Captured regression predictions are byte-pinned, including final LF.
+/percentage-trial-captured.json -text
