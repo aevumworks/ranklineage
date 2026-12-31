@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "case": "axis0_0_default",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "axis0_7_default",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "axis0_7_low_tol",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "axis1_7_default",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "axis1_7_explicit_units",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "reordered",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "missing",
+      "changed_ids": [],
+      "exit": 1,
+      "rank_matches": true,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "rank_only",
+      "changed_ids": [],
+      "exit": 1,
+      "rank_matches": false,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_ids": null,
+      "exit": 2,
+      "rank_matches": null,
+      "sklearn": "1.8.0"
+    },
+    {
+      "case": "axis0_0_default",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "axis0_7_default",
+      "changed_ids": [
+        "0",
+        "1",
+        "2"
+      ],
+      "exit": 1,
+      "rank_matches": false,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "axis0_7_low_tol",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "axis1_7_default",
+      "changed_ids": [
+        "0",
+        "1",
+        "3"
+      ],
+      "exit": 1,
+      "rank_matches": false,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "axis1_7_explicit_units",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "reordered",
+      "changed_ids": [],
+      "exit": 0,
+      "rank_matches": true,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "missing",
+      "changed_ids": [],
+      "exit": 1,
+      "rank_matches": true,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "rank_only",
+      "changed_ids": [],
+      "exit": 1,
+      "rank_matches": false,
+      "sklearn": "1.9.1"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_ids": null,
+      "exit": 2,
+      "rank_matches": null,
+      "sklearn": "1.9.1"
+    }
+  ],
+  "files_unchanged": true,
+  "model_fits_this_run": 0,
+  "versions": 2
+}

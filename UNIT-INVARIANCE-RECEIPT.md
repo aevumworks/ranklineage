@@ -34,6 +34,18 @@ python -m pip install scikit-learn==1.9.1 numpy==2.3.5 scipy==1.17.0 narwhals==2
 python -B unit_invariance_replay.py
 ```
 
+## Replay captured predictions without model fitting
+
+Run `python -S -B try_unit_invariance.py` in an ordinary Python installation.
+This executes 18 CLI verdicts against two byte-pinned native binary64
+captures, preserving each independently approved plan and observed output.
+The newer default fits disagree on three sample IDs for each scaled axis.
+Separate controls cover ordering, missing IDs, rank-only mismatch and an
+incorrect approval pin. No sklearn, NumPy, model fitting or network access
+is needed for this replay. Native raw floating-point bits can vary by BLAS;
+the native study independently checks its declared tolerance and rounded
+results rather than requiring all raw bits across platforms.
+
 ## Apply to an independently approved paired prediction roster
 
 For a reviewed baseline or known ground truth, create a JSON plan containing

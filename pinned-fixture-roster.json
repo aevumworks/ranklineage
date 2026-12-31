@@ -91,6 +91,14 @@
     {
       "path": "try-weighted-quantile-observed.json",
       "sha256": "9687ea3cdae128d0e565c9d7d6149fefb1b1f6036ea2d3e4cae4807f4c86d120"
+    },
+    {
+      "path": "unit-invariance-18-captured.json",
+      "sha256": "1502ee3da09d0481f85c85bd9ed9a68647189a4f926d7b0891633c50621ea557"
+    },
+    {
+      "path": "unit-invariance-191-captured.json",
+      "sha256": "36ec2830bf14d5367b9de096a6ddf257a952a323d0a63fa5a97525b84a1e4ded"
     }
   ],
   "version": 1

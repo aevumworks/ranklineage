@@ -27,3 +27,6 @@ examples/forecast-roster-predictions.csv -text
 
 # Captured regression predictions are byte-pinned, including final LF.
 /percentage-trial-captured.json -text
+
+# Reviewed binary64 native capture fixture bytes.
+/unit-invariance-*-captured.json -text
