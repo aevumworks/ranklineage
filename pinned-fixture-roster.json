@@ -37,6 +37,14 @@
       "sha256": "2e58e63a0abc7b766c7d22c2f217c7e1df15994f300035b6fc1fd12bfbfebc84"
     },
     {
+      "path": "lars-endpoint-180.json",
+      "sha256": "10f102a5b34fc0c151d8953616c8b2fbcae9126dc5357b28f95efd760ba04cd2"
+    },
+    {
+      "path": "lars-endpoint-191.json",
+      "sha256": "ed1ab2ff62be4984c240729a2bef2f4e6dc4d0fa9dd7115161370a793934cf1b"
+    },
+    {
       "path": "observed-parameter-grid-180.json",
       "sha256": "100a6e1c05d0bee780a20705dca7484bd017f4f5cb8cd2ee3c11ed5c0b85dcaa"
     },

@@ -2070,3 +2070,7 @@ switching between nonzero MAPE and all-row WAPE. No model substitution. Run `pyt
 [Regression feature-unit invariance](UNIT-INVARIANCE-RECEIPT.md): 168 native fits of a full-rank design and six collinear controls distinguish correct held-out predictions from rank truncation.
 
 - [Graphical-lasso objective convention](GRAPHICAL-OBJECTIVE-RECEIPT.md): pin the declared mathematical objective rather than treating all reported costs as comparable.
+
+## Full least-angle regression endpoint
+
+[Independent full-path OLS endpoint acceptance](LARS-ENDPOINT-RECEIPT.md): 384 actual fits across two versions, full-rank synthetic controls, separate normal-equation and prediction acceptance.
