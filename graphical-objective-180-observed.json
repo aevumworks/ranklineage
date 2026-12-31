@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "2": {
+      "calls": 72,
+      "finite_gap": 72,
+      "gaussian_matches": 0,
+      "independent_oracle_matches": 72,
+      "legacy_matches": 72,
+      "penalized_matches": 0
+    },
+    "3": {
+      "calls": 72,
+      "finite_gap": 72,
+      "gaussian_matches": 0,
+      "independent_oracle_matches": 72,
+      "legacy_matches": 72,
+      "penalized_matches": 0
+    },
+    "5": {
+      "calls": 72,
+      "finite_gap": 72,
+      "gaussian_matches": 0,
+      "independent_oracle_matches": 72,
+      "legacy_matches": 72,
+      "penalized_matches": 0
+    },
+    "8": {
+      "calls": 72,
+      "finite_gap": 72,
+      "gaussian_matches": 0,
+      "independent_oracle_matches": 72,
+      "legacy_matches": 72,
+      "penalized_matches": 0
+    }
+  },
+  "examples": [
+    {
+      "dimension": 2,
+      "expected": 2.0,
+      "reported": 9.351508266,
+      "shift": 7.351508266
+    },
+    {
+      "dimension": 3,
+      "expected": 3.0,
+      "reported": 14.027262398,
+      "shift": 11.027262398
+    },
+    {
+      "dimension": 5,
+      "expected": 5.0,
+      "reported": 23.378770664,
+      "shift": 18.378770664
+    },
+    {
+      "dimension": 8,
+      "expected": 8.0,
+      "reported": 37.406033063,
+      "shift": 29.406033063
+    }
+  ],
+  "sklearn": "1.8.0"
+}

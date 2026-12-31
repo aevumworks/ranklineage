@@ -25,6 +25,14 @@
       "sha256": "541da3b19e5cd441c71799ae3321c8c4ee9dd3aef8e035be6a95442afdd94259"
     },
     {
+      "path": "graphical-objective-180-observed.json",
+      "sha256": "5fa8bed4ff2a828c2214d09b4a0d8d4ba95a9c4fa8150d1bac583a0b00eeb167"
+    },
+    {
+      "path": "graphical-objective-191-observed.json",
+      "sha256": "c213d2bfb50102fa2f5a050039bce0a8a3f126cdc399b9f9a52e7995f1461336"
+    },
+    {
       "path": "group-demo-observed.json",
       "sha256": "2e58e63a0abc7b766c7d22c2f217c7e1df15994f300035b6fc1fd12bfbfebc84"
     },

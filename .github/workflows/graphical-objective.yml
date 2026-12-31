@@ -1,0 +1,31 @@
+name: Native graphical-lasso objective convention
+on:
+  push:
+    paths: ['.github/workflows/graphical-objective.yml','graphical_objective*.py','test_graphical_objective_receipt.py','graphical-objective-*-observed.json','GRAPHICAL-OBJECTIVE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/graphical-objective.yml','graphical_objective*.py','test_graphical_objective_receipt.py','graphical-objective-*-observed.json','GRAPHICAL-OBJECTIVE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - sklearn: '1.8.0'
+            tag: '180'
+          - sklearn: '1.9.1'
+            tag: '191'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_graphical_objective_receipt
+      - run: python -m pip install scikit-learn==${{ matrix.sklearn }} numpy==2.3.5 scipy==1.17.0
+      - run: |
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B graphical_objective_replay.py > observed.json
+          python -c "import json; assert json.load(open('observed.json'))==json.load(open('graphical-objective-${{ matrix.tag }}-observed.json'))"
