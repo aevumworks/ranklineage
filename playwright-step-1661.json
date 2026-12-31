@@ -1,0 +1,62 @@
+{
+  "playwright": "1.66.1",
+  "exit": 0,
+  "expectedSteps": 11,
+  "actualSteps": 5,
+  "traceMatches": true,
+  "report": {
+    "expectedTests": 3,
+    "observedTests": 3,
+    "unexpected": [],
+    "rows": [
+      {
+        "id": "control",
+        "status": "passed",
+        "missing": [],
+        "extra": [],
+        "orderMatches": true,
+        "matched": true
+      },
+      {
+        "id": "hooks",
+        "status": "passed",
+        "missing": [
+          [
+            "seed"
+          ],
+          [
+            "seed",
+            "nested"
+          ],
+          [
+            "clean"
+          ]
+        ],
+        "extra": [],
+        "orderMatches": false,
+        "matched": false
+      },
+      {
+        "id": "fixture",
+        "status": "passed",
+        "missing": [
+          [
+            "fixture setup"
+          ],
+          [
+            "fixture setup",
+            "nested"
+          ],
+          [
+            "fixture teardown"
+          ]
+        ],
+        "extra": [],
+        "orderMatches": false,
+        "matched": false
+      }
+    ],
+    "matched": false
+  },
+  "resultSha256": "9bc159321cc292dab792720994c4ea623f7c5cbfa019338033e721fffad29a3c"
+}

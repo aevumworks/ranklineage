@@ -1,0 +1,31 @@
+name: Native Playwright explicit step receipt
+on:
+  push:
+    paths: ['playwright_step*.mjs','playwright-step-*.json','PLAYWRIGHT-STEP-RECEIPT.md','.github/workflows/playwright-step.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.65.1'
+            capture: '1651'
+          - version: '1.66.1'
+            capture: '1661'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test playwright_step_receipt.test.mjs
+      - run: |
+          root="$(mktemp -d)"
+          npm --prefix "$root" install --ignore-scripts --no-audit --no-fund @playwright/test@${{ matrix.version }}
+          node playwright_step_native.mjs "$root/node_modules/@playwright/test" > actual.json
+          cmp actual.json playwright-step-${{ matrix.capture }}.json
