@@ -1,0 +1,23 @@
+name: Native grouped permutation witness
+on:
+  push:
+    paths: ['grouped_permutation*.py','test_grouped_permutation_receipt.py','grouped-permutation-observed.json','GROUPED-PERMUTATION-RECEIPT.md','.github/workflows/grouped-permutation.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_grouped_permutation_receipt
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - run: |
+          python -B grouped_permutation_replay.py > actual.json
+          cmp actual.json grouped-permutation-observed.json

@@ -61,3 +61,6 @@ Both 25.0.1 and 27.0.0 produced the same displayed results.
 To use the tools on your own independently approved inputs see
 [minimum-count receipt](GROUP-MIN-COUNT-RECEIPT.md) and
 [exact peak-shape receipt](EXACT-KURTOSIS-RECEIPT.md).
+
+For grouped permutation tests, [Group-preserving permutation receipt](GROUPED-PERMUTATION-RECEIPT.md)
+checks recorded label vectors independently of the score and p-value.
