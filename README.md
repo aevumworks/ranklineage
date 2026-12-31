@@ -50,6 +50,7 @@ receipts. It does not execute the model runtime itself.
 | What you need to validate | Start here |
 |---|---|
 | Citation score changes when future citations are added | [Exact citation-window receipt](CITATION-WINDOW-RECEIPT.md) |
+| Binned extrema hide missing measurements | [Explicit missing-value policy](BIN-EXTREMA-RECEIPT.md) |
 | Latency statistics use inconsistent physical units | [Exact latency benchmark receipt](LATENCY-REPORT-RECEIPT.md) |
 | Quantitative image overlap changes with integer dtype | [Exact masked Manders overlap receipt](MANDERS-OVERLAP-RECEIPT.md) |
 | Changed ranking, aggregation or roster | [Leaderboard comparison](REFERENCE.md#compare-your-own-snapshots) |

@@ -1,0 +1,9 @@
+{
+  "cases": 144,
+  "max_mismatches": 0,
+  "min_mismatches": 24,
+  "numpy": "2.3.5",
+  "omit_mismatches": 0,
+  "rows_sha256": "8b357245a47c9582fd10ce0a92efacddb9d3b104d51c848537910c9d6d27ca10",
+  "scipy": "1.18.1"
+}
