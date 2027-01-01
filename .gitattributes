@@ -54,3 +54,6 @@ examples/forecast-roster-predictions.csv -text
 
 /temporal-sunspots/plan.json -text
 /temporal-sunspots/sunspots.csv -text
+
+/lattice-trace-*-observed.json -text
+/examples/lattice-trace-demo/*.json -text

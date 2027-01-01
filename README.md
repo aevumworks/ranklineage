@@ -92,3 +92,5 @@ its scope and exit codes. Use independently approved reference evidence, not
 an unverified producer output as ground truth.
 
 [MIT License](LICENSE)
+
+[Ring lattice swap monotonicity](LATTICE-TRACE-RECEIPT.md) · verify exact legal edge swaps and their independently measured distance change.

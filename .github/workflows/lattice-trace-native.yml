@@ -1,0 +1,28 @@
+name: Native ring lattice swap trace
+on:
+  push:
+    paths: ['lattice_trace*.py','test_lattice_trace_receipt.py','lattice-trace-*.json','examples/lattice-trace-demo/**','LATTICE-TRACE-RECEIPT.md','.github/workflows/lattice-trace-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '3.6.1', tag: '361'}
+          - {version: '3.7', tag: '370'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_lattice_trace_receipt
+      - run: python -m pip install numpy==2.3.5 networkx==${{ matrix.version }}
+      - run: |
+          python -B lattice_trace_native.py > actual.json
+          cmp actual.json lattice-trace-${{ matrix.tag }}-observed.json
