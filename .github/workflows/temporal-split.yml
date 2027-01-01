@@ -1,0 +1,24 @@
+name: Native temporal split receipt
+on:
+  push:
+    paths: ['temporal_split*.py','test_temporal_split_receipt.py','temporal-split-observed.json','TEMPORAL-SPLIT-RECEIPT.md','.github/workflows/temporal-split.yml']
+  pull_request:
+    paths: ['temporal_split*.py','test_temporal_split_receipt.py','temporal-split-observed.json','TEMPORAL-SPLIT-RECEIPT.md','.github/workflows/temporal-split.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_temporal_split_receipt
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - run: |
+          python -B temporal_split_replay.py > actual.json
+          cmp actual.json temporal-split-observed.json

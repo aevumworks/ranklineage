@@ -10,6 +10,8 @@ approved input rosters, formulas and output evidence before accepting a score.
 
 [Repeated resampling-block receipt](RESAMPLE-BLOCK-RECEIPT.md): distinguish actual distinct worker evidence from copied bootstrap draws.
 
+[Temporal split receipt](TEMPORAL-SPLIT-RECEIPT.md): audit actual fold IDs for label availability and elapsed-time gap independently of a row-based split.
+
 ## Try it offline
 
 Python 3.10+ is enough for the following examples. Download the
