@@ -51,3 +51,6 @@ examples/forecast-roster-predictions.csv -text
 /lars-endpoint-*.json -text
 
 /examples/statistics-batch/plan.json -text
+
+/temporal-sunspots/plan.json -text
+/temporal-sunspots/sunspots.csv -text

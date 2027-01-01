@@ -1,0 +1,28 @@
+name: Native public sunspots availability experiment
+on:
+  push:
+    paths: ['sunspots_availability_replay.py','verify_sunspots_availability.py','test_verify_sunspots.py','temporal-sunspots/**','SUNSPOTS-AVAILABILITY-EXPERIMENT.md','.github/workflows/sunspots-availability.yml','temporal_split_receipt.py']
+  pull_request:
+    paths: ['sunspots_availability_replay.py','verify_sunspots_availability.py','test_verify_sunspots.py','temporal-sunspots/**','SUNSPOTS-AVAILABILITY-EXPERIMENT.md','.github/workflows/sunspots-availability.yml','temporal_split_receipt.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_verify_sunspots
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - run: |
+          python -B sunspots_availability_replay.py > actual.json
+          cmp actual.json temporal-sunspots/observed.json
+          python -S -B verify_sunspots_availability.py actual.json

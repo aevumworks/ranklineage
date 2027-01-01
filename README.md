@@ -12,6 +12,8 @@ approved input rosters, formulas and output evidence before accepting a score.
 
 [Temporal split receipt](TEMPORAL-SPLIT-RECEIPT.md): audit actual fold IDs for label availability and elapsed-time gap independently of a row-based split.
 
+[Public sunspots forecasting experiment](SUNSPOTS-AVAILABILITY-EXPERIMENT.md): 120 actual model fits and independently recomputed MAEs on identical test rosters.
+
 ## Try it offline
 
 Python 3.10+ is enough for the following examples. Download the
