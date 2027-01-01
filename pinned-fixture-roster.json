@@ -21,6 +21,10 @@
       "sha256": "2944e0921c170b624033476a1014318ac7227ef3006f78fa4ee860268f563422"
     },
     {
+      "path": "examples/binomial-interval/plan.json",
+      "sha256": "19719555e928e2ef31a291bf7bbe8ba3791d154d5c9eaa8a221b059bc0d556a2"
+    },
+    {
       "path": "examples/finite-range-slice/plan.json",
       "sha256": "65230f0fcb0d2906bc4a7a63111865ca4d1946473d58a11eedce7f04cd6a84b4"
     },

@@ -1,0 +1,114 @@
+{
+  "0/5:0.05:larger": {
+    "alpha": "0.05",
+    "alternative": "larger",
+    "count": 0,
+    "method": "beta",
+    "nobs": 5
+  },
+  "0/5:0.05:smaller": {
+    "alpha": "0.05",
+    "alternative": "smaller",
+    "count": 0,
+    "method": "beta",
+    "nobs": 5
+  },
+  "0/5:0.2:larger": {
+    "alpha": "0.2",
+    "alternative": "larger",
+    "count": 0,
+    "method": "beta",
+    "nobs": 5
+  },
+  "0/5:0.2:smaller": {
+    "alpha": "0.2",
+    "alternative": "smaller",
+    "count": 0,
+    "method": "beta",
+    "nobs": 5
+  },
+  "16/32:0.05:larger": {
+    "alpha": "0.05",
+    "alternative": "larger",
+    "count": 16,
+    "method": "beta",
+    "nobs": 32
+  },
+  "16/32:0.05:smaller": {
+    "alpha": "0.05",
+    "alternative": "smaller",
+    "count": 16,
+    "method": "beta",
+    "nobs": 32
+  },
+  "16/32:0.2:larger": {
+    "alpha": "0.2",
+    "alternative": "larger",
+    "count": 16,
+    "method": "beta",
+    "nobs": 32
+  },
+  "16/32:0.2:smaller": {
+    "alpha": "0.2",
+    "alternative": "smaller",
+    "count": 16,
+    "method": "beta",
+    "nobs": 32
+  },
+  "5/5:0.05:larger": {
+    "alpha": "0.05",
+    "alternative": "larger",
+    "count": 5,
+    "method": "beta",
+    "nobs": 5
+  },
+  "5/5:0.05:smaller": {
+    "alpha": "0.05",
+    "alternative": "smaller",
+    "count": 5,
+    "method": "beta",
+    "nobs": 5
+  },
+  "5/5:0.2:larger": {
+    "alpha": "0.2",
+    "alternative": "larger",
+    "count": 5,
+    "method": "beta",
+    "nobs": 5
+  },
+  "5/5:0.2:smaller": {
+    "alpha": "0.2",
+    "alternative": "smaller",
+    "count": 5,
+    "method": "beta",
+    "nobs": 5
+  },
+  "6/12:0.05:larger": {
+    "alpha": "0.05",
+    "alternative": "larger",
+    "count": 6,
+    "method": "beta",
+    "nobs": 12
+  },
+  "6/12:0.05:smaller": {
+    "alpha": "0.05",
+    "alternative": "smaller",
+    "count": 6,
+    "method": "beta",
+    "nobs": 12
+  },
+  "6/12:0.2:larger": {
+    "alpha": "0.2",
+    "alternative": "larger",
+    "count": 6,
+    "method": "beta",
+    "nobs": 12
+  },
+  "6/12:0.2:smaller": {
+    "alpha": "0.2",
+    "alternative": "smaller",
+    "count": 6,
+    "method": "beta",
+    "nobs": 12
+  }
+}

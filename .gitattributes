@@ -65,3 +65,5 @@ examples/forecast-roster-predictions.csv -text
 
 /examples/progression-overlap/*.json -text
 /progression-overlap-*-observed.json -text
+
+/examples/binomial-interval/*.json -text

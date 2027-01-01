@@ -1,0 +1,25 @@
+name: Native exact binomial interval
+on:
+  push:
+    paths: ['binomial_interval_*.py','test_binomial_interval_receipt.py','examples/binomial-interval/**','.github/workflows/binomial-interval-native.yml']
+  pull_request:
+    paths: ['binomial_interval_*.py','test_binomial_interval_receipt.py','examples/binomial-interval/**','.github/workflows/binomial-interval-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_binomial_interval_receipt
+      - run: python -m pip install statsmodels==0.15.0 numpy==2.3.5 scipy==1.17.0 pandas==2.2.3 patsy==1.0.2
+      - run: |
+          python -B binomial_interval_native.py actual.json > counts.txt
+          printf '0 88\n88 88\n' > expected.txt
+          cmp counts.txt expected.txt

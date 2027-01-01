@@ -98,3 +98,5 @@ an unverified producer output as ground truth.
 - [Finite range slice receipt](FINITE-RANGE-SLICE-RECEIPT.md): exact cardinality and slice identity for huge integer progressions, without enumerating samples.
 
 - [Progression overlap receipt](PROGRESSION-OVERLAP-RECEIPT.md): exact common cardinality and disjointness for finite integer partitions without enumerating rows.
+
+- [Exact one-sided binomial interval receipt](BINOMIAL-INTERVAL-RECEIPT.md): independently validate directional Clopper–Pearson bounds against an approved count and alternative.
