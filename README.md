@@ -96,3 +96,5 @@ an unverified producer output as ground truth.
 [Ring lattice swap monotonicity](LATTICE-TRACE-RECEIPT.md) · verify exact legal edge swaps and their independently measured distance change.
 
 - [Finite range slice receipt](FINITE-RANGE-SLICE-RECEIPT.md): exact cardinality and slice identity for huge integer progressions, without enumerating samples.
+
+- [Progression overlap receipt](PROGRESSION-OVERLAP-RECEIPT.md): exact common cardinality and disjointness for finite integer partitions without enumerating rows.

@@ -37,6 +37,10 @@
       "sha256": "541da3b19e5cd441c71799ae3321c8c4ee9dd3aef8e035be6a95442afdd94259"
     },
     {
+      "path": "examples/progression-overlap/plan.json",
+      "sha256": "0e4709a065de781012f5be95e58203dd41e5e9074a63d3c79e0951eb55d88268"
+    },
+    {
       "path": "examples/statistics-batch/plan.json",
       "sha256": "22952052ffc278c5f0fef4f18fd085e3fe2ff48947a7b793a4cb5f3323a67f11"
     },

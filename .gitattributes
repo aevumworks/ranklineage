@@ -62,3 +62,6 @@ examples/forecast-roster-predictions.csv -text
 
 /examples/finite-range-slice/*.json -text
 /finite-range-*-observed.json -text
+
+/examples/progression-overlap/*.json -text
+/progression-overlap-*-observed.json -text

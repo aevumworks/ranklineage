@@ -1,0 +1,31 @@
+name: Native exact progression overlap
+on:
+  push:
+    paths: ['progression_overlap_*.py','progression_partition.py','test_progression_partition.py','test_progression_overlap_receipt.py','progression-overlap-*-observed.json','PROGRESSION-OVERLAP-RECEIPT.md','examples/progression-overlap/**','.github/workflows/progression-overlap-native.yml']
+  pull_request:
+    paths: ['progression_overlap_*.py','progression_partition.py','test_progression_partition.py','test_progression_overlap_receipt.py','progression-overlap-*-observed.json','PROGRESSION-OVERLAP-RECEIPT.md','examples/progression-overlap/**','.github/workflows/progression-overlap-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.13.3'
+            capture: '1133'
+          - version: '1.14.0'
+            capture: '1140'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_progression_overlap_receipt test_progression_partition
+      - run: python -m pip install sympy==${{ matrix.version }}
+      - run: |
+          python -B progression_overlap_native.py > actual.json
+          cmp actual.json progression-overlap-${{ matrix.capture }}-observed.json
