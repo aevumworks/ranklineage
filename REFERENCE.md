@@ -152,6 +152,31 @@ python -B digits_class_probability_replay.py
 python -B -m unittest test_class_probability_receipt -v
 ```
 
+#### Repeated probability rows
+
+The shared table decoder now keeps bounded, per-comparison caches of
+exact Fraction tokens and validated complete probability rows (512
+entries each). Cached values are immutable; every returned row is still
+its own independent class-to-value dictionary. Class and row identity,
+exact row sum validation, and the public table and report contracts
+are unchanged. Unusual non-string inputs follow the original validator.
+
+In one local CPython 3.12 measurement, 10,000 invented rows per table
+with 64 classes, sparse repeated half/zero probabilities and reversed
+class/row order, complete report bytes matched. Additional traced
+Python allocation peak during comparison (inputs already allocated,
+not RSS) fell from 94,196,060 to 32,835,952 bytes (about 65% less),
+elapsed 30.57 to 2.28 seconds under allocation tracing (about 13.4×).
+This is not a claim about arbitrary diverse dense tables or inference
+time. To replay both repeated and diverse sparse controls against the
+trusted baseline source `512dc36071fe2fe38a0df932d3adf26cc6ab5b86`:
+
+```sh
+python -B benchmark_class_probability.py /path/to/baseline/class_probability_receipt.py
+```
+
+
+
 ## How to read the comparison
 
 - Hold the roster fixed to shared models, then run a 2×2 comparison of

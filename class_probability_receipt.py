@@ -1,13 +1,37 @@
 """Compare multiclass probability tables by explicit row and class identity."""
 import argparse
 from fractions import Fraction
+from functools import lru_cache
 import json
 from pathlib import Path
 
 from probability_brier_receipt import probability
 
 
+def _row_parser():
+    # Both caches are local to one comparison; values are immutable Fractions.
+    # Reuse exact repeated tokens and complete rows, never a row's mutable map.
+    token=lru_cache(maxsize=512)(probability)
+    @lru_cache(maxsize=512)
+    def cached(values):
+        parsed=tuple(token(x) for x in values)
+        if sum(parsed,Fraction(0))!=1:
+            raise ValueError("exact probability row sum must equal one")
+        return parsed
+    def parse(values):
+        if all(type(x) is str for x in values):
+            return cached(tuple(values))
+        # Keep the existing validation for unsupported or unusual inputs.
+        parsed=tuple(probability(x) for x in values)
+        if sum(parsed,Fraction(0))!=1:
+            raise ValueError("exact probability row sum must equal one")
+        return parsed
+    return parse
+
 def table(doc):
+    return _table(doc,_row_parser())
+
+def _table(doc,parse):
     if not isinstance(doc,dict) or set(doc)!={"classes","rows"}:
         raise ValueError("explicit classes and rows required")
     classes=doc["classes"]
@@ -25,15 +49,14 @@ def table(doc):
                 or row["id"] in keyed or not isinstance(row["probabilities"],list)
                 or len(row["probabilities"])!=len(classes)):
             raise ValueError("unique ID and exact declared column width required")
-        values=[probability(x) for x in row["probabilities"]]
-        if sum(values,Fraction(0))!=1:
-            raise ValueError("exact probability row sum must equal one")
+        values=parse(row["probabilities"])
         keyed[row["id"]]=dict(zip(classes,values))
     return classes,keyed
 
 
 def compare(approved,delivered):
-    ac,a=table(approved);bc,b=table(delivered)
+    parse=_row_parser()
+    ac,a=_table(approved,parse);bc,b=_table(delivered,parse)
     missing_classes=set(ac)-set(bc);extra_classes=set(bc)-set(ac)
     missing_rows=a.keys()-b.keys();extra_rows=b.keys()-a.keys()
     different=0;changed_cells=0

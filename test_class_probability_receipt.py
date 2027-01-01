@@ -65,6 +65,42 @@ class ClassProbabilityTests(unittest.TestCase):
             c=copy.deepcopy(b);mutate(c)
             with self.assertRaises(ValueError):compare(a,c)
 
+    def test_repeated_rows_preserve_independent_mappings_and_exact_types(self):
+        from class_probability_receipt import table
+        from fractions import Fraction
+        classes=["a","b","other"]
+        rows=[{"id":str(i),"probabilities":["0.25","1/4","0.5"]} for i in range(1024)]
+        doc={"classes":classes,"rows":rows}
+        _,mapped=table(doc)
+        self.assertEqual(mapped["0"],{"a":Fraction(1,4),"b":Fraction(1,4),"other":Fraction(1,2)})
+        mapped["0"]["a"]=Fraction(1)
+        self.assertEqual(mapped["1"]["a"],Fraction(1,4))
+        delivery={"classes":classes[::-1],"rows":[
+            {"id":row["id"],"probabilities":["1/2","0.25","1/4"]} for row in rows[::-1]]}
+        self.assertTrue(compare(doc,delivery)["matches"])
+        delivery["rows"][0]["probabilities"]=["0.25","1/2","0.25"]
+        result=compare(doc,delivery)
+        self.assertEqual((result["changed_shared_rows_count"],result["changed_shared_cells_count"]),(1,2))
+        delivery["rows"][-1]["probabilities"]=["1","1","0"]
+        with self.assertRaises(ValueError):compare(doc,delivery)
+        for bad in (False, [], {"bad":1}, "1/0"):
+            delivery["rows"][-1]["probabilities"]=["0","0",bad]
+            with self.assertRaises(ValueError):compare(doc,delivery)
+
+    def test_sparse_diverse_rows_and_missing_roster(self):
+        from fractions import Fraction
+        from class_probability_receipt import table
+        n=600
+        source={"classes":["x","y","z"],"rows":[{"id":str(i),"probabilities":[
+            f"{i}/{n}",f"{n-i}/{n}","0"]} for i in range(n)]}
+        classes,rows=table(source)
+        for i in range(n):
+            self.assertEqual(rows[str(i)],dict(zip(classes,[Fraction(i,n),Fraction(n-i,n),Fraction(0)])))
+        short={"classes":classes,"rows":source["rows"][:-1]}
+        r=compare(source,short)
+        self.assertFalse(r["matches"]);self.assertEqual(r["missing_rows_count"],1)
+        self.assertEqual(r["changed_shared_cells_count"],0)
+
     @unittest.skipUnless(importlib.util.find_spec("sklearn") and importlib.util.find_spec("numpy"),
                          "optional native sklearn replay")
     def test_native_digits_probability_columns(self):
