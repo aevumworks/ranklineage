@@ -21,6 +21,14 @@
       "sha256": "2944e0921c170b624033476a1014318ac7227ef3006f78fa4ee860268f563422"
     },
     {
+      "path": "examples/lattice-trace-demo/native.json",
+      "sha256": "e7ad2b60a04365fbbfe9ed00bf3d281454a6693a78f567058fb1b00a55c47ab1"
+    },
+    {
+      "path": "examples/lattice-trace-demo/plan.json",
+      "sha256": "df77463205a696f2dd55f08f1a77db6680fb84319647c98b4d9f0ae6045bb8af"
+    },
+    {
       "path": "examples/mask-truth.json",
       "sha256": "541da3b19e5cd441c71799ae3321c8c4ee9dd3aef8e035be6a95442afdd94259"
     },
@@ -47,6 +55,14 @@
     {
       "path": "lars-endpoint-191.json",
       "sha256": "ed1ab2ff62be4984c240729a2bef2f4e6dc4d0fa9dd7115161370a793934cf1b"
+    },
+    {
+      "path": "lattice-trace-361-observed.json",
+      "sha256": "637cd9a67f3c64462f27137f76e9ef34150624f8e7ebc33205f6bc5926783552"
+    },
+    {
+      "path": "lattice-trace-370-observed.json",
+      "sha256": "77811961016b7529ec98268638d65276c37d1d3304be67b11721540adf5004ae"
     },
     {
       "path": "observed-parameter-grid-180.json",
