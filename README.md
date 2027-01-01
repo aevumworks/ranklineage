@@ -14,6 +14,8 @@ approved input rosters, formulas and output evidence before accepting a score.
 
 [Public sunspots forecasting experiment](SUNSPOTS-AVAILABILITY-EXPERIMENT.md): 120 actual model fits and independently recomputed MAEs on identical test rosters.
 
+[Page roster receipt](PAGE-ROSTER-RECEIPT.md): verify complete ordered page identities despite correct declared totals; actual many-to-many ORM pagination controls.
+
 ## Try it offline
 
 Python 3.10+ is enough for the following examples. Download the

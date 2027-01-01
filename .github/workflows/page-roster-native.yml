@@ -1,0 +1,29 @@
+name: Native ORM page roster
+on:
+  push:
+    paths: ['page_roster*.py','test_page_roster_receipt.py','page-roster-observed.json','examples/page-roster/**','PAGE-ROSTER-RECEIPT.md','.github/workflows/page-roster-native.yml']
+  pull_request:
+    paths: ['page_roster*.py','test_page_roster_receipt.py','page-roster-observed.json','examples/page-roster/**','PAGE-ROSTER-RECEIPT.md','.github/workflows/page-roster-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        sqlalchemy: ['1.4.54','2.0.46']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_page_roster_receipt
+      - run: python -m pip install SQLAlchemy==${{ matrix.sqlalchemy }}
+      - run: |
+          python -B page_roster_native.py > actual.json
+          cmp actual.json page-roster-observed.json
+          python -B page_roster_native.py --trial > actual-trial.json
+          python -c 'import pathlib,json; r=json.load(open("actual-trial.json")); assert all(r[k]==json.loads(pathlib.Path("examples/page-roster",k+".json").read_text()) for k in ("plan","legacy","grouped"))'

@@ -1,0 +1,162 @@
+[
+  {
+    "delivered_rows": 30,
+    "descending": false,
+    "duplicate": 9,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 3,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 35,
+    "descending": false,
+    "duplicate": 11,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 7,
+    "missing": 9
+  },
+  {
+    "delivered_rows": 30,
+    "descending": false,
+    "duplicate": 9,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 10,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 20,
+    "descending": false,
+    "duplicate": 0,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 30,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 30,
+    "descending": true,
+    "duplicate": 8,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 3,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 35,
+    "descending": true,
+    "duplicate": 12,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 7,
+    "missing": 9
+  },
+  {
+    "delivered_rows": 30,
+    "descending": true,
+    "duplicate": 8,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 10,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 20,
+    "descending": true,
+    "duplicate": 0,
+    "field": "tag",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 30,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 30,
+    "descending": false,
+    "duplicate": 9,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 3,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 35,
+    "descending": false,
+    "duplicate": 11,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 7,
+    "missing": 9
+  },
+  {
+    "delivered_rows": 30,
+    "descending": false,
+    "duplicate": 9,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 10,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 20,
+    "descending": false,
+    "duplicate": 0,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 30,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 30,
+    "descending": true,
+    "duplicate": 8,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 3,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 35,
+    "descending": true,
+    "duplicate": 12,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 7,
+    "missing": 9
+  },
+  {
+    "delivered_rows": 30,
+    "descending": true,
+    "duplicate": 8,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 10,
+    "missing": 10
+  },
+  {
+    "delivered_rows": 20,
+    "descending": true,
+    "duplicate": 0,
+    "field": "author",
+    "grouped_match": true,
+    "legacy_match": false,
+    "limit": 30,
+    "missing": 10
+  }
+]

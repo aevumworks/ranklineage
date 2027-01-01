@@ -69,3 +69,5 @@ examples/forecast-roster-predictions.csv -text
 /examples/binomial-interval/*.json -text
 
 /linkwarden-queue-observed.json -text
+/page-roster-observed.json -text
+/examples/page-roster/*.json -text
