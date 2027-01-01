@@ -21,6 +21,10 @@
       "sha256": "2944e0921c170b624033476a1014318ac7227ef3006f78fa4ee860268f563422"
     },
     {
+      "path": "examples/finite-range-slice/plan.json",
+      "sha256": "65230f0fcb0d2906bc4a7a63111865ca4d1946473d58a11eedce7f04cd6a84b4"
+    },
+    {
       "path": "examples/lattice-trace-demo/native.json",
       "sha256": "e7ad2b60a04365fbbfe9ed00bf3d281454a6693a78f567058fb1b00a55c47ab1"
     },

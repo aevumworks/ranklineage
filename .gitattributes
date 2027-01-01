@@ -59,3 +59,6 @@ examples/forecast-roster-predictions.csv -text
 /examples/lattice-trace-demo/*.json -text
 
 /lattice-guard-*-observed.json -text
+
+/examples/finite-range-slice/*.json -text
+/finite-range-*-observed.json -text

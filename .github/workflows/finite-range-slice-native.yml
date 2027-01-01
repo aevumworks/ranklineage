@@ -1,0 +1,31 @@
+name: Native exact finite range slicing
+on:
+  push:
+    paths: ['finite_range_slice_*.py','test_finite_range_slice_receipt.py','finite-range-*-observed.json','FINITE-RANGE-SLICE-RECEIPT.md','examples/finite-range-slice/**','.github/workflows/finite-range-slice-native.yml']
+  pull_request:
+    paths: ['finite_range_slice_*.py','test_finite_range_slice_receipt.py','finite-range-*-observed.json','FINITE-RANGE-SLICE-RECEIPT.md','examples/finite-range-slice/**','.github/workflows/finite-range-slice-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.13.3'
+            capture: '1133'
+          - version: '1.14.0'
+            capture: '1140'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_finite_range_slice_receipt
+      - run: python -m pip install sympy==${{ matrix.version }}
+      - run: |
+          python -B finite_range_slice_native.py > actual.json
+          cmp actual.json finite-range-${{ matrix.capture }}-observed.json
