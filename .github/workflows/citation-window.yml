@@ -1,7 +1,7 @@
 name: Native citation window receipt
 on:
   push:
-    paths: ['citation_window*.py','test_citation_window_receipt.py','citation-*.json','CITATION-WINDOW-RECEIPT.md','.github/workflows/citation-window.yml']
+    paths: ['citation_window*.py','citation_horizon_batch*.py','test_citation_window_receipt.py','test_citation_horizon_batch.py','citation-*.json','CITATION-WINDOW-RECEIPT.md','.github/workflows/citation-window.yml']
   pull_request:
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_citation_window_receipt
+      - run: python -S -B -m unittest test_citation_window_receipt test_citation_horizon_batch
+      - run: python -S -B citation_horizon_batch_benchmark.py
       - run: python -m pip install networkx==${{ matrix.version }}
       - run: python -B citation_window_native.py > actual.json && cmp actual.json citation-${{ matrix.capture }}.json
