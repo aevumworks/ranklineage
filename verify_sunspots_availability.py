@@ -8,6 +8,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent/"temporal-sunspots"
 PLAN_PIN="0954e1dcf3a3dcc312aabd2002075c6a1777e81b266c245d232799bf1cc9c20b"
+DATA_PIN="f67889b1d9002cd5227f0e0ef54e35b419cdd85a31279adef6f73fb41e5c0a9b"
 TOL=Decimal("0.000002")
 
 
@@ -19,7 +20,7 @@ def require(ok,message):
 def verify(path):
     p=(ROOT/"plan.json").read_bytes();require(sha(p)==PLAN_PIN,"plan pin")
     plan=json.loads(p);data=(ROOT/"sunspots.csv").read_bytes()
-    require(sha(data)==plan["dataset_sha256"],"dataset pin")
+    require(sha(data)==plan["dataset_sha256"]==DATA_PIN,"dataset pin")
     values={int(row["YEAR"]):Decimal(row["SUNACTIVITY"]) for row in csv.DictReader(data.decode().splitlines())}
     result=json.loads(Path(path).read_text(),parse_float=Decimal)
     require(result["plan_sha256"]==PLAN_PIN and result["dataset_sha256"]==sha(data),"result identity")

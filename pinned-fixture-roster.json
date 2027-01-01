@@ -145,6 +145,14 @@
       "sha256": "79cc2f67aa4eee418baf983d6972dc25929be9dc39e0c61dab5fd940df1fdb75"
     },
     {
+      "path": "temporal-sunspots/plan.json",
+      "sha256": "0954e1dcf3a3dcc312aabd2002075c6a1777e81b266c245d232799bf1cc9c20b"
+    },
+    {
+      "path": "temporal-sunspots/sunspots.csv",
+      "sha256": "f67889b1d9002cd5227f0e0ef54e35b419cdd85a31279adef6f73fb41e5c0a9b"
+    },
+    {
       "path": "try-scale-moments-observed.json",
       "sha256": "8ae925dd0c22ec042cef8ba76d993a3406e5e575b1d336db53b63a1ac2060274"
     },
