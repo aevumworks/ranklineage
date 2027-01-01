@@ -1,0 +1,137 @@
+{
+  "networkx": "3.7",
+  "rows": [
+    {
+      "accepted": 8,
+      "guarded_delta_sha256": "adf5258ab6bae6b9adba00b736d3dd4e0762c344d93a2dea13f131d0da8e1193",
+      "guarded_final_distance": 158,
+      "initial_ring_distance": 162,
+      "native_final_distance": 172,
+      "native_swaps": 54,
+      "nodes": 20,
+      "rejected_lengthening": 3,
+      "rejected_stale": 43
+    },
+    {
+      "accepted": 16,
+      "guarded_delta_sha256": "38be973fa1b1b9d611d14fba088b26057ea30063ec4c7adc5ff7c5fe479874c8",
+      "guarded_final_distance": 158,
+      "initial_ring_distance": 190,
+      "native_final_distance": 174,
+      "native_swaps": 49,
+      "nodes": 20,
+      "rejected_lengthening": 2,
+      "rejected_stale": 31
+    },
+    {
+      "accepted": 13,
+      "guarded_delta_sha256": "dbb05bda56a4418abb54ff240d8ff899cab7fcd8704eb8a1b892634fa1312063",
+      "guarded_final_distance": 186,
+      "initial_ring_distance": 198,
+      "native_final_distance": 204,
+      "native_swaps": 92,
+      "nodes": 20,
+      "rejected_lengthening": 6,
+      "rejected_stale": 73
+    },
+    {
+      "accepted": 10,
+      "guarded_delta_sha256": "245a5dee33e3e3877e49b0ed55a4c057fb60209f36785237e37506f645d70cda",
+      "guarded_final_distance": 205,
+      "initial_ring_distance": 221,
+      "native_final_distance": 189,
+      "native_swaps": 90,
+      "nodes": 20,
+      "rejected_lengthening": 9,
+      "rejected_stale": 71
+    },
+    {
+      "accepted": 55,
+      "guarded_delta_sha256": "571616fa989c164942dcd2fa75460214c00786dbffaea4cfc80e7e0a20b4e0c1",
+      "guarded_final_distance": 363,
+      "initial_ring_distance": 461,
+      "native_final_distance": 349,
+      "native_swaps": 81,
+      "nodes": 40,
+      "rejected_lengthening": 1,
+      "rejected_stale": 25
+    },
+    {
+      "accepted": 59,
+      "guarded_delta_sha256": "d3b9232c14fe0cddc3f6b863ab0b39d34e4a292f2ccaa92eb3acfdd413a6aaea",
+      "guarded_final_distance": 433,
+      "initial_ring_distance": 581,
+      "native_final_distance": 375,
+      "native_swaps": 117,
+      "nodes": 40,
+      "rejected_lengthening": 4,
+      "rejected_stale": 54
+    },
+    {
+      "accepted": 43,
+      "guarded_delta_sha256": "64746cdb7dbdacf8e514ab6bf1a981e0ed78b067cbb0101b93aa9e9d1712a46e",
+      "guarded_final_distance": 569,
+      "initial_ring_distance": 711,
+      "native_final_distance": 419,
+      "native_swaps": 165,
+      "nodes": 40,
+      "rejected_lengthening": 8,
+      "rejected_stale": 114
+    },
+    {
+      "accepted": 47,
+      "guarded_delta_sha256": "6ef3a71f974bba9e74d1f415c71e937a5922fec33dcb5078b61a4235037ed0f2",
+      "guarded_final_distance": 539,
+      "initial_ring_distance": 685,
+      "native_final_distance": 435,
+      "native_swaps": 146,
+      "nodes": 40,
+      "rejected_lengthening": 4,
+      "rejected_stale": 95
+    },
+    {
+      "accepted": 51,
+      "guarded_delta_sha256": "53f8a7ee81f1023d2797c6544aa3e06049591ce595d8f8b287b9d834f7da8574",
+      "guarded_final_distance": 742,
+      "initial_ring_distance": 816,
+      "native_final_distance": 610,
+      "native_swaps": 118,
+      "nodes": 60,
+      "rejected_lengthening": 5,
+      "rejected_stale": 62
+    },
+    {
+      "accepted": 70,
+      "guarded_delta_sha256": "5598509c5d0a419e2f21722b8ec06a9fb8e5befa6f1e8993276e81ea55153f99",
+      "guarded_final_distance": 770,
+      "initial_ring_distance": 896,
+      "native_final_distance": 628,
+      "native_swaps": 143,
+      "nodes": 60,
+      "rejected_lengthening": 3,
+      "rejected_stale": 70
+    },
+    {
+      "accepted": 132,
+      "guarded_delta_sha256": "dd8cef87a561390158284bdef8416d263a4479fb6c71d1bf197363044679cf2b",
+      "guarded_final_distance": 1095,
+      "initial_ring_distance": 1457,
+      "native_final_distance": 799,
+      "native_swaps": 236,
+      "nodes": 60,
+      "rejected_lengthening": 5,
+      "rejected_stale": 99
+    },
+    {
+      "accepted": 79,
+      "guarded_delta_sha256": "d191a263a453dab2bc7f15fea0ae9fd4a5e5fce3be72d1207fa5806a22fe1fac",
+      "guarded_final_distance": 1120,
+      "initial_ring_distance": 1328,
+      "native_final_distance": 866,
+      "native_swaps": 272,
+      "nodes": 60,
+      "rejected_lengthening": 7,
+      "rejected_stale": 186
+    }
+  ]
+}

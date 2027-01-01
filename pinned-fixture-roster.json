@@ -57,6 +57,14 @@
       "sha256": "ed1ab2ff62be4984c240729a2bef2f4e6dc4d0fa9dd7115161370a793934cf1b"
     },
     {
+      "path": "lattice-guard-361-observed.json",
+      "sha256": "bf01b45ccfaaf2f62d256edbb4e955f06f98185471ae2d85d33b62745ad25720"
+    },
+    {
+      "path": "lattice-guard-370-observed.json",
+      "sha256": "d39d5a568410161f82fd65d8b2885f61a52c57cd4d9529d1067e405bfcc6fc00"
+    },
+    {
       "path": "lattice-trace-361-observed.json",
       "sha256": "637cd9a67f3c64462f27137f76e9ef34150624f8e7ebc33205f6bc5926783552"
     },

@@ -2,7 +2,7 @@
 import itertools,json
 from lattice_trace_receipt import review
 
-def run(capture=None):
+def run(capture=None,check=None):
     import networkx as nx
     import numpy as np
     class Traced(nx.Graph):
@@ -33,6 +33,7 @@ def run(capture=None):
         trace={'swaps':swaps,'final_edges':[[str(u),str(v)] for u,v in result.edges()]}
         receipt=review(plan,trace)
         if not receipt['final_edges_match'] or dict(g.degree)!=dict(result.degree):raise ValueError('native graph identity differs')
+        if check is not None:check(plan,trace,receipt)
         if capture is not None and not capture and receipt['lengthening_swaps']:
             capture.extend([plan,trace,receipt])
         rows.append({'n':n,'p':p,'seed':seed,'receipt':receipt})
