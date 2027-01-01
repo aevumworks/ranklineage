@@ -56,6 +56,7 @@ receipts. It does not execute the model runtime itself.
 
 | What you need to validate | Start here |
 |---|---|
+| Queue-selected links match, but user bookkeeping roster changes | [Queue owner receipt](QUEUE-OWNER-RECEIPT.md) |
 | Citation score changes when future citations are added | [Exact citation-window receipt](CITATION-WINDOW-RECEIPT.md) |
 | Binned extrema hide missing measurements | [Explicit missing-value policy](BIN-EXTREMA-RECEIPT.md) |
 | Passing test report omits explicit lifecycle steps | [Playwright step receipt](PLAYWRIGHT-STEP-RECEIPT.md) |

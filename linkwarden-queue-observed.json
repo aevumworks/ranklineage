@@ -1,0 +1,446 @@
+{
+  "source_sha256": "180bdce4fc800b05742108818a878da6fb770d30d871d2b791e2744979f612e3",
+  "cases": [
+    {
+      "name": "balanced-5",
+      "counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "maxLinks": 5,
+      "change": "none",
+      "original": {
+        "variant": "original",
+        "queries": 11,
+        "linkRows": 30,
+        "linkIds": [
+          1001,
+          2001,
+          3001,
+          4001,
+          5001
+        ],
+        "userIds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "selectedOwners": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "changed": false
+      },
+      "candidate": {
+        "variant": "candidate",
+        "queries": 6,
+        "linkRows": 5,
+        "linkIds": [
+          1001,
+          2001,
+          3001,
+          4001,
+          5001
+        ],
+        "userIds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "selectedOwners": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "changed": false
+      }
+    },
+    {
+      "name": "balanced-25",
+      "counts": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "maxLinks": 25,
+      "change": "none",
+      "original": {
+        "variant": "original",
+        "queries": 51,
+        "linkRows": 650,
+        "linkIds": [
+          1001,
+          2001,
+          3001,
+          4001,
+          5001,
+          6001,
+          7001,
+          8001,
+          9001,
+          10001,
+          11001,
+          12001,
+          13001,
+          14001,
+          15001,
+          16001,
+          17001,
+          18001,
+          19001,
+          20001,
+          21001,
+          22001,
+          23001,
+          24001,
+          25001
+        ],
+        "userIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "selectedOwners": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "changed": false
+      },
+      "candidate": {
+        "variant": "candidate",
+        "queries": 26,
+        "linkRows": 25,
+        "linkIds": [
+          1001,
+          2001,
+          3001,
+          4001,
+          5001,
+          6001,
+          7001,
+          8001,
+          9001,
+          10001,
+          11001,
+          12001,
+          13001,
+          14001,
+          15001,
+          16001,
+          17001,
+          18001,
+          19001,
+          20001,
+          21001,
+          22001,
+          23001,
+          24001,
+          25001
+        ],
+        "userIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "selectedOwners": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "changed": false
+      }
+    },
+    {
+      "name": "uneven",
+      "counts": [
+        1,
+        7,
+        2
+      ],
+      "maxLinks": 8,
+      "change": "none",
+      "original": {
+        "variant": "original",
+        "queries": 12,
+        "linkRows": 18,
+        "linkIds": [
+          1001,
+          2001,
+          2002,
+          3001,
+          3002,
+          2003,
+          2004,
+          2005
+        ],
+        "userIds": [
+          1,
+          2,
+          3
+        ],
+        "selectedOwners": [
+          1,
+          2,
+          3
+        ],
+        "changed": false
+      },
+      "candidate": {
+        "variant": "candidate",
+        "queries": 9,
+        "linkRows": 8,
+        "linkIds": [
+          1001,
+          2001,
+          2002,
+          3001,
+          3002,
+          2003,
+          2004,
+          2005
+        ],
+        "userIds": [
+          1,
+          2,
+          3
+        ],
+        "selectedOwners": [
+          1,
+          2,
+          3
+        ],
+        "changed": false
+      }
+    },
+    {
+      "name": "remove-after-list",
+      "counts": [
+        3,
+        6,
+        2
+      ],
+      "maxLinks": 5,
+      "change": "after-user-list",
+      "original": {
+        "variant": "original",
+        "queries": 12,
+        "linkRows": 12,
+        "linkIds": [
+          2001,
+          3001,
+          2002,
+          3002,
+          2003
+        ],
+        "userIds": [
+          2,
+          3
+        ],
+        "selectedOwners": [
+          2,
+          3
+        ],
+        "changed": true
+      },
+      "candidate": {
+        "variant": "candidate",
+        "queries": 9,
+        "linkRows": 5,
+        "linkIds": [
+          2001,
+          3001,
+          2002,
+          3002,
+          2003
+        ],
+        "userIds": [
+          1,
+          2,
+          3
+        ],
+        "selectedOwners": [
+          2,
+          3
+        ],
+        "changed": true
+      }
+    },
+    {
+      "name": "remove-before-pick",
+      "counts": [
+        3,
+        6,
+        2
+      ],
+      "maxLinks": 5,
+      "change": "before-first-pick",
+      "original": {
+        "variant": "original",
+        "queries": 12,
+        "linkRows": 15,
+        "linkIds": [
+          2001,
+          3001,
+          2002,
+          3002,
+          2003
+        ],
+        "userIds": [
+          1,
+          2,
+          3
+        ],
+        "selectedOwners": [
+          2,
+          3
+        ],
+        "changed": true
+      },
+      "candidate": {
+        "variant": "candidate",
+        "queries": 9,
+        "linkRows": 5,
+        "linkIds": [
+          2001,
+          3001,
+          2002,
+          3002,
+          2003
+        ],
+        "userIds": [
+          1,
+          2,
+          3
+        ],
+        "selectedOwners": [
+          2,
+          3
+        ],
+        "changed": true
+      }
+    }
+  ]
+}

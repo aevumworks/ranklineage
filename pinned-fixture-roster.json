@@ -85,6 +85,10 @@
       "sha256": "77811961016b7529ec98268638d65276c37d1d3304be67b11721540adf5004ae"
     },
     {
+      "path": "linkwarden-queue-observed.json",
+      "sha256": "07c82490f184ab4cbf322f9690e111324fc27279faf89433615c332bfb9c70a3"
+    },
+    {
       "path": "observed-parameter-grid-180.json",
       "sha256": "100a6e1c05d0bee780a20705dca7484bd017f4f5cb8cd2ee3c11ed5c0b85dcaa"
     },

@@ -1,0 +1,27 @@
+name: Native mock queue owner selection
+on:
+  push:
+    paths: ['linkwarden_queue_replay.mjs','linkwarden-queue-observed.json','queue_owner_receipt.py','test_queue_owner_receipt.py','QUEUE-OWNER-RECEIPT.md','.github/workflows/linkwarden-queue.yml']
+  pull_request:
+    paths: ['linkwarden_queue_replay.mjs','linkwarden-queue-observed.json','queue_owner_receipt.py','test_queue_owner_receipt.py','QUEUE-OWNER-RECEIPT.md','.github/workflows/linkwarden-queue.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_queue_owner_receipt
+      - run: |
+          curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/linkwarden/linkwarden/3299696aadd67a1c17f7a1ae07690e3d75bfe540/apps/worker/lib/getLinkBatchFairly.ts -o source.ts
+          node linkwarden_queue_replay.mjs source.ts > observed.json
+          cmp observed.json linkwarden-queue-observed.json
