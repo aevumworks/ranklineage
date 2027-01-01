@@ -8,6 +8,8 @@ approved input rosters, formulas and output evidence before accepting a score.
 
 [![Offline receipts](https://github.com/aevumworks/ranklineage/actions/workflows/offline.yml/badge.svg)](https://github.com/aevumworks/ranklineage/actions/workflows/offline.yml)
 
+[Repeated resampling-block receipt](RESAMPLE-BLOCK-RECEIPT.md): distinguish actual distinct worker evidence from copied bootstrap draws.
+
 ## Try it offline
 
 Python 3.10+ is enough for the following examples. Download the

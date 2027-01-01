@@ -1,0 +1,1050 @@
+{
+  "numpy": "2.3.5",
+  "dataset_size": 80,
+  "workers": 4,
+  "draws_per_worker": 512,
+  "records": [
+    {
+      "seed": 0,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 341847476,
+      "digests": [
+        "2e63faf5830d1cd23b2f3e9400e48b5c892b91455e5cd0f907642e967dea40ce",
+        "2e63faf5830d1cd23b2f3e9400e48b5c892b91455e5cd0f907642e967dea40ce",
+        "2e63faf5830d1cd23b2f3e9400e48b5c892b91455e5cd0f907642e967dea40ce",
+        "2e63faf5830d1cd23b2f3e9400e48b5c892b91455e5cd0f907642e967dea40ce"
+      ]
+    },
+    {
+      "seed": 0,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343039561,
+      "digests": [
+        "385961e46904f6a26d9467b18158c1842b5d120da1de4ea07270ed8c5ebda0e4",
+        "ae0f73c187cfe263d1aa0772495b93b87c6183ec01f40b40eaec338acf5afb2f",
+        "a2acb6e4f79ca0f1095dd334e3e2443b2fcccbf868ec3d39e500a4b6cbc5c39a",
+        "36d2f2487b4a482167a88ec8fdcb535630fe44ca4ce067a40eee71909d1bf22c"
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 341487724,
+      "digests": [
+        "f6a8504d3601f98e85734fcbdb1b4838100d5009d37d831ea32beacbbf8e9558",
+        "f6a8504d3601f98e85734fcbdb1b4838100d5009d37d831ea32beacbbf8e9558",
+        "f6a8504d3601f98e85734fcbdb1b4838100d5009d37d831ea32beacbbf8e9558",
+        "f6a8504d3601f98e85734fcbdb1b4838100d5009d37d831ea32beacbbf8e9558"
+      ]
+    },
+    {
+      "seed": 1,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342463750,
+      "digests": [
+        "af2c6c9d6e45651adaf89cef753fd513a21d1e9a2c5791a179c53922c9f3cc0e",
+        "8534f6662d79942aa73854b0eaa77a0e6bd0ca92deaedff20d5eba5d3dac68f2",
+        "4b1eafb1432b405309e1e5ea575360510b7c4807325694f28ff785935e08894c",
+        "f71df20ae39ce9a810527d7b81c1d3a757616a84219c9f8b7aec19fada6371d7"
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343528944,
+      "digests": [
+        "a197c3166e1bbcc7173734088cc7f9b2452f18cd7050cc8ee721f516b78dfae9",
+        "a197c3166e1bbcc7173734088cc7f9b2452f18cd7050cc8ee721f516b78dfae9",
+        "a197c3166e1bbcc7173734088cc7f9b2452f18cd7050cc8ee721f516b78dfae9",
+        "a197c3166e1bbcc7173734088cc7f9b2452f18cd7050cc8ee721f516b78dfae9"
+      ]
+    },
+    {
+      "seed": 2,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342422044,
+      "digests": [
+        "4d8946a421faebf56b48783398e18469ebe0be23ea4507dfe4dececea44cb4d3",
+        "6ae0987e9ccd03b882379621d352ad3e058651da22248850521fb1946d4ad85f",
+        "10a895a3340e6d427bb64e2136ff247af922ba67943643ac29a496d93d62bf13",
+        "6c5ae4dc7c070fe66874aea2828f295b3a2e24c94deb852dfe2b7a046cd33655"
+      ]
+    },
+    {
+      "seed": 3,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342158476,
+      "digests": [
+        "6588665a4ee9a947507c0879761917660e55398d3dc5725e51f278086ba9f0ee",
+        "6588665a4ee9a947507c0879761917660e55398d3dc5725e51f278086ba9f0ee",
+        "6588665a4ee9a947507c0879761917660e55398d3dc5725e51f278086ba9f0ee",
+        "6588665a4ee9a947507c0879761917660e55398d3dc5725e51f278086ba9f0ee"
+      ]
+    },
+    {
+      "seed": 3,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343813684,
+      "digests": [
+        "225bfe284b6882b0f60b146f9d6a69e8e5d769fe84cc0492c83260e60a4651e5",
+        "7f03da81350f7becd27f645adc0f4495bdf86eb22ff0cc02605c55d67b9d50af",
+        "e95bc62c0aa05b8146d8706c3c9cf20e973303a9bbdbf68ce2eb1f7ee980270a",
+        "b92b9afdff8c6c52edb3ba38be5f11d29a31a299a58bcff10dde61080aea5489"
+      ]
+    },
+    {
+      "seed": 4,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342371832,
+      "digests": [
+        "e5c973f695ad4628b8ce0a4a28141441c676951fd90422609d23ea8069fd8f71",
+        "e5c973f695ad4628b8ce0a4a28141441c676951fd90422609d23ea8069fd8f71",
+        "e5c973f695ad4628b8ce0a4a28141441c676951fd90422609d23ea8069fd8f71",
+        "e5c973f695ad4628b8ce0a4a28141441c676951fd90422609d23ea8069fd8f71"
+      ]
+    },
+    {
+      "seed": 4,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343146492,
+      "digests": [
+        "b28f420bbf5b9db6c0645108484ab69d9aa1f09bd207f08020bfd45c5b904e73",
+        "6486be0a525895031058dce7a12b7a2e7762ed0b851a4941581e5db5d7ed94b8",
+        "ff38b4af09dc2524553e17be6ec05f5b8431aef388ba3e301eef34fa62e4d79f",
+        "d79384d91590c138369965ff786e9977a02851da1ae6e9f995d0d259fe8ea681"
+      ]
+    },
+    {
+      "seed": 5,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 344356460,
+      "digests": [
+        "19bfca1ebe1889c578087d01123cec0c7bc91f6c284efdc52bc1a63d2eb68de4",
+        "19bfca1ebe1889c578087d01123cec0c7bc91f6c284efdc52bc1a63d2eb68de4",
+        "19bfca1ebe1889c578087d01123cec0c7bc91f6c284efdc52bc1a63d2eb68de4",
+        "19bfca1ebe1889c578087d01123cec0c7bc91f6c284efdc52bc1a63d2eb68de4"
+      ]
+    },
+    {
+      "seed": 5,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342978988,
+      "digests": [
+        "335e2595f4dae25fd5456bfba3f82400dbe9af7ceee8ca35c7077e2ce127544a",
+        "047609714d6191d7a8305987d64e06fb903509c5ce3a7b569d4df205c8b791ec",
+        "218c47c17312d64bb4f5224dbb7f83d40d8be378c446a4132926ec301c68cbb1",
+        "85c4bf63cedfea92c88f2b9d1acebc541bb8d2a1d73927f69caa59d91a6aeb15"
+      ]
+    },
+    {
+      "seed": 6,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342290244,
+      "digests": [
+        "7e625f676d8ab745cd5caf1c5842c225dc0a733973ca6e0790c10523a5a36813",
+        "7e625f676d8ab745cd5caf1c5842c225dc0a733973ca6e0790c10523a5a36813",
+        "7e625f676d8ab745cd5caf1c5842c225dc0a733973ca6e0790c10523a5a36813",
+        "7e625f676d8ab745cd5caf1c5842c225dc0a733973ca6e0790c10523a5a36813"
+      ]
+    },
+    {
+      "seed": 6,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 344927751,
+      "digests": [
+        "0ab69be8c06a357165e35665d4a9b35a0ef1bfc669529862b32ff0360859af52",
+        "df6e2764a59420f58753b2d91aa5427ed1e05a633f1ff24d3c7c7602ad683d1d",
+        "75fc3cdc3407045809100c36748b926fc1cb3241bf9de43317c9d7c312d38b77",
+        "e9f25184fb92a79bf1d53f813909af8349244cf434df814aa8270a52e1fb14a9"
+      ]
+    },
+    {
+      "seed": 7,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 344258320,
+      "digests": [
+        "64e26ae3d5ee66a5a7907513c3c2afdaac0f1b437fed23c8cb691b24d27bb324",
+        "64e26ae3d5ee66a5a7907513c3c2afdaac0f1b437fed23c8cb691b24d27bb324",
+        "64e26ae3d5ee66a5a7907513c3c2afdaac0f1b437fed23c8cb691b24d27bb324",
+        "64e26ae3d5ee66a5a7907513c3c2afdaac0f1b437fed23c8cb691b24d27bb324"
+      ]
+    },
+    {
+      "seed": 7,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343974728,
+      "digests": [
+        "11fb7cc169cbfd5167b600ee8b71c1aef23f4e7076cbf90832e382d2c3c8d8bd",
+        "c940bbe54893dd76d078216f0602e4baa5d5e01509eced5079f3dbf3fbcf7035",
+        "0951bd834b35363c5876be367eefd63e9c262493d761659910f4d0eb39865aa9",
+        "ebcbfc10e684e0a3f44c4af36b599636978092fda7b1724f802ce47ddc490d1f"
+      ]
+    },
+    {
+      "seed": 8,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343274580,
+      "digests": [
+        "5a982e23cf3961d96b51cce902ca44ad563b8de4bd823f087657c33df655e7a3",
+        "5a982e23cf3961d96b51cce902ca44ad563b8de4bd823f087657c33df655e7a3",
+        "5a982e23cf3961d96b51cce902ca44ad563b8de4bd823f087657c33df655e7a3",
+        "5a982e23cf3961d96b51cce902ca44ad563b8de4bd823f087657c33df655e7a3"
+      ]
+    },
+    {
+      "seed": 8,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 341926461,
+      "digests": [
+        "3eb18795bd5afd89a566746ed7d963331aac056454f145003cfc3e0326c807a3",
+        "afd077ab243d8bcf03d7a0b77eec901fc0abbd188591a149aa3f972148f6902b",
+        "dfd1bd4404f69832d3779c813123d7063d310c227b21adbc4ceadc46381a87b6",
+        "757d142a86181699ad56756fb17026990ca0be3f083432826ebb9e0ab68bdf51"
+      ]
+    },
+    {
+      "seed": 9,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 341327676,
+      "digests": [
+        "280dd387c3429551b0787ee9863f004e37db0630f30923bba194db6fd05005b4",
+        "280dd387c3429551b0787ee9863f004e37db0630f30923bba194db6fd05005b4",
+        "280dd387c3429551b0787ee9863f004e37db0630f30923bba194db6fd05005b4",
+        "280dd387c3429551b0787ee9863f004e37db0630f30923bba194db6fd05005b4"
+      ]
+    },
+    {
+      "seed": 9,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343488436,
+      "digests": [
+        "01c54d1ae01f3799e75c65c5a9dbf1eaf803fb4025131fb4c30d615e42d5e508",
+        "30d93bf0530f582a125e1c0c1306994a79a5d9be306493a822b75c8cd97d0c90",
+        "8b309fc8d5666a82a2cd9506af7ef7fbb69514045dba0eb67f3d5449a2bb394d",
+        "2d817aaf4513f2c2cecef0a36248fa50a0bc13710492c418d5b96139e88a9d78"
+      ]
+    },
+    {
+      "seed": 10,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342053080,
+      "digests": [
+        "37543caa4ad92d52da338355314247e996463ff026e2ba8c5bae3b7f77892612",
+        "37543caa4ad92d52da338355314247e996463ff026e2ba8c5bae3b7f77892612",
+        "37543caa4ad92d52da338355314247e996463ff026e2ba8c5bae3b7f77892612",
+        "37543caa4ad92d52da338355314247e996463ff026e2ba8c5bae3b7f77892612"
+      ]
+    },
+    {
+      "seed": 10,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343679939,
+      "digests": [
+        "6d7456fd37e9ba3efd2ebc6cd0de1d1c56738608123ab5d5bcb4ea9262225485",
+        "2041f4a03a5db5ac0233ba80484849b0da24e6b11f0b581820a636334bb0f476",
+        "3c3506d02c09808b9063c755755f31de68cb08cc23298084ecd1face87a700f2",
+        "3fd228384d84bf8bd54f7960fa488677a39da66b7eae1dd7a7d590e892c74bbc"
+      ]
+    },
+    {
+      "seed": 11,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 344565140,
+      "digests": [
+        "eafd6fd71ace28727c73dd17aac48b6d31ea7d93af72b09c4ada0aaf7d451797",
+        "eafd6fd71ace28727c73dd17aac48b6d31ea7d93af72b09c4ada0aaf7d451797",
+        "eafd6fd71ace28727c73dd17aac48b6d31ea7d93af72b09c4ada0aaf7d451797",
+        "eafd6fd71ace28727c73dd17aac48b6d31ea7d93af72b09c4ada0aaf7d451797"
+      ]
+    },
+    {
+      "seed": 11,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342520933,
+      "digests": [
+        "9f03050559829a37dbcc303d95cc7fe5df3da2fd90f91f2e91775cb930ec46b8",
+        "39f2f316f6f4d1d2225654c5a61615cb04be5bc73efe15dc18283bcc9a87401b",
+        "00e8bc669d1dc60a3ba2db3c247bfd40a7e04f1ad68a4e37e3d8b734f37f45fb",
+        "4eec35f30057debf620af2ec948dcaedbb8bf6d1dfb4c89b6955bd5f89622609"
+      ]
+    },
+    {
+      "seed": 12,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 341759128,
+      "digests": [
+        "6156d900a4f426bfcc2b114f5209e1ae02ff2faa5e434c5fdf20fe53fe8a2747",
+        "6156d900a4f426bfcc2b114f5209e1ae02ff2faa5e434c5fdf20fe53fe8a2747",
+        "6156d900a4f426bfcc2b114f5209e1ae02ff2faa5e434c5fdf20fe53fe8a2747",
+        "6156d900a4f426bfcc2b114f5209e1ae02ff2faa5e434c5fdf20fe53fe8a2747"
+      ]
+    },
+    {
+      "seed": 12,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342829838,
+      "digests": [
+        "192b0e1fbeb9712c580f82d5ca5fa74af53e3db92cee2dc481dd6fe8958633e1",
+        "64265c2e9ad86d1a05802b36cbcf48a8028c217785ede141a87a733588e2e3f0",
+        "8c7b82865ce696cdc0d5e7d7da1d1aa2a7c22cd391929acffc5ba892e7c4bd89",
+        "acbfef57b1cf448a30aee557cc02e3545236b925421d0dc95b40eedf65c6e911"
+      ]
+    },
+    {
+      "seed": 13,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342265188,
+      "digests": [
+        "8ab472fd583bce55eb02410cc0b8facaa077dd6740117f882e30961611b332bc",
+        "8ab472fd583bce55eb02410cc0b8facaa077dd6740117f882e30961611b332bc",
+        "8ab472fd583bce55eb02410cc0b8facaa077dd6740117f882e30961611b332bc",
+        "8ab472fd583bce55eb02410cc0b8facaa077dd6740117f882e30961611b332bc"
+      ]
+    },
+    {
+      "seed": 13,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342750370,
+      "digests": [
+        "caa30214ed9df0dbed45782fd0f35e4d626f8b28946c1d44e04200f4b6c9eea3",
+        "1b6efb1fd982b140328e20940e4e43e42c656db51269f20725ab1a786b249cd1",
+        "a6f6c6f13319268b0adb501f636e361c56a31925e6723070b9a0163afe0cf4a0",
+        "bd015f89d6962a22c4d8b4d13f9ff028bc7a560974d834e45910a07421fdba4a"
+      ]
+    },
+    {
+      "seed": 14,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343288080,
+      "digests": [
+        "50e7c06caacfd90a4ad5fd526e6b9decb70d2ba2271555c7d7dbec31241d74be",
+        "50e7c06caacfd90a4ad5fd526e6b9decb70d2ba2271555c7d7dbec31241d74be",
+        "50e7c06caacfd90a4ad5fd526e6b9decb70d2ba2271555c7d7dbec31241d74be",
+        "50e7c06caacfd90a4ad5fd526e6b9decb70d2ba2271555c7d7dbec31241d74be"
+      ]
+    },
+    {
+      "seed": 14,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343383657,
+      "digests": [
+        "f5ba55d8fa11d16468dac90b80c3927d6461b52d53eee0f98194b4700eaebc40",
+        "503c126ee9b03e4b29347763032b2a2b0b24f21c39e9673b1ca642f081fb4511",
+        "68d0b952bc0b7c466eb46e0e242171ed64fc8ae71c62ce320b30f05df3c41012",
+        "ea2ab95d91b38381363649c4702ab1a587c38c84ef421aa6479b1bfbfc95dfc7"
+      ]
+    },
+    {
+      "seed": 15,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 346436864,
+      "digests": [
+        "cb134677bc8b2c04a04b22c7d95c11202ba4b7414585073b42fec4717a9272ee",
+        "cb134677bc8b2c04a04b22c7d95c11202ba4b7414585073b42fec4717a9272ee",
+        "cb134677bc8b2c04a04b22c7d95c11202ba4b7414585073b42fec4717a9272ee",
+        "cb134677bc8b2c04a04b22c7d95c11202ba4b7414585073b42fec4717a9272ee"
+      ]
+    },
+    {
+      "seed": 15,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343430586,
+      "digests": [
+        "f7c9884452e6051c25c1bcaa7eb10af87c1e07c7a5d4d46b3236c845d40ee347",
+        "2934654e50d9ce787218c22e9cc8f4f7bed514de3e8d8c4d27a80d42d8f9deb7",
+        "865eeff07c3e250e4aa722f380b855bb697b600292258bafe355df016dc3c3d8",
+        "10901db10db9d8c4293bb12262a150e0d9d30306a6d5fa21176dad49ef7a99b3"
+      ]
+    },
+    {
+      "seed": 16,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 345259952,
+      "digests": [
+        "121df57974b37c1b6669b8ced4971d1e6e8d900ffd75c7e400610b3a3d3b360e",
+        "121df57974b37c1b6669b8ced4971d1e6e8d900ffd75c7e400610b3a3d3b360e",
+        "121df57974b37c1b6669b8ced4971d1e6e8d900ffd75c7e400610b3a3d3b360e",
+        "121df57974b37c1b6669b8ced4971d1e6e8d900ffd75c7e400610b3a3d3b360e"
+      ]
+    },
+    {
+      "seed": 16,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342658543,
+      "digests": [
+        "67856135432d8058d0e4445e750fc612921d88aa30d90b70b1a6304b43f4ec80",
+        "96632dc930fef6c49f79c249f385b1a90878212076e9c94f37b62291f7469f9f",
+        "52f4b4497e6acea32a8765b88efb430829609089facec365e74f3086bd667815",
+        "7e2f6666680aae01ba013b096acc7da1a53f7b582c0de778f2b8101c0a395049"
+      ]
+    },
+    {
+      "seed": 17,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 341625976,
+      "digests": [
+        "48ac63139a52f516e0e43ae7c147e1a6c13bc49a3a0b577940b0decc55959664",
+        "48ac63139a52f516e0e43ae7c147e1a6c13bc49a3a0b577940b0decc55959664",
+        "48ac63139a52f516e0e43ae7c147e1a6c13bc49a3a0b577940b0decc55959664",
+        "48ac63139a52f516e0e43ae7c147e1a6c13bc49a3a0b577940b0decc55959664"
+      ]
+    },
+    {
+      "seed": 17,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342110321,
+      "digests": [
+        "996034ba40c210d6c371ee0b7f35d970c310a83b71eb79b02220a5a275845764",
+        "2c826beba3e78558d6363e1558e38496e14ed81c8031f66d326135163afd1c49",
+        "1260bad0538c5ed819b1fd62e5f03b528a2d5754b8e924a8e3c8d29f92994650",
+        "38beb1bcbfe146edcee2582d490ab67c542ec58d9526b713af186a6064f86866"
+      ]
+    },
+    {
+      "seed": 18,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343094928,
+      "digests": [
+        "e4a04710a0349b2b82608105b3899bde1d459eb2cf096e23d18b2b31c3e3a1d7",
+        "e4a04710a0349b2b82608105b3899bde1d459eb2cf096e23d18b2b31c3e3a1d7",
+        "e4a04710a0349b2b82608105b3899bde1d459eb2cf096e23d18b2b31c3e3a1d7",
+        "e4a04710a0349b2b82608105b3899bde1d459eb2cf096e23d18b2b31c3e3a1d7"
+      ]
+    },
+    {
+      "seed": 18,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342792307,
+      "digests": [
+        "5a343bbcf05480d5ab3f81aa45342bddfd236615a8a249de0d77f08c8e07e375",
+        "6d63df015264b9093c2f5bb449832dd5747bca62455f025ba88291c8406e8633",
+        "5b23a08e0b6d622cdb8d701d2dd4e00cda29e5b7897727277ef1553a0a46e6a9",
+        "cf8a172d61cdffecef03ff31bf546e9fc89d2ac39b3126a44e55c0480f5a423d"
+      ]
+    },
+    {
+      "seed": 19,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342761268,
+      "digests": [
+        "6d76df5ef0445463fa771e824455ba0614459e1368b3ba729b9744c1369c9955",
+        "6d76df5ef0445463fa771e824455ba0614459e1368b3ba729b9744c1369c9955",
+        "6d76df5ef0445463fa771e824455ba0614459e1368b3ba729b9744c1369c9955",
+        "6d76df5ef0445463fa771e824455ba0614459e1368b3ba729b9744c1369c9955"
+      ]
+    },
+    {
+      "seed": 19,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 344177833,
+      "digests": [
+        "8884acfe4a01b17f3e23e14e06067c12048a83d5a46f1e75c281c9c310cf9c22",
+        "296bb7ad1daaf8d6f13dbbc2408c4e3c1ea29b0091bad5eff3feb53ecc135cab",
+        "676946be8f5a88cd33580dff143bfd387789ce67a53beaed710854d7dc1e5d60",
+        "1daa1edfe4bb9cc32e4794e3d58f71ab6cd66370d28ef57ca0a98af1215675dd"
+      ]
+    },
+    {
+      "seed": 20,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343379320,
+      "digests": [
+        "45b7c00142728915b1d559141eb5a030447f9a0398a515eecfedebf849a8e6e5",
+        "45b7c00142728915b1d559141eb5a030447f9a0398a515eecfedebf849a8e6e5",
+        "45b7c00142728915b1d559141eb5a030447f9a0398a515eecfedebf849a8e6e5",
+        "45b7c00142728915b1d559141eb5a030447f9a0398a515eecfedebf849a8e6e5"
+      ]
+    },
+    {
+      "seed": 20,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342757821,
+      "digests": [
+        "b5809caa146acb13e7bb7ac6129a992a375dff47dcccb008f2ff4d05d3173389",
+        "d344a8b457a35af1c218008ae278228276a856c0c88ca56c1c7adc469183ba1b",
+        "d13ee72b5a17fc144490f807fe5d1207b72b544aee4e7925e9e93ac507f6c709",
+        "6079d64cc98c918c92b42b08b83cb390b4022addcc3556c30427a9bc2f61a998"
+      ]
+    },
+    {
+      "seed": 21,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 345205464,
+      "digests": [
+        "a01f1575b1d52b08748773b867026236d1491cd94cc4632d8b21ea47cbbe826a",
+        "a01f1575b1d52b08748773b867026236d1491cd94cc4632d8b21ea47cbbe826a",
+        "a01f1575b1d52b08748773b867026236d1491cd94cc4632d8b21ea47cbbe826a",
+        "a01f1575b1d52b08748773b867026236d1491cd94cc4632d8b21ea47cbbe826a"
+      ]
+    },
+    {
+      "seed": 21,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342840244,
+      "digests": [
+        "76d63a37667bee5a160039aacf6b3320e311b1b41bc4b02cd7c4f012423489f3",
+        "e123406e13c0fb5ca8c2931e7c3bc0c2e61b04d52effad167ec007888faab0a5",
+        "99160c3eddf09604bb634ae4fe2fb1d4d80bb9401a4e96a8c9dc38040f9c5bd9",
+        "b47d416ba25b5ef0d9a63dc560c882051a8a70306cd63586852612f7d402a1ec"
+      ]
+    },
+    {
+      "seed": 22,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 344451556,
+      "digests": [
+        "2b51b0f86084fe435e40fedcc90f1fd1c390478e11590bcabad3bf4bdd534407",
+        "2b51b0f86084fe435e40fedcc90f1fd1c390478e11590bcabad3bf4bdd534407",
+        "2b51b0f86084fe435e40fedcc90f1fd1c390478e11590bcabad3bf4bdd534407",
+        "2b51b0f86084fe435e40fedcc90f1fd1c390478e11590bcabad3bf4bdd534407"
+      ]
+    },
+    {
+      "seed": 22,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 341583522,
+      "digests": [
+        "fc6ea31bb67b10fc9e72e71f5fc66aa0dfb4f90a2c9a2dfb2af7763edb589e6a",
+        "0491aa9720bb7818fe37b93bb527b667e58362ea704669b4f028965678d78393",
+        "d0d3b5e2154cf4c205c4602996cb3a693dff886d7915e78f7ea788494abea5a9",
+        "b81c1e02724a04e4a15f3a9f9fa0a9bdb71dec61a00f7d3d92f320834cf4dfc7"
+      ]
+    },
+    {
+      "seed": 23,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 341608724,
+      "digests": [
+        "6bb9c86a6df8c10b4aaed6c6f79919772fced662cc52ea9e1fa8098125ec81f1",
+        "6bb9c86a6df8c10b4aaed6c6f79919772fced662cc52ea9e1fa8098125ec81f1",
+        "6bb9c86a6df8c10b4aaed6c6f79919772fced662cc52ea9e1fa8098125ec81f1",
+        "6bb9c86a6df8c10b4aaed6c6f79919772fced662cc52ea9e1fa8098125ec81f1"
+      ]
+    },
+    {
+      "seed": 23,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 341006272,
+      "digests": [
+        "40e5a177edca0b44cdb98e2b7dfb216751918a53b9c49eeb4df3dcfb5b747408",
+        "ce7b191112c86afdecef3e2fa4fa0a9774adb4964b23110d456fb04d7c7c92c7",
+        "d65c80498c0829b453635cf2dffe052aa67224d9e8b59a10f3f66046271b7c0a",
+        "c721c11ef98ce68d92405ca16833cb6011c5786313267d37dec0eead82d412d3"
+      ]
+    },
+    {
+      "seed": 24,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 344664968,
+      "digests": [
+        "099dff9e9189126427b1841bdef7f3640cddaf3706a440cc17c9e23c8bc86321",
+        "099dff9e9189126427b1841bdef7f3640cddaf3706a440cc17c9e23c8bc86321",
+        "099dff9e9189126427b1841bdef7f3640cddaf3706a440cc17c9e23c8bc86321",
+        "099dff9e9189126427b1841bdef7f3640cddaf3706a440cc17c9e23c8bc86321"
+      ]
+    },
+    {
+      "seed": 24,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342628586,
+      "digests": [
+        "58eb8ea62ef273418a4bc1c5b03c0de43dc834888d8311a8d48b15b34d67d129",
+        "0165a55e8dc17c5f7629027a121bb147354c7d6b5c4dc007f2bb5bf064c9f2a3",
+        "04f034f7b729014da126afb549b9df8bf19f795c961b68e23d6f71970506d5a7",
+        "b8fd7acf0032f8e458bb850ee928fddb6e4f1abf143e2b67724b201b18ec20eb"
+      ]
+    },
+    {
+      "seed": 25,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342568824,
+      "digests": [
+        "94cda02ab4fd654ee47925f90aafd26451653ad398d71ab7037977106d964009",
+        "94cda02ab4fd654ee47925f90aafd26451653ad398d71ab7037977106d964009",
+        "94cda02ab4fd654ee47925f90aafd26451653ad398d71ab7037977106d964009",
+        "94cda02ab4fd654ee47925f90aafd26451653ad398d71ab7037977106d964009"
+      ]
+    },
+    {
+      "seed": 25,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343603114,
+      "digests": [
+        "bf917facd7fcd074082945763de26b6a7687d8109e957bf46a1caeda6f7753a1",
+        "92079196838ae0af3fc463042bd526b110e042e9d02a310af67736a0b1aaf319",
+        "6d7034caf46f393addb53f180d1bd5cf17ef796944b3001a033d994a374ba1eb",
+        "0c8c32c3f945586ccc77e576da503bcfa366f45723b414ed0c2c4256349abc00"
+      ]
+    },
+    {
+      "seed": 26,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343247956,
+      "digests": [
+        "59ae32332789b458689a812ff1c9e1e4a13c4f8673b0e8e6be70d3b994f9241b",
+        "59ae32332789b458689a812ff1c9e1e4a13c4f8673b0e8e6be70d3b994f9241b",
+        "59ae32332789b458689a812ff1c9e1e4a13c4f8673b0e8e6be70d3b994f9241b",
+        "59ae32332789b458689a812ff1c9e1e4a13c4f8673b0e8e6be70d3b994f9241b"
+      ]
+    },
+    {
+      "seed": 26,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342676631,
+      "digests": [
+        "32e30282186e3b8da3ead37c7589a8554aedb125977274264c27bc8aca6f6408",
+        "eabc64abc31eb0f2e933a3042195bfa36a6d4994b71eff8818841e29dca2c159",
+        "e68f8364d4dd534e6981b8841723ce0d81f178d6ad9a0c6bb8defc14db37126e",
+        "fc73acf84c6da92f3c8cb15ecafc3612cb936c56d2ab1c64ae9c72c7dbfbd429"
+      ]
+    },
+    {
+      "seed": 27,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343671652,
+      "digests": [
+        "1eeb37735f96af4968347fb54069465ec3f9e6475744cc1332642a12c23a8127",
+        "1eeb37735f96af4968347fb54069465ec3f9e6475744cc1332642a12c23a8127",
+        "1eeb37735f96af4968347fb54069465ec3f9e6475744cc1332642a12c23a8127",
+        "1eeb37735f96af4968347fb54069465ec3f9e6475744cc1332642a12c23a8127"
+      ]
+    },
+    {
+      "seed": 27,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342120326,
+      "digests": [
+        "1d4d62d073054a45659d0bb8474c0f53e690ef6847ebb74f10b1b6374e50d061",
+        "e7da99b61eaff6edfa1a101871731380997d2f0ba2fb704b03548f3be8a55f1c",
+        "94b6e21df95baa7b9b0d19a164f4201add1078447d51aa2e30c35c717e4ee1a4",
+        "cd792dc5050f8c020fc2c77cd5c59d222ceb752b1066d294c5e575bf90e67c12"
+      ]
+    },
+    {
+      "seed": 28,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 339985004,
+      "digests": [
+        "a2ef1e11b34a125a92176c28d800012c3b0969b24455374c8ffaaeec3c6eeb48",
+        "a2ef1e11b34a125a92176c28d800012c3b0969b24455374c8ffaaeec3c6eeb48",
+        "a2ef1e11b34a125a92176c28d800012c3b0969b24455374c8ffaaeec3c6eeb48",
+        "a2ef1e11b34a125a92176c28d800012c3b0969b24455374c8ffaaeec3c6eeb48"
+      ]
+    },
+    {
+      "seed": 28,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 344157310,
+      "digests": [
+        "04c3151ade818c684765254fa2501016d05f6fb985a0a8e43a89bdd826089a20",
+        "23957f5773fd9a7369091ea97d90d8301dc7087f68c70534b242fbff36e0bfda",
+        "db4c27b3cdeec71605961e99af2f7c75c7a5265d900ea6a31cbaf08c7669630f",
+        "a0e15439fd96387499c8d0f3226fa0bdef96289bae088abd9f3530b54d3946c9"
+      ]
+    },
+    {
+      "seed": 29,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342197280,
+      "digests": [
+        "e955c1e0b749884c59a905bb7ecf60e029f80c4c2b7d17b70627f0e247368296",
+        "e955c1e0b749884c59a905bb7ecf60e029f80c4c2b7d17b70627f0e247368296",
+        "e955c1e0b749884c59a905bb7ecf60e029f80c4c2b7d17b70627f0e247368296",
+        "e955c1e0b749884c59a905bb7ecf60e029f80c4c2b7d17b70627f0e247368296"
+      ]
+    },
+    {
+      "seed": 29,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343304300,
+      "digests": [
+        "b7f83806036a6ed69b6317c73fd7e1fccb9589c7a412de6c9353fd5e4abece4c",
+        "f0169290005ba1c8972afe471cd50dbcdfe29695fa545e1e64ade2aef9be6576",
+        "ae42cc1cb3e32984adfc02cd3ddd6ae47d90d34ee986028032403bc6804dcc62",
+        "72ff43cc43b10c96b6b2678ae698dba5a5594108de7966c119b726006b189cfa"
+      ]
+    },
+    {
+      "seed": 30,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343748540,
+      "digests": [
+        "65a04b18dfe52ef74cb6edac899f9dcfbf06f5e2fd9ff6da685f3c81efdb81dd",
+        "65a04b18dfe52ef74cb6edac899f9dcfbf06f5e2fd9ff6da685f3c81efdb81dd",
+        "65a04b18dfe52ef74cb6edac899f9dcfbf06f5e2fd9ff6da685f3c81efdb81dd",
+        "65a04b18dfe52ef74cb6edac899f9dcfbf06f5e2fd9ff6da685f3c81efdb81dd"
+      ]
+    },
+    {
+      "seed": 30,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342944907,
+      "digests": [
+        "f79f9af7889747c0279de8a75e443dfb2724460210a72625cc50152f6f081936",
+        "67dd3ca1dbb674a1aba1a6827f0e12b2624adc000b6af1cda9bc2f12f1275e27",
+        "db2d84b4f57c9d29334e99202f21fe4eb6ae74303f96063fde4e73dc0b853775",
+        "9b5319aa3acbbfa01483796175a1db1358263061a4360dfbd8dd2af6ae0ab628"
+      ]
+    },
+    {
+      "seed": 31,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343454304,
+      "digests": [
+        "d61b476053762cce4fa53e7a0b1be3ddcb3611498b8d238df863cf41a7999b70",
+        "d61b476053762cce4fa53e7a0b1be3ddcb3611498b8d238df863cf41a7999b70",
+        "d61b476053762cce4fa53e7a0b1be3ddcb3611498b8d238df863cf41a7999b70",
+        "d61b476053762cce4fa53e7a0b1be3ddcb3611498b8d238df863cf41a7999b70"
+      ]
+    },
+    {
+      "seed": 31,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343926392,
+      "digests": [
+        "d9d9e17f772525ed9882b296a5dbf94ff6c493503d9f98a4abe188238dc91285",
+        "3f104f58e087b22de2a0260c34d87782c8516c69374a21f47aa3559dd0fbd49a",
+        "70b6dcde2dbd434ad20cf4a5bf20ab378c831359f9d1288b2cbfb822c89f1838",
+        "a3bdbbbd9557e4be9da3fdd28d6f31db28e76c13ef3d6e4a075890f4f4f79bbd"
+      ]
+    },
+    {
+      "seed": 32,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343492384,
+      "digests": [
+        "ae756154cbf4dac188fecdf079ff6f40904bea8978863606fc622fc850370243",
+        "ae756154cbf4dac188fecdf079ff6f40904bea8978863606fc622fc850370243",
+        "ae756154cbf4dac188fecdf079ff6f40904bea8978863606fc622fc850370243",
+        "ae756154cbf4dac188fecdf079ff6f40904bea8978863606fc622fc850370243"
+      ]
+    },
+    {
+      "seed": 32,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342936154,
+      "digests": [
+        "98f092bd94f2faf2929d2bc729908cf9e4e5676591cb45501ed67dd8b9e4b5d0",
+        "9d3b38228475a3b1edd60f938794a30c6139338ded4d58c12a40bd51b2714d3c",
+        "b372749d9ae8b8161e159fb9e2a3877beba87aa10d6ee3a7552ce777689ab476",
+        "22230f76e57712ae934cae05165f9f9d01fb3e3c57ec7c7af9e98a5bb6d5cc30"
+      ]
+    },
+    {
+      "seed": 33,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 343704264,
+      "digests": [
+        "addf6d5d66c56990cef7dfd4c4ce1f8bf84d4cc3ca733f44dc027d35f485df1c",
+        "addf6d5d66c56990cef7dfd4c4ce1f8bf84d4cc3ca733f44dc027d35f485df1c",
+        "addf6d5d66c56990cef7dfd4c4ce1f8bf84d4cc3ca733f44dc027d35f485df1c",
+        "addf6d5d66c56990cef7dfd4c4ce1f8bf84d4cc3ca733f44dc027d35f485df1c"
+      ]
+    },
+    {
+      "seed": 33,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343570926,
+      "digests": [
+        "22ed807a85611eb628d814a66c0522244cf8b7901a3349f178c21273f25cc33c",
+        "438bcaee1bb99fbe305134ec98e877e6dd2bd9b46c82f13a3ba967e52838a6a4",
+        "4bda0c813792aeea1291880dcb8e0df48612a34ca4f7226650f6496565a96444",
+        "bf8ba85c108fc451ed648528f4703bd0a3fd0e134d5960bb34ffbe9de0caadba"
+      ]
+    },
+    {
+      "seed": 34,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 340501272,
+      "digests": [
+        "0ed2929d2bd22acf182eee62e7aa091cf3abcb5a894b04c61c870940020353fb",
+        "0ed2929d2bd22acf182eee62e7aa091cf3abcb5a894b04c61c870940020353fb",
+        "0ed2929d2bd22acf182eee62e7aa091cf3abcb5a894b04c61c870940020353fb",
+        "0ed2929d2bd22acf182eee62e7aa091cf3abcb5a894b04c61c870940020353fb"
+      ]
+    },
+    {
+      "seed": 34,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 343133184,
+      "digests": [
+        "7a37827dcc47ed2a826ee99d02946e716c2de251fce67bdb8c0c897f37904987",
+        "609e3496ccf44fab6e4f8d97627b29c32d759672885c9a9349ce15457aec6bb2",
+        "4bac7b3bdeaff649629ac6fd0f7f6ce836bbe328001a815b5264ec48f313b696",
+        "3149a4dcd3efaf8e42c6e3fcabda6bede3a99e6616f662d14c52a566b15d04ba"
+      ]
+    },
+    {
+      "seed": 35,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 340386136,
+      "digests": [
+        "c25130f88e43b27d46afcd355421571e5c5dfdff3110dd1bd8c44ab26dd2e076",
+        "c25130f88e43b27d46afcd355421571e5c5dfdff3110dd1bd8c44ab26dd2e076",
+        "c25130f88e43b27d46afcd355421571e5c5dfdff3110dd1bd8c44ab26dd2e076",
+        "c25130f88e43b27d46afcd355421571e5c5dfdff3110dd1bd8c44ab26dd2e076"
+      ]
+    },
+    {
+      "seed": 35,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342381551,
+      "digests": [
+        "e34586da0729d54664e7c2aba8d1c73bf4c445577538ffe0785fee2c28ebdc7d",
+        "05bf62725aa5fa88d8b3d93402c559062cb53d07dffcc48ae173fe59587c294e",
+        "ddbeda04423215a4cf4a476bf29c09316b00cf1068fa000bd21cabba3021cbaa",
+        "da146841eebf5be518d68e132c6bd13f43df9413a7cf9830c8599627baf4946f"
+      ]
+    },
+    {
+      "seed": 36,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342969436,
+      "digests": [
+        "5d1ca17fc9988900d83b534bbcf0c1d790b12427fc2da80ba737fa87387d74e8",
+        "5d1ca17fc9988900d83b534bbcf0c1d790b12427fc2da80ba737fa87387d74e8",
+        "5d1ca17fc9988900d83b534bbcf0c1d790b12427fc2da80ba737fa87387d74e8",
+        "5d1ca17fc9988900d83b534bbcf0c1d790b12427fc2da80ba737fa87387d74e8"
+      ]
+    },
+    {
+      "seed": 36,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342442130,
+      "digests": [
+        "57bef231aff17adc1571a773d7867da907c9ad2c5bf78bcc59b8c03374b3ac54",
+        "9a987a1c61286ff7f9cd1b613b5bcea1e62321e4a548b463e68f39d6bb1dbfc5",
+        "d6580b0e8089e8d04904f6bd2e79529bee74ac81234bd9da79c06d6e4db4717e",
+        "23397d8036808a0ea3aac40ec03a168f5249f8a2713206876841d9afb02307bf"
+      ]
+    },
+    {
+      "seed": 37,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342700748,
+      "digests": [
+        "3ee7d9b8153ea85f97ba3018a27eb8eb4da137f1f78a45fe305dd8c3b94e470c",
+        "3ee7d9b8153ea85f97ba3018a27eb8eb4da137f1f78a45fe305dd8c3b94e470c",
+        "3ee7d9b8153ea85f97ba3018a27eb8eb4da137f1f78a45fe305dd8c3b94e470c",
+        "3ee7d9b8153ea85f97ba3018a27eb8eb4da137f1f78a45fe305dd8c3b94e470c"
+      ]
+    },
+    {
+      "seed": 37,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342350617,
+      "digests": [
+        "15dc66ef24fe11fcc4c67b53607a57d8b76e52c54813fe2bf114234df66da484",
+        "b4cc4c4d12d0d1c6cbdbee4f3e15c1531579b22a0600966d6138af322f8129db",
+        "9754375e4423ca1a56c4f3cb95e5a3a31c08f307635abfe260489bcb919200c8",
+        "9999cbc401b6bea74264aa5e0035b6292afa84292ed35ff58a2b97fb03defebe"
+      ]
+    },
+    {
+      "seed": 38,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342513132,
+      "digests": [
+        "8342e285d43b915096f9115663fee12439d52f84b6402629f994559985608b4a",
+        "8342e285d43b915096f9115663fee12439d52f84b6402629f994559985608b4a",
+        "8342e285d43b915096f9115663fee12439d52f84b6402629f994559985608b4a",
+        "8342e285d43b915096f9115663fee12439d52f84b6402629f994559985608b4a"
+      ]
+    },
+    {
+      "seed": 38,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342094660,
+      "digests": [
+        "321092e77b9ccc8f18191e0881f1b3f71403b7c24e33ad296db38876b16eeb0f",
+        "2e174fa42f58162bfca06c002f0f3e5042f9d83975e8dd3df76f50e42b64f836",
+        "1978691133fb53e626604dba165da325ffe319e1c6322f719a25bd62b9597046",
+        "5f4fd01226040326c89c3856dce06f7c78062dd43651c3777ab13c2dc9589f49"
+      ]
+    },
+    {
+      "seed": 39,
+      "mode": "repeated",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 1,
+      "total": 342482448,
+      "digests": [
+        "f1b8ddaa3b7d42d8dd59fdf1e52b86dda258bb96e5db7675616b15d0c196a2c8",
+        "f1b8ddaa3b7d42d8dd59fdf1e52b86dda258bb96e5db7675616b15d0c196a2c8",
+        "f1b8ddaa3b7d42d8dd59fdf1e52b86dda258bb96e5db7675616b15d0c196a2c8",
+        "f1b8ddaa3b7d42d8dd59fdf1e52b86dda258bb96e5db7675616b15d0c196a2c8"
+      ]
+    },
+    {
+      "seed": 39,
+      "mode": "spawned",
+      "reported_draws": 2048,
+      "unique_stream_blocks": 4,
+      "total": 342985571,
+      "digests": [
+        "c7778362228bbc37af216135ddc9f1b1843171a733a62c952066f6b85075e20a",
+        "8e12363e1cfc9ef7514211ffd6e6283658bfd2fb5119b6a18318a807f0a7e7a1",
+        "abf6860f315282d54b19b20e3a95c7c58f7b081bfe1b8d2bdb715f377fec9d9e",
+        "c007c23fd80d0b76fa1134d4c1311ad21940b0dc5d49fd0361a02728eda6c03c"
+      ]
+    }
+  ],
+  "repeated_rmse": 8.279538,
+  "spawned_rmse": 4.611762
+}
