@@ -209,6 +209,14 @@
       "sha256": "f67889b1d9002cd5227f0e0ef54e35b419cdd85a31279adef6f73fb41e5c0a9b"
     },
     {
+      "path": "time-mad-156-observed.json",
+      "sha256": "f1c014a98f80e9ed683644b282fa92d990dd3ce8fab9885408e6080e4b255758"
+    },
+    {
+      "path": "time-mad-201-observed.json",
+      "sha256": "f6a910f0cdbbd4cc8bae8dc401520fcfd63079783147b7be0ab900dfde9b8a26"
+    },
+    {
       "path": "try-scale-moments-observed.json",
       "sha256": "8ae925dd0c22ec042cef8ba76d993a3406e5e575b1d336db53b63a1ac2060274"
     },

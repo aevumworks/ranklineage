@@ -71,3 +71,5 @@ examples/forecast-roster-predictions.csv -text
 /linkwarden-queue-observed.json -text
 /page-roster-observed.json -text
 /examples/page-roster/*.json -text
+/time-mad-156-observed.json -text
+/time-mad-201-observed.json -text
