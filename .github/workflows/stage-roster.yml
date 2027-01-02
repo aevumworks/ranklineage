@@ -1,0 +1,25 @@
+name: Exact stage-roster replay
+on:
+  push:
+    paths: ['stage_roster_receipt.py','test_stage_roster_receipt.py','playbench_stage_roster_oracle.py','playbench-stage-roster-observed.json','STAGE-ROSTER-RECEIPT.md','rankdiff.py','.github/workflows/stage-roster.yml']
+  pull_request:
+    paths: ['stage_roster_receipt.py','test_stage_roster_receipt.py','playbench_stage_roster_oracle.py','playbench-stage-roster-observed.json','STAGE-ROSTER-RECEIPT.md','rankdiff.py','.github/workflows/stage-roster.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_stage_roster_receipt
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/Coolnextai/RSIGames-PlayBench/ae25d399e45047148760efc09e0e602e79066aa4/benchmarks/smb1-three-stage/runs.csv -o runs.csv
+          python -S -B stage_roster_receipt.py runs.csv --require-sha256 106fd41a487d2fba2033a343346bfb498967aba4faca6d1deb14caea7207a0f8 --before evaluation --after blind --scale 2 > actual.json
+          cmp actual.json playbench-stage-roster-observed.json
+          python -S -B playbench_stage_roster_oracle.py runs.csv actual.json

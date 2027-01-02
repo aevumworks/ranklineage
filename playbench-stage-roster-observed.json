@@ -1,0 +1,475 @@
+{
+  "after": "blind",
+  "before": "evaluation",
+  "declined": 18,
+  "improved": 71,
+  "input_sha256": "106fd41a487d2fba2033a343346bfb498967aba4faca6d1deb14caea7207a0f8",
+  "matched_pairs": 90,
+  "models": [
+    "claude-opus-5-5",
+    "deepseek-flash",
+    "gemini-4-carbon",
+    "glm-5.4",
+    "gpt-6.2-astra",
+    "gpt-6.3-astra",
+    "kimi-k3.1-pro",
+    "minimax-m4",
+    "qwen4-max",
+    "step-5"
+  ],
+  "panels": [
+    {
+      "models": {
+        "claude-opus-5-5": {
+          "rank": 10,
+          "score": "817/45"
+        },
+        "deepseek-flash": {
+          "rank": 7,
+          "score": "2509/90"
+        },
+        "gemini-4-carbon": {
+          "rank": 6,
+          "score": "14653/450"
+        },
+        "glm-5.4": {
+          "rank": 4,
+          "score": "8252/225"
+        },
+        "gpt-6.2-astra": {
+          "rank": 9,
+          "score": "493/18"
+        },
+        "gpt-6.3-astra": {
+          "rank": 1,
+          "score": "9424/225"
+        },
+        "kimi-k3.1-pro": {
+          "rank": 8,
+          "score": "247/9"
+        },
+        "minimax-m4": {
+          "rank": 3,
+          "score": "5663/150"
+        },
+        "qwen4-max": {
+          "rank": 2,
+          "score": "387/10"
+        },
+        "step-5": {
+          "rank": 5,
+          "score": "14959/450"
+        }
+      },
+      "omitted": null,
+      "stage_count": 3,
+      "stages": [
+        "1-1",
+        "1-4",
+        "2-1"
+      ],
+      "winners": [
+        "gpt-6.3-astra"
+      ]
+    },
+    {
+      "models": {
+        "claude-opus-5-5": {
+          "rank": 7,
+          "score": "2367/100"
+        },
+        "deepseek-flash": {
+          "rank": 9,
+          "score": "3487/150"
+        },
+        "gemini-4-carbon": {
+          "rank": 5,
+          "score": "2039/75"
+        },
+        "glm-5.4": {
+          "rank": 2,
+          "score": "12637/300"
+        },
+        "gpt-6.2-astra": {
+          "rank": 10,
+          "score": "5947/300"
+        },
+        "gpt-6.3-astra": {
+          "rank": 1,
+          "score": "479/10"
+        },
+        "kimi-k3.1-pro": {
+          "rank": 8,
+          "score": "2353/100"
+        },
+        "minimax-m4": {
+          "rank": 3,
+          "score": "5683/150"
+        },
+        "qwen4-max": {
+          "rank": 4,
+          "score": "416/15"
+        },
+        "step-5": {
+          "rank": 6,
+          "score": "531/20"
+        }
+      },
+      "omitted": "1-1",
+      "stage_count": 2,
+      "stages": [
+        "1-4",
+        "2-1"
+      ],
+      "winners": [
+        "gpt-6.3-astra"
+      ]
+    },
+    {
+      "models": {
+        "claude-opus-5-5": {
+          "rank": 10,
+          "score": "1637/150"
+        },
+        "deepseek-flash": {
+          "rank": 7,
+          "score": "709/25"
+        },
+        "gemini-4-carbon": {
+          "rank": 4,
+          "score": "2434/75"
+        },
+        "glm-5.4": {
+          "rank": 9,
+          "score": "2377/100"
+        },
+        "gpt-6.2-astra": {
+          "rank": 5,
+          "score": "4571/150"
+        },
+        "gpt-6.3-astra": {
+          "rank": 6,
+          "score": "2198/75"
+        },
+        "kimi-k3.1-pro": {
+          "rank": 8,
+          "score": "1643/60"
+        },
+        "minimax-m4": {
+          "rank": 2,
+          "score": "4037/100"
+        },
+        "qwen4-max": {
+          "rank": 1,
+          "score": "2099/50"
+        },
+        "step-5": {
+          "rank": 3,
+          "score": "10129/300"
+        }
+      },
+      "omitted": "1-4",
+      "stage_count": 2,
+      "stages": [
+        "1-1",
+        "2-1"
+      ],
+      "winners": [
+        "qwen4-max"
+      ]
+    },
+    {
+      "models": {
+        "claude-opus-5-5": {
+          "rank": 10,
+          "score": "1193/60"
+        },
+        "deepseek-flash": {
+          "rank": 7,
+          "score": "2402/75"
+        },
+        "gemini-4-carbon": {
+          "rank": 5,
+          "score": "5707/150"
+        },
+        "glm-5.4": {
+          "rank": 3,
+          "score": "662/15"
+        },
+        "gpt-6.2-astra": {
+          "rank": 8,
+          "score": "3187/100"
+        },
+        "gpt-6.3-astra": {
+          "rank": 1,
+          "score": "7267/150"
+        },
+        "kimi-k3.1-pro": {
+          "rank": 9,
+          "score": "1571/50"
+        },
+        "minimax-m4": {
+          "rank": 6,
+          "score": "10501/300"
+        },
+        "qwen4-max": {
+          "rank": 2,
+          "score": "3479/75"
+        },
+        "step-5": {
+          "rank": 4,
+          "score": "2956/75"
+        }
+      },
+      "omitted": "2-1",
+      "stage_count": 2,
+      "stages": [
+        "1-1",
+        "1-4"
+      ],
+      "winners": [
+        "gpt-6.3-astra"
+      ]
+    }
+  ],
+  "scale": "2",
+  "source_rows": 360,
+  "stage_changes": {
+    "claude-opus-5-5": {
+      "1-1": {
+        "declined": 3,
+        "improved": 0,
+        "mean_change": "-1649/150",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "949/300",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "-89/150",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "deepseek-flash": {
+      "1-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "329/300",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "291/100",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "421/300",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "gemini-4-carbon": {
+      "1-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "363/20",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "487/75",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "-1/100",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "glm-5.4": {
+      "1-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "323/75",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "76/3",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 2,
+        "improved": 0,
+        "mean_change": "-203/75",
+        "pairs": 3,
+        "tied": 1
+      }
+    },
+    "gpt-6.2-astra": {
+      "1-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "-239/50",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 3,
+        "improved": 0,
+        "mean_change": "-1019/300",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 2,
+        "improved": 1,
+        "mean_change": "-89/75",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "gpt-6.3-astra": {
+      "1-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "571/50",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "5927/300",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "-71/25",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "kimi-k3.1-pro": {
+      "1-1": {
+        "declined": 1,
+        "improved": 2,
+        "mean_change": "887/150",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "359/100",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "877/300",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "minimax-m4": {
+      "1-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "4553/300",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "377/100",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "953/75",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "qwen4-max": {
+      "1-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "153/10",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "359/150",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "157/75",
+        "pairs": 3,
+        "tied": 0
+      }
+    },
+    "step-5": {
+      "1-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "1283/150",
+        "pairs": 3,
+        "tied": 0
+      },
+      "1-4": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "781/100",
+        "pairs": 3,
+        "tied": 0
+      },
+      "2-1": {
+        "declined": 0,
+        "improved": 3,
+        "mean_change": "113/60",
+        "pairs": 3,
+        "tied": 0
+      }
+    }
+  },
+  "stages": [
+    "1-1",
+    "1-4",
+    "2-1"
+  ],
+  "tied": 1
+}

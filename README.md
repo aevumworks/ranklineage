@@ -109,3 +109,5 @@ an unverified producer output as ground truth.
 - [Exact one-sided binomial interval receipt](BINOMIAL-INTERVAL-RECEIPT.md): independently validate directional Clopper–Pearson bounds against an approved count and alternative.
 
 - [Explicit full/half Fourier energy receipt](SPECTRAL-ENERGY-RECEIPT.md): original shape and Nyquist-aware weighting checked against an independent integer raster.
+
+- [Stage-roster sensitivity](STAGE-ROSTER-RECEIPT.md): remove each whole task equally across models and preserve exact paired changes and competition ranks.
