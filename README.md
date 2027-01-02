@@ -113,3 +113,5 @@ an unverified producer output as ground truth.
 - [Stage-roster sensitivity](STAGE-ROSTER-RECEIPT.md): remove each whole task equally across models and preserve exact paired changes and competition ranks.
 
 [Exact duplicate-column power transformation](POWER-COLUMN-REUSE.md): compact exact byte-identical feature columns for fitting and restore the complete lambda/output roster.
+
+[Position-based causal labels](CAUSAL-LABEL-RECEIPT.md): explicit padded token supervision; native collator EOS/PAD alias controls.

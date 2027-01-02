@@ -1,0 +1,487 @@
+{
+  "cases": [
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": null,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": 8,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": null,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    },
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": 8,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": null,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": 8,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": null,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "eos",
+      "multiple": 8,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    },
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 2,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": null,
+      "native": {
+        "active_eos": 2,
+        "masked_active": 2,
+        "masked_eos": 0,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 2
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 2,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": 8,
+      "native": {
+        "active_eos": 2,
+        "masked_active": 2,
+        "masked_eos": 0,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 2
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 2,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": null,
+      "native": {
+        "active_eos": 2,
+        "masked_active": 2,
+        "masked_eos": 0,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 2
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    },
+    {
+      "alias": false,
+      "explicit": {
+        "active_eos": 2,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": 8,
+      "native": {
+        "active_eos": 2,
+        "masked_active": 2,
+        "masked_eos": 0,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 2
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": null,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": 8,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "left"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": null,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    },
+    {
+      "alias": true,
+      "explicit": {
+        "active_eos": 4,
+        "masked_active": 0,
+        "masked_eos": 0,
+        "matched": true,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 0
+        },
+        "padding_supervised": 0
+      },
+      "kind": "attended_pad",
+      "multiple": 8,
+      "native": {
+        "active_eos": 4,
+        "masked_active": 4,
+        "masked_eos": 4,
+        "matched": false,
+        "mismatches": {
+          "attention_mask": 0,
+          "input_ids": 0,
+          "labels": 4
+        },
+        "padding_supervised": 0
+      },
+      "side": "right"
+    }
+  ],
+  "numpy": "2.6.0",
+  "tokenizers": "0.23.3",
+  "transformers": "5.27.1"
+}
