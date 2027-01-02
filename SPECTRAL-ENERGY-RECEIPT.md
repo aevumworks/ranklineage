@@ -37,3 +37,5 @@ python -S -B spectral_energy_receipt.py spectral-energy-demo/plan.json spectral-
 Actual native alternating image half transform exits 0; a half-amplitude
 variant exits 1. Malformed input/pin exits 2. Four stdlib tests and
 native replay on pinned packages, with no image data fetched.
+
+For small fixtures where equal energy is insufficient, see [Independent Fourier coefficient identity](SPECTRAL-IDENTITY-RECEIPT.md).

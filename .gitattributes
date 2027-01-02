@@ -75,3 +75,5 @@ examples/forecast-roster-predictions.csv -text
 /time-mad-201-observed.json -text
 
 /spectral-energy-demo/plan.json -text
+
+/spectral-identity-demo/plan.json -text

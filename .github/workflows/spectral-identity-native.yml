@@ -1,0 +1,24 @@
+name: Native Fourier coefficient identity
+on:
+  push:
+    paths: ['spectral_identity*.py','test_spectral_identity_receipt.py','spectral_energy_receipt.py','spectral-identity-observed.json','spectral-identity-demo/**','SPECTRAL-IDENTITY-RECEIPT.md','.github/workflows/spectral-identity-native.yml']
+  pull_request:
+    paths: ['spectral_identity*.py','test_spectral_identity_receipt.py','spectral_energy_receipt.py','spectral-identity-observed.json','spectral-identity-demo/**','SPECTRAL-IDENTITY-RECEIPT.md','.github/workflows/spectral-identity-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_spectral_identity_receipt test_spectral_energy_receipt
+      - run: python -m pip install scikit-image==0.26.0 numpy==2.6.0 scipy==1.18.1
+      - run: |
+          python -B spectral_identity_native.py > actual.json
+          cmp actual.json spectral-identity-observed.json
