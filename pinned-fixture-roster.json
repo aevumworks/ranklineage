@@ -61,6 +61,14 @@
       "sha256": "22952052ffc278c5f0fef4f18fd085e3fe2ff48947a7b793a4cb5f3323a67f11"
     },
     {
+      "path": "factorial-prior-demo/approved.json",
+      "sha256": "e255f278eb77a0f6dbe272f89e5a8946fb809d2b6f6738bcc1f56d7cb4660ebc"
+    },
+    {
+      "path": "factorial-prior-demo/report.json",
+      "sha256": "80ddd46bd2ff8c2c783ec9efed10a847b76a4476353f7c87a6e864c7d2070bab"
+    },
+    {
       "path": "graphical-objective-180-observed.json",
       "sha256": "5fa8bed4ff2a828c2214d09b4a0d8d4ba95a9c4fa8150d1bac583a0b00eeb167"
     },

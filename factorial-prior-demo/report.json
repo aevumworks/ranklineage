@@ -1,0 +1,234 @@
+{
+  "accepted": true,
+  "plan_sha256": "e255f278eb77a0f6dbe272f89e5a8946fb809d2b6f6738bcc1f56d7cb4660ebc",
+  "distribution": "weighted-independent-discrete",
+  "rows": 8,
+  "priors": [
+    {
+      "id": "baseline",
+      "indices": [
+        {
+          "axis": "A",
+          "first": "25/59",
+          "total": "34/59"
+        },
+        {
+          "axis": "B",
+          "first": "16/59",
+          "total": "16/59"
+        },
+        {
+          "axis": "C",
+          "first": "9/59",
+          "total": "18/59"
+        }
+      ]
+    },
+    {
+      "id": "B_rare",
+      "indices": [
+        {
+          "axis": "A",
+          "first": "255025/445043",
+          "total": "20402/26179"
+        },
+        {
+          "axis": "B",
+          "first": "6400/445043",
+          "total": "6400/445043"
+        },
+        {
+          "axis": "C",
+          "first": "91809/445043",
+          "total": "183618/445043"
+        }
+      ]
+    },
+    {
+      "id": "A_rare",
+      "indices": [
+        {
+          "axis": "A",
+          "first": "2500/44213",
+          "total": "3400/44213"
+        },
+        {
+          "axis": "B",
+          "first": "40804/44213",
+          "total": "40804/44213"
+        },
+        {
+          "axis": "C",
+          "first": "9/44213",
+          "total": "909/44213"
+        }
+      ]
+    },
+    {
+      "id": "C_common",
+      "indices": [
+        {
+          "axis": "A",
+          "first": "160801/203405",
+          "total": "161701/203405"
+        },
+        {
+          "axis": "B",
+          "first": "40804/203405",
+          "total": "40804/203405"
+        },
+        {
+          "axis": "C",
+          "first": "180/40681",
+          "total": "360/40681"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "metric": "first",
+      "left": "A",
+      "right": "B",
+      "status": "strict-reversal",
+      "relations": [
+        {
+          "prior": "baseline",
+          "relation": "gt"
+        },
+        {
+          "prior": "B_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "A_rare",
+          "relation": "lt"
+        },
+        {
+          "prior": "C_common",
+          "relation": "gt"
+        }
+      ]
+    },
+    {
+      "metric": "first",
+      "left": "A",
+      "right": "C",
+      "status": "invariant",
+      "relations": [
+        {
+          "prior": "baseline",
+          "relation": "gt"
+        },
+        {
+          "prior": "B_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "A_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "C_common",
+          "relation": "gt"
+        }
+      ]
+    },
+    {
+      "metric": "first",
+      "left": "B",
+      "right": "C",
+      "status": "strict-reversal",
+      "relations": [
+        {
+          "prior": "baseline",
+          "relation": "gt"
+        },
+        {
+          "prior": "B_rare",
+          "relation": "lt"
+        },
+        {
+          "prior": "A_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "C_common",
+          "relation": "gt"
+        }
+      ]
+    },
+    {
+      "metric": "total",
+      "left": "A",
+      "right": "B",
+      "status": "strict-reversal",
+      "relations": [
+        {
+          "prior": "baseline",
+          "relation": "gt"
+        },
+        {
+          "prior": "B_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "A_rare",
+          "relation": "lt"
+        },
+        {
+          "prior": "C_common",
+          "relation": "gt"
+        }
+      ]
+    },
+    {
+      "metric": "total",
+      "left": "A",
+      "right": "C",
+      "status": "invariant",
+      "relations": [
+        {
+          "prior": "baseline",
+          "relation": "gt"
+        },
+        {
+          "prior": "B_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "A_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "C_common",
+          "relation": "gt"
+        }
+      ]
+    },
+    {
+      "metric": "total",
+      "left": "B",
+      "right": "C",
+      "status": "strict-reversal",
+      "relations": [
+        {
+          "prior": "baseline",
+          "relation": "lt"
+        },
+        {
+          "prior": "B_rare",
+          "relation": "lt"
+        },
+        {
+          "prior": "A_rare",
+          "relation": "gt"
+        },
+        {
+          "prior": "C_common",
+          "relation": "gt"
+        }
+      ]
+    }
+  ]
+}

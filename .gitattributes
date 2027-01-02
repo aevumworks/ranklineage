@@ -81,3 +81,9 @@ examples/forecast-roster-predictions.csv -text
 /factorial-sensitivity-demo/*.json -text
 
 /factorial-weighted-demo/*.json -text
+
+/factorial_sensitivity.py -text
+/factorial_weighted.py -text
+/factorial_prior_compare.py -text
+/factorial-prior-demo/*.json -text
+/factorial-prior-demo/*.pyz binary

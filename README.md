@@ -1,5 +1,6 @@
 # RankLineage
 
+[Portable factorial prior comparison](FACTORIAL-PRIOR-COMPARE.md): compare exact sensitivity rank reversals for the same evaluated grid under approved priors. No extra dependencies.
 [Exact odd-root interval](ODD-ROOT-INTERVAL.md): distinguish real roots from the real domain of a principal power, with exact rational endpoints.
 
 [Exact spectral cut receipt](SPECTRAL-CUT-RECEIPT.md): converged eigenpairs may still omit a requested largest value; independently count eigenvalues above a certified guard.
