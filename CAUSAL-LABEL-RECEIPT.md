@@ -58,3 +58,63 @@ python -m pip install transformers==5.27.1 tokenizers==0.23.3 numpy==2.6.0
 python -B causal_label_native.py
 python -S -B -m unittest test_causal_label_receipt
 ```
+
+## Explicit supervised spans are a different objective
+
+Fixing PAD/EOS aliasing alone does not make an ordinary causal collator
+suitable for supervised fine-tuning with prompt exclusion. A separate
+span contract supplies ordered, disjoint half-open token intervals for
+each original unpadded row. The caller, not the tokenizer or model,
+authorizes these intervals. The adapter maps them through verified
+native padding and assigns the original ID only to authorized target
+positions. It does not infer assistant roles or delimiters from token ID
+equality. Every allowed target must have an active predecessor in its
+original row (index at least one); this reflects the usual next-token
+shift contract and refuses first-position supervision rather than
+pretending that position supplies a valid target. Empty supervision in
+one row is allowed when the whole batch contains some targets.
+
+We used the same two actual Transformers releases, two explicit span
+rosters, pad alias versus distinct, left/right padding, width dynamic
+or multiple of 8: 16 batches per version, 32 total. Each case compares
+the native ordinary collator, the all-active position repair above,
+and the explicit span adapter. Across both releases:
+
+| Label policy | Missing supervised positions | Lost supervised EOS | Unintended active prompt labels |
+| --- | ---: | ---: | ---: |
+| Native ordinary collator | 88 | 72 | 144 |
+| All-active position repair | 0 | 0 | 192 |
+| Explicit supervised spans | 0 | 0 | 0 |
+
+All 224 authorized target positions match the exact source IDs with
+the explicit span adapter; all ignored positions and input/mask
+matrices also match. The naive all-active repair fixes missing
+EOS but would supervise unwanted prompt tokens. These are intentional
+comparisons of different objectives, not a new defect in ordinary
+collation or evidence of actual model performance.
+
+```sh
+python -S -B supervised_span_receipt.py supervised-span-demo/approved.json --require-plan-sha256 fde60fd24cc8224b560c9186497ec20458c5609a4d70d74dda7ae834f2e13569 --observed supervised-span-demo/native.json
+python -S -B supervised_span_receipt.py supervised-span-demo/approved.json --require-plan-sha256 fde60fd24cc8224b560c9186497ec20458c5609a4d70d74dda7ae834f2e13569 --observed supervised-span-demo/all-active.json
+python -S -B supervised_span_receipt.py supervised-span-demo/approved.json --require-plan-sha256 fde60fd24cc8224b560c9186497ec20458c5609a4d70d74dda7ae834f2e13569 --observed supervised-span-demo/explicit.json
+```
+
+The first two actual captures intentionally fail, the third passes.
+Omit observed to construct the explicit standard-library reference.
+For real tokenizer integration:
+
+```python
+from supervised_span_receipt import collate
+batch = collate(tokenizer, plan)
+```
+
+Plan schema is a batch as specified above plus supervised_spans (one
+list of intervals per row). No packed sequences, chat-template
+inference, truncation, custom loss weights or model-specific shifting.
+The count is a token-label contract, not a measured gradient or loss.
+No model/API/weights used.
+
+```sh
+python -B supervised_span_native.py
+python -S -B -m unittest test_supervised_span_receipt
+```
