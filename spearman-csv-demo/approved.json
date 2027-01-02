@@ -1,0 +1,15 @@
+{
+  "source_sha256": "40224ea2c1beacfa31819d0e06a787dc2f45aab2407dbc145d8170ea0d3289b3",
+  "row_id": "row_id",
+  "rows": [
+    "0001",
+    "0002",
+    "0003",
+    "0004"
+  ],
+  "columns": [
+    "counter",
+    "metric_a",
+    "metric_b"
+  ]
+}

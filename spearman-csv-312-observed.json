@@ -1,0 +1,397 @@
+{
+  "pandas": "3.1.2",
+  "scipy": "1.18.0",
+  "numpy": "2.3.5",
+  "cases": [
+    {
+      "base": 4503599627370496,
+      "n": 8,
+      "source_sha256": "23c9598c9471aba4be8ecd7a551d1677141a2572f336552b68f2ea441466c41e",
+      "raw_code": 0,
+      "raw_mismatches": [],
+      "stage_code": 0,
+      "review_code": 0,
+      "gram": [
+        [
+          166,
+          -70,
+          70,
+          -32
+        ],
+        [
+          -70,
+          168,
+          -168,
+          -64
+        ],
+        [
+          70,
+          -168,
+          168,
+          64
+        ],
+        [
+          -32,
+          -64,
+          64,
+          160
+        ]
+      ]
+    },
+    {
+      "base": 4503599627370496,
+      "n": 64,
+      "source_sha256": "2b2ab355b901593079f1a0afcde6949053ef3025e9d70e9027b4ee35e612498c",
+      "raw_code": 0,
+      "raw_mismatches": [],
+      "stage_code": 0,
+      "review_code": 0,
+      "gram": [
+        [
+          85590,
+          -3772,
+          5670,
+          -1296
+        ],
+        [
+          -3772,
+          86650,
+          -8690,
+          -3816
+        ],
+        [
+          5670,
+          -8690,
+          87360,
+          79360
+        ],
+        [
+          -1296,
+          -3816,
+          79360,
+          87296
+        ]
+      ]
+    },
+    {
+      "base": 9007199254740992,
+      "n": 8,
+      "source_sha256": "b08ece63ae0fff1ebee5ab56c31bd813ae8d17515fcd91a57070c89dcb3dbcbd",
+      "raw_code": 1,
+      "raw_mismatches": [
+        [
+          "metric-a",
+          "counter"
+        ],
+        [
+          "metric-a",
+          "counter-tied"
+        ],
+        [
+          "metric-b",
+          "counter"
+        ],
+        [
+          "metric-b",
+          "counter-tied"
+        ],
+        [
+          "counter",
+          "metric-a"
+        ],
+        [
+          "counter",
+          "metric-b"
+        ],
+        [
+          "counter",
+          "counter-tied"
+        ],
+        [
+          "counter-tied",
+          "metric-a"
+        ],
+        [
+          "counter-tied",
+          "metric-b"
+        ],
+        [
+          "counter-tied",
+          "counter"
+        ]
+      ],
+      "stage_code": 0,
+      "review_code": 0,
+      "gram": [
+        [
+          166,
+          -70,
+          70,
+          -32
+        ],
+        [
+          -70,
+          168,
+          -168,
+          -64
+        ],
+        [
+          70,
+          -168,
+          168,
+          64
+        ],
+        [
+          -32,
+          -64,
+          64,
+          160
+        ]
+      ]
+    },
+    {
+      "base": 9007199254740992,
+      "n": 64,
+      "source_sha256": "718df1771c882d59a7bc5b63abe2fc0f1823e7ed7764ab6ce4bbc519a357c31d",
+      "raw_code": 1,
+      "raw_mismatches": [
+        [
+          "metric-a",
+          "counter"
+        ],
+        [
+          "metric-a",
+          "counter-tied"
+        ],
+        [
+          "metric-b",
+          "counter"
+        ],
+        [
+          "metric-b",
+          "counter-tied"
+        ],
+        [
+          "counter",
+          "metric-a"
+        ],
+        [
+          "counter",
+          "metric-b"
+        ],
+        [
+          "counter",
+          "counter-tied"
+        ],
+        [
+          "counter-tied",
+          "metric-a"
+        ],
+        [
+          "counter-tied",
+          "metric-b"
+        ],
+        [
+          "counter-tied",
+          "counter"
+        ]
+      ],
+      "stage_code": 0,
+      "review_code": 0,
+      "gram": [
+        [
+          85590,
+          -3772,
+          5670,
+          -1296
+        ],
+        [
+          -3772,
+          86650,
+          -8690,
+          -3816
+        ],
+        [
+          5670,
+          -8690,
+          87360,
+          79360
+        ],
+        [
+          -1296,
+          -3816,
+          79360,
+          87296
+        ]
+      ]
+    },
+    {
+      "base": 1152921504606846976,
+      "n": 8,
+      "source_sha256": "1c7a2eec6fcbf767e6af89bf2a285b4779728dbce554d0c9a0bc3c94c5fb6ba8",
+      "raw_code": 1,
+      "raw_mismatches": [
+        [
+          "metric-a",
+          "counter"
+        ],
+        [
+          "metric-a",
+          "counter-tied"
+        ],
+        [
+          "metric-b",
+          "counter"
+        ],
+        [
+          "metric-b",
+          "counter-tied"
+        ],
+        [
+          "counter",
+          "metric-a"
+        ],
+        [
+          "counter",
+          "metric-b"
+        ],
+        [
+          "counter",
+          "counter"
+        ],
+        [
+          "counter",
+          "counter-tied"
+        ],
+        [
+          "counter-tied",
+          "metric-a"
+        ],
+        [
+          "counter-tied",
+          "metric-b"
+        ],
+        [
+          "counter-tied",
+          "counter"
+        ],
+        [
+          "counter-tied",
+          "counter-tied"
+        ]
+      ],
+      "stage_code": 0,
+      "review_code": 0,
+      "gram": [
+        [
+          166,
+          -70,
+          70,
+          -32
+        ],
+        [
+          -70,
+          168,
+          -168,
+          -64
+        ],
+        [
+          70,
+          -168,
+          168,
+          64
+        ],
+        [
+          -32,
+          -64,
+          64,
+          160
+        ]
+      ]
+    },
+    {
+      "base": 1152921504606846976,
+      "n": 64,
+      "source_sha256": "8b15803cefc2f18e4f5911bab8a40d13dfb5ed678cb2bf1cd20a2a941ad31d3c",
+      "raw_code": 1,
+      "raw_mismatches": [
+        [
+          "metric-a",
+          "counter"
+        ],
+        [
+          "metric-a",
+          "counter-tied"
+        ],
+        [
+          "metric-b",
+          "counter"
+        ],
+        [
+          "metric-b",
+          "counter-tied"
+        ],
+        [
+          "counter",
+          "metric-a"
+        ],
+        [
+          "counter",
+          "metric-b"
+        ],
+        [
+          "counter",
+          "counter"
+        ],
+        [
+          "counter",
+          "counter-tied"
+        ],
+        [
+          "counter-tied",
+          "metric-a"
+        ],
+        [
+          "counter-tied",
+          "metric-b"
+        ],
+        [
+          "counter-tied",
+          "counter"
+        ],
+        [
+          "counter-tied",
+          "counter-tied"
+        ]
+      ],
+      "stage_code": 0,
+      "review_code": 0,
+      "gram": [
+        [
+          85590,
+          -3772,
+          5670,
+          -1296
+        ],
+        [
+          -3772,
+          86650,
+          -8690,
+          -3816
+        ],
+        [
+          5670,
+          -8690,
+          87360,
+          79360
+        ],
+        [
+          -1296,
+          -3816,
+          79360,
+          87296
+        ]
+      ]
+    }
+  ]
+}

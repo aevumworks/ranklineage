@@ -87,3 +87,5 @@ examples/forecast-roster-predictions.csv -text
 /factorial_prior_compare.py -text
 /factorial-prior-demo/*.json -text
 /factorial-prior-demo/*.pyz binary
+
+/spearman-csv-demo/* -text

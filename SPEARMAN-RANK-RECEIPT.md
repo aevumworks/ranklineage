@@ -72,3 +72,31 @@ For a separately approved `{"columns":[...]}` input, use
 `python spearman_matrix_receipt.py input.json --compute` to generate labeled
 numeric coefficients and explicit nulls. The exact Gram evidence and
 comparison remain available through the independent matrix receipt contract.
+
+## Actual CSV-to-checked matrix delivery
+
+The following complete example requires only Python 3.10+. Approve the original
+source digest and ordered named rows/columns independently, then run the staged
+producer and reviewer. The pinned invented [CSV](spearman-csv-demo/measurements.csv)
+and [approval](spearman-csv-demo/approved.json) are provided.
+
+```sh
+python -S spearman_csv_stage.py stage spearman-csv-demo/measurements.csv spearman-csv-demo/approved.json matrix.json --plan-sha256 0484f74572bcc8e9e6af8992a1607309196b671c1afac7d1994359e7e9354057
+python -S spearman_csv_stage.py review spearman-csv-demo/measurements.csv spearman-csv-demo/approved.json matrix.json --plan-sha256 0484f74572bcc8e9e6af8992a1607309196b671c1afac7d1994359e7e9354057
+```
+
+The approved source is parsed directly as bounded UTF-8 CSV numeric tokens;
+row identities are exact text and must match the approved order. Later matrix
+delivery includes the two input digests, row count and ordered column labels.
+An independent frequency-table midrank producer stages its output, checks the
+delivered JSON against the positional-sort matrix receipt and publishes only
+to a new path. Missing/nonfinite values, duplicate/missing rows or columns,
+source/plan changes and existing outputs are refusals. The two digest pins are
+not a signature or proof of who approved the contract.
+
+Two real pandas/SciPy combinations wrote/read 12 CSV files (3 counter bases,
+2 row counts per combination); the common NumPy matrix path had eight rejected
+files and 88 mismatched cells. All 12 exact stages and independent reviews passed
+without changing source bytes. See [pandas 2.2.3/SciPy 1.17.0](spearman-csv-223-observed.json)
+and [pandas 3.1.2/SciPy 1.18.0](spearman-csv-312-observed.json). These are
+coefficient tests only, not inference or a general CSV import policy.

@@ -1,7 +1,7 @@
 name: Native mixed-dtype Spearman rank receipt
 on:
   push:
-    paths: ['spearman_rank*.py','test_spearman_rank_receipt.py','spearman-rank-*-observed.json','spearman_matrix*.py','test_spearman_matrix_receipt.py','spearman-matrix-*-observed.json','.github/workflows/spearman-rank-native.yml']
+    paths: ['spearman_rank*.py','test_spearman_rank_receipt.py','spearman-rank-*-observed.json','spearman_matrix*.py','test_spearman_matrix_receipt.py','spearman-matrix-*-observed.json','spearman_csv*.py','test_spearman_csv_stage.py','spearman-csv-*-observed.json','spearman-csv-demo/**','.github/workflows/spearman-rank-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -15,8 +15,12 @@ jobs:
         include:
           - scipy: '1.17.0'
             fixture: '117'
+            pandas: '2.2.3'
+            csv_fixture: '223'
           - scipy: '1.18.0'
             fixture: '118'
+            pandas: '3.1.2'
+            csv_fixture: '312'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,8 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_spearman_rank_receipt test_spearman_matrix_receipt
-      - run: python -m pip install numpy==2.3.5 scipy==${{ matrix.scipy }}
+      - run: python -S -B -m unittest test_spearman_rank_receipt test_spearman_matrix_receipt test_spearman_csv_stage
+      - run: python -m pip install numpy==2.3.5 scipy==${{ matrix.scipy }} pandas==${{ matrix.pandas }}
       - run: python -B spearman_rank_native.py > actual.json
       - name: Compare decisions and exact rank terms, not platform float spellings
         run: |
@@ -42,3 +46,5 @@ jobs:
           PY
       - name: Verify native typed-column matrix
         run: python -B spearman_matrix_native.py > matrix.json && cmp matrix.json spearman-matrix-${{ matrix.fixture }}-observed.json
+      - name: Native CSV handoff to checked matrix
+        run: python -B spearman_csv_native.py > csv.json && cmp csv.json spearman-csv-${{ matrix.csv_fixture }}-observed.json
