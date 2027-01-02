@@ -35,3 +35,40 @@ or null). Example: `{"x":[9007199254740992,9007199254740993],"y":[0.5,1.0],"obse
 No missing values or inference claim. Exit 0 accepts; 1 differs; 2 refuses
 invalid inputs. Tests independently compare 200 generated tied rank vectors
 to a quadratic rank oracle. Native replay: `python spearman_rank_native.py`.
+
+## Batched labeled matrix and rank reuse
+
+Use the separate stdlib matrix receipt for two to 64 finite aligned columns:
+```sh
+python spearman_matrix_receipt.py contract.json
+```
+The JSON contract contains `columns` (ordered unique names and exact numeric
+vectors, i.e. `[{"name":"a","values":[1,2]},...]`), `labels` (the delivered
+matrix's ordered labels), and `observed` (a square coefficient matrix, null for
+undefined). Missing or reordered labels, wrong dimensions, and differing cells
+are refused. Row alignment is a caller requirement; this is not a join tool.
+The receipt ranks each column once, builds the symmetric integer Gram matrix
+of centered twice-ranks, and accepts finite coefficients at 1e-12 absolute
+tolerance. No p-value or missing-value policy is inferred.
+
+Two SciPy versions each ran 18 actual six-column matrices (three row counts,
+three counter magnitudes, two rotations). Each had 270 mismatched cells out of
+648 when passed through a common floating matrix; all 18 separately ranked
+controls were accepted in each version. Native int64 Gram multiplication of
+these centered ranks matched the independent Python integer Gram in all 36
+cases. The bound n<=100000 ensures the sum of n terms each at most (n-1)^2
+fits int64. See [1.17.0 native matrices](spearman-matrix-117-observed.json)
+and [1.18.0 native matrices](spearman-matrix-118-observed.json).
+
+```sh
+python -S spearman_matrix_benchmark.py
+```
+In one local 6,000-row, 20-column benchmark, rank reuse reduced median
+runtime from 4.69 s to 0.374 s (12.55x versus our repeated exact pairwise
+sorting, not versus SciPy). All three runs produced identical integer Gram
+hashes. See [the measured run](spearman-matrix-benchmark.json).
+
+For a separately approved `{"columns":[...]}` input, use
+`python spearman_matrix_receipt.py input.json --compute` to generate labeled
+numeric coefficients and explicit nulls. The exact Gram evidence and
+comparison remain available through the independent matrix receipt contract.
