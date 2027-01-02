@@ -1,7 +1,7 @@
 name: Native ring lattice swap trace
 on:
   push:
-    paths: ['lattice_trace*.py','test_lattice_trace_receipt.py','lattice_guard_native.py','lattice_proposal_guard.py','test_lattice_guard.py','lattice-guard-*.json','lattice-trace-*.json','examples/lattice-trace-demo/**','LATTICE-TRACE-RECEIPT.md','.github/workflows/lattice-trace-native.yml']
+    paths: ['lattice_trace*.py','lattice_counterfactual_native.py','lattice-counterfactual-*.json','LATTICE-OMEGA-COUNTERFACTUAL.md','test_lattice_trace_receipt.py','lattice_guard_native.py','lattice_proposal_guard.py','test_lattice_guard.py','lattice-guard-*.json','lattice-trace-*.json','examples/lattice-trace-demo/**','LATTICE-TRACE-RECEIPT.md','.github/workflows/lattice-trace-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -28,3 +28,5 @@ jobs:
           cmp actual.json lattice-trace-${{ matrix.tag }}-observed.json
           python -B lattice_guard_native.py > guard.json
           cmp guard.json lattice-guard-${{ matrix.tag }}-observed.json
+          python -B lattice_counterfactual_native.py > counterfactual.json
+          cmp counterfactual.json lattice-counterfactual-${{ matrix.tag }}-observed.json

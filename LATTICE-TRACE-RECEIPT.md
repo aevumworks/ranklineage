@@ -1,5 +1,7 @@
 # Ring-lattice reference swap monotonicity
 
+[Source-pinned one-predicate counterfactual and actual omega effects](LATTICE-OMEGA-COUNTERFACTUAL.md) extend this trace study without claiming a general upstream fix.
+
 Rewiring a simple graph can preserve every node degree while increasing
 the intended lattice distance, even when the algorithm is intended to
 move ties closer to the diagonal. The effect matters for graph simulation
