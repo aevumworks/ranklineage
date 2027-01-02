@@ -1,9 +1,9 @@
 name: Native exact duplicate-column power transform
 on:
   push:
-    paths: ['power_column_reuse*.py','power-column-*.json','POWER-COLUMN-REUSE.md','.github/workflows/power-column-native.yml']
+    paths: ['power_column_reuse*.py','power_fitted_reuse*.py','power-fitted-*.json','power-column-*.json','POWER-COLUMN-REUSE.md','.github/workflows/power-column-native.yml']
   pull_request:
-    paths: ['power_column_reuse*.py','power-column-*.json','POWER-COLUMN-REUSE.md','.github/workflows/power-column-native.yml']
+    paths: ['power_column_reuse*.py','power_fitted_reuse*.py','power-fitted-*.json','power-column-*.json','POWER-COLUMN-REUSE.md','.github/workflows/power-column-native.yml']
 permissions:
   contents: read
 jobs:
@@ -15,8 +15,10 @@ jobs:
         include:
           - version: '1.8.0'
             capture: 'power-column-180-observed.json'
+            fitted: 'power-fitted-180-observed.json'
           - version: '1.10.0'
             capture: 'power-column-1100-observed.json'
+            fitted: 'power-fitted-1100-observed.json'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +27,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install scikit-learn==${{ matrix.version }} numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0 narwhals==2.31.0
-      - run: python -B -m unittest power_column_reuse_checks
+      - run: python -B -m unittest power_column_reuse_checks power_fitted_reuse_checks
       - run: |
           python -B power_column_reuse_native.py > actual.json
           cmp actual.json ${{ matrix.capture }}
+          python -B power_fitted_reuse_native.py > actual-fitted.json
+          cmp actual-fitted.json ${{ matrix.fitted }}

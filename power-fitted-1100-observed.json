@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "case": "same",
+      "exact": true,
+      "features": 15,
+      "groups": 5,
+      "rounds": 1,
+      "standardize": false,
+      "train_rows": 48
+    },
+    {
+      "case": "partial",
+      "exact": true,
+      "features": 15,
+      "groups": 5,
+      "rounds": 2,
+      "standardize": false,
+      "train_rows": 48
+    },
+    {
+      "case": "distinct",
+      "exact": true,
+      "features": 15,
+      "groups": 5,
+      "rounds": 3,
+      "standardize": false,
+      "train_rows": 48
+    },
+    {
+      "case": "same",
+      "exact": true,
+      "features": 15,
+      "groups": 5,
+      "rounds": 1,
+      "standardize": true,
+      "train_rows": 48
+    },
+    {
+      "case": "partial",
+      "exact": true,
+      "features": 15,
+      "groups": 5,
+      "rounds": 2,
+      "standardize": true,
+      "train_rows": 48
+    },
+    {
+      "case": "distinct",
+      "exact": true,
+      "features": 15,
+      "groups": 5,
+      "rounds": 3,
+      "standardize": true,
+      "train_rows": 48
+    },
+    {
+      "case": "same",
+      "exact": true,
+      "features": 48,
+      "groups": 12,
+      "rounds": 1,
+      "standardize": false,
+      "train_rows": 120
+    },
+    {
+      "case": "partial",
+      "exact": true,
+      "features": 48,
+      "groups": 12,
+      "rounds": 2,
+      "standardize": false,
+      "train_rows": 120
+    },
+    {
+      "case": "distinct",
+      "exact": true,
+      "features": 48,
+      "groups": 12,
+      "rounds": 4,
+      "standardize": false,
+      "train_rows": 120
+    },
+    {
+      "case": "same",
+      "exact": true,
+      "features": 48,
+      "groups": 12,
+      "rounds": 1,
+      "standardize": true,
+      "train_rows": 120
+    },
+    {
+      "case": "partial",
+      "exact": true,
+      "features": 48,
+      "groups": 12,
+      "rounds": 2,
+      "standardize": true,
+      "train_rows": 120
+    },
+    {
+      "case": "distinct",
+      "exact": true,
+      "features": 48,
+      "groups": 12,
+      "rounds": 4,
+      "standardize": true,
+      "train_rows": 120
+    },
+    {
+      "case": "same",
+      "exact": true,
+      "features": 16,
+      "groups": 8,
+      "rounds": 1,
+      "standardize": false,
+      "train_rows": 256
+    },
+    {
+      "case": "partial",
+      "exact": true,
+      "features": 16,
+      "groups": 8,
+      "rounds": 2,
+      "standardize": false,
+      "train_rows": 256
+    },
+    {
+      "case": "distinct",
+      "exact": true,
+      "features": 16,
+      "groups": 8,
+      "rounds": 2,
+      "standardize": false,
+      "train_rows": 256
+    },
+    {
+      "case": "same",
+      "exact": true,
+      "features": 16,
+      "groups": 8,
+      "rounds": 1,
+      "standardize": true,
+      "train_rows": 256
+    },
+    {
+      "case": "partial",
+      "exact": true,
+      "features": 16,
+      "groups": 8,
+      "rounds": 2,
+      "standardize": true,
+      "train_rows": 256
+    },
+    {
+      "case": "distinct",
+      "exact": true,
+      "features": 16,
+      "groups": 8,
+      "rounds": 2,
+      "standardize": true,
+      "train_rows": 256
+    }
+  ],
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sklearn": "1.10.0"
+}
