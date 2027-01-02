@@ -1,5 +1,7 @@
 # Converged eigenpairs are not necessarily the requested largest set
 
+[Exact rational subspace leakage receipt](SPECTRAL-SUBSPACE-RECEIPT.md) extends the rank cut with a Gram and residual bound on the delivered top eigenspace.
+
 [SciPy #26112](https://github.com/scipy/scipy/issues/26112) reports an
 eigensolver returning a wrong top-k set despite small relative residuals.
 We reproduced the distinction on 100×100 invented diagonal matrices with

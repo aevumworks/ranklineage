@@ -1,7 +1,7 @@
 name: Native spectral rank-cut observation
 on:
   push:
-    paths: ['spectral_cut*.py','test_spectral_cut_receipt.py','spectral-cut-*.json','SPECTRAL-CUT-RECEIPT.md','.github/workflows/spectral-cut-native.yml']
+    paths: ['spectral_cut*.py','spectral_subspace*.py','test_spectral_subspace_receipt.py','spectral-subspace-*.json','SPECTRAL-SUBSPACE-RECEIPT.md','test_spectral_cut_receipt.py','spectral-cut-*.json','SPECTRAL-CUT-RECEIPT.md','.github/workflows/spectral-cut-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -20,8 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_spectral_cut_receipt -v
+      - run: python -S -B -m unittest test_spectral_cut_receipt test_spectral_subspace_receipt -v
       - run: python -m pip install scipy==${{ matrix.scipy }} numpy==${{ matrix.numpy }}
       - run: |
           python -B spectral_cut_native.py > actual.json
           python -c "import json; d=json.load(open('actual.json')); assert len(d['rows'])==40; print(d)"
+          python -B spectral_subspace_native.py > actual-subspace.json
+          python -c "import json; d=json.load(open('actual-subspace.json')); assert len(d['rows'])==40 and d['non_diagonal_control']['match']; print(d)"
