@@ -1,0 +1,31 @@
+name: Native odd root interval witnesses
+on:
+  push:
+    paths: ['odd_root*.py','test_odd_root_interval.py','odd-root-*-observed.json','ODD-ROOT-INTERVAL.md','.github/workflows/odd-root-native.yml']
+  pull_request:
+    paths: ['odd_root*.py','test_odd_root_interval.py','odd-root-*-observed.json','ODD-ROOT-INTERVAL.md','.github/workflows/odd-root-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.14.0'
+            capture: odd-root-114-observed.json
+          - version: '1.15.0rc3'
+            capture: odd-root-115rc3-observed.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_odd_root_interval
+      - run: |
+          python -m pip install sympy==${{ matrix.version }}
+          python -B odd_root_native.py > actual.json
+          cmp actual.json ${{ matrix.capture }}

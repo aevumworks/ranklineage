@@ -1,0 +1,1098 @@
+{
+  "differing_solves": 18,
+  "records": [
+    {
+      "degree": 3,
+      "native_result": "Interval.open(8, oo)",
+      "native_type": "Interval",
+      "offset": "-2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "8",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 3,
+      "native_result": "Interval(8, oo)",
+      "native_type": "Interval",
+      "offset": "-2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "8",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 3,
+      "native_result": "Interval.open(1/8, oo)",
+      "native_type": "Interval",
+      "offset": "-1/2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "1/8",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 3,
+      "native_result": "Interval(1/8, oo)",
+      "native_type": "Interval",
+      "offset": "-1/2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "1/8",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 3,
+      "native_result": "Interval.open(0, oo)",
+      "native_type": "Interval",
+      "offset": "0",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 3,
+      "native_result": "Interval(0, oo)",
+      "native_type": "Interval",
+      "offset": "0",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 3,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "1/2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "27"
+        }
+      ]
+    },
+    {
+      "degree": 3,
+      "native_result": "{-1/8}",
+      "native_type": "FiniteSet",
+      "offset": "1/2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-1/8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "27"
+        }
+      ]
+    },
+    {
+      "degree": 3,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "1",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "27"
+        }
+      ]
+    },
+    {
+      "degree": 3,
+      "native_result": "{-1}",
+      "native_type": "FiniteSet",
+      "offset": "1",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "27"
+        }
+      ]
+    },
+    {
+      "degree": 3,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "27"
+        }
+      ]
+    },
+    {
+      "degree": 3,
+      "native_result": "{-8}",
+      "native_type": "FiniteSet",
+      "offset": "2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "8"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "27"
+        }
+      ]
+    },
+    {
+      "degree": 5,
+      "native_result": "Interval.open(32, oo)",
+      "native_type": "Interval",
+      "offset": "-2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "32",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 5,
+      "native_result": "Interval(32, oo)",
+      "native_type": "Interval",
+      "offset": "-2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "32",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 5,
+      "native_result": "Interval.open(1/32, oo)",
+      "native_type": "Interval",
+      "offset": "-1/2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "1/32",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 5,
+      "native_result": "Interval(1/32, oo)",
+      "native_type": "Interval",
+      "offset": "-1/2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "1/32",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 5,
+      "native_result": "Interval.open(0, oo)",
+      "native_type": "Interval",
+      "offset": "0",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 5,
+      "native_result": "Interval(0, oo)",
+      "native_type": "Interval",
+      "offset": "0",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 5,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "1/2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "243"
+        }
+      ]
+    },
+    {
+      "degree": 5,
+      "native_result": "{-1/32}",
+      "native_type": "FiniteSet",
+      "offset": "1/2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-1/32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "243"
+        }
+      ]
+    },
+    {
+      "degree": 5,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "1",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "243"
+        }
+      ]
+    },
+    {
+      "degree": 5,
+      "native_result": "{-1}",
+      "native_type": "FiniteSet",
+      "offset": "1",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "243"
+        }
+      ]
+    },
+    {
+      "degree": 5,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "243"
+        }
+      ]
+    },
+    {
+      "degree": 5,
+      "native_result": "{-32}",
+      "native_type": "FiniteSet",
+      "offset": "2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "32"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "243"
+        }
+      ]
+    },
+    {
+      "degree": 7,
+      "native_result": "Interval.open(128, oo)",
+      "native_type": "Interval",
+      "offset": "-2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "128",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 7,
+      "native_result": "Interval(128, oo)",
+      "native_type": "Interval",
+      "offset": "-2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "128",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 7,
+      "native_result": "Interval.open(1/128, oo)",
+      "native_type": "Interval",
+      "offset": "-1/2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "1/128",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 7,
+      "native_result": "Interval(1/128, oo)",
+      "native_type": "Interval",
+      "offset": "-1/2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "1/128",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 7,
+      "native_result": "Interval.open(0, oo)",
+      "native_type": "Interval",
+      "offset": "0",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": false,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 7,
+      "native_result": "Interval(0, oo)",
+      "native_type": "Interval",
+      "offset": "0",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": []
+    },
+    {
+      "degree": 7,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "1/2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "2187"
+        }
+      ]
+    },
+    {
+      "degree": 7,
+      "native_result": "{-1/128}",
+      "native_type": "FiniteSet",
+      "offset": "1/2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-1/128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "2187"
+        }
+      ]
+    },
+    {
+      "degree": 7,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "1",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "2187"
+        }
+      ]
+    },
+    {
+      "degree": 7,
+      "native_result": "{-1}",
+      "native_type": "FiniteSet",
+      "offset": "1",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "2187"
+        }
+      ]
+    },
+    {
+      "degree": 7,
+      "native_result": "EmptySet",
+      "native_type": "EmptySet",
+      "offset": "2",
+      "op": ">",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "2187"
+        }
+      ]
+    },
+    {
+      "degree": 7,
+      "native_result": "{-128}",
+      "native_type": "FiniteSet",
+      "offset": "2",
+      "op": ">=",
+      "spec": {
+        "empty": false,
+        "lower": "0",
+        "lower_closed": true,
+        "upper": null,
+        "upper_closed": false
+      },
+      "unknown": 0,
+      "witness_mismatches": [
+        {
+          "expected": false,
+          "native": true,
+          "point": "-128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "0"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1/128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "1"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "128"
+        },
+        {
+          "expected": true,
+          "native": false,
+          "point": "2187"
+        }
+      ]
+    }
+  ],
+  "solves": 36,
+  "sympy": "1.14.0",
+  "unknown_witnesses": 0,
+  "wrong_witnesses": 99
+}
