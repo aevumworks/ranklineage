@@ -1,0 +1,315 @@
+{
+  "inputs_unchanged": true,
+  "records": [
+    {
+      "differences": [],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "native_direct"
+    },
+    {
+      "differences": [],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "explicit_policy"
+    },
+    {
+      "differences": [
+        {
+          "bin": [
+            0
+          ],
+          "fields": [
+            "count"
+          ]
+        },
+        {
+          "bin": [
+            1
+          ],
+          "fields": [
+            "count"
+          ]
+        }
+      ],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "filtered_counts"
+    },
+    {
+      "differences": [],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [
+        [
+          3
+        ]
+      ],
+      "policy": "omit",
+      "variant": "missing_bin"
+    },
+    {
+      "differences": [],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "reordered"
+    },
+    {
+      "differences": [
+        {
+          "bin": [
+            0
+          ],
+          "fields": [
+            "min"
+          ]
+        }
+      ],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "native_direct"
+    },
+    {
+      "differences": [],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "explicit_policy"
+    },
+    {
+      "differences": [
+        {
+          "bin": [
+            0
+          ],
+          "fields": [
+            "count"
+          ]
+        },
+        {
+          "bin": [
+            1
+          ],
+          "fields": [
+            "count"
+          ]
+        }
+      ],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "filtered_counts"
+    },
+    {
+      "differences": [],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [
+        [
+          3
+        ]
+      ],
+      "policy": "propagate",
+      "variant": "missing_bin"
+    },
+    {
+      "differences": [],
+      "dims": 1,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "reordered"
+    },
+    {
+      "differences": [],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "native_direct"
+    },
+    {
+      "differences": [],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "explicit_policy"
+    },
+    {
+      "differences": [
+        {
+          "bin": [
+            0,
+            0
+          ],
+          "fields": [
+            "count"
+          ]
+        },
+        {
+          "bin": [
+            1,
+            1
+          ],
+          "fields": [
+            "count"
+          ]
+        }
+      ],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "filtered_counts"
+    },
+    {
+      "differences": [],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [
+        [
+          3,
+          3
+        ]
+      ],
+      "policy": "omit",
+      "variant": "missing_bin"
+    },
+    {
+      "differences": [],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "omit",
+      "variant": "reordered"
+    },
+    {
+      "differences": [
+        {
+          "bin": [
+            0,
+            0
+          ],
+          "fields": [
+            "min"
+          ]
+        }
+      ],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "native_direct"
+    },
+    {
+      "differences": [],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "explicit_policy"
+    },
+    {
+      "differences": [
+        {
+          "bin": [
+            0,
+            0
+          ],
+          "fields": [
+            "count"
+          ]
+        },
+        {
+          "bin": [
+            1,
+            1
+          ],
+          "fields": [
+            "count"
+          ]
+        }
+      ],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "filtered_counts"
+    },
+    {
+      "differences": [],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": false,
+      "missing_bins": [
+        [
+          3,
+          3
+        ]
+      ],
+      "policy": "propagate",
+      "variant": "missing_bin"
+    },
+    {
+      "differences": [],
+      "dims": 2,
+      "expected_excluded": 1,
+      "extra_bins": [],
+      "matched": true,
+      "missing_bins": [],
+      "policy": "propagate",
+      "variant": "reordered"
+    }
+  ],
+  "scipy": "1.17.0"
+}

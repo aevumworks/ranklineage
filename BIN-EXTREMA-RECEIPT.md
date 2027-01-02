@@ -28,3 +28,37 @@ pairs incorrectly return a finite minimum in a mixed bin; every maximum
 matches. Explicit omission (filtering missing source values) matches all 72
 controls. The experiment is on invented data; it does not claim a fix to SciPy
 or cover floating-point edges, infinities, or weighted statistics.
+
+## Verify the delivered table, including actual counts
+
+Extrema alone do not distinguish an empty bin from a bin containing only
+missing measurements. Filtering missing values before computing extrema
+is legitimate for the omission policy, but computing the total counts
+from that filtered roster misrepresents coverage. The CSV receipt checks
+the complete grid, original total count, finite count, and both extrema.
+Row reordering is allowed; omitted, extra or duplicate bin identities
+are distinguished. Empty CSV cells denote unavailable extrema, never
+zero. The strict header is `bin_0[,bin_1],count,finite_count,min,max`.
+Both inputs remain unchanged.
+
+The actual SciPy 1.17.0 and 1.18.1 experiments produce 40 CSV receiver
+comparisons in total (1D/2D, omission/propagation). All eight explicitly
+correct tables and their eight reordered copies are accepted. Eight tables
+with filtered counts but otherwise identical extrema and eight missing-bin
+tables are rejected, as are four direct propagation tables with wrong minima.
+Four direct omission tables pass. The extrema/count combinations are
+calculated using real native SciPy calls; the changed table variants are
+deliberate negative controls, not a claim of spontaneous CSV export errors.
+
+Try the two actual 1D omission tables, one with counts retained and the
+other with filtered total counts:
+
+```sh
+python -S -B bin_extrema_csv.py examples/bin-summary-csv/approved.json examples/bin-summary-csv/explicit_policy.csv --plan-sha256 fece141bb270b8adcaab1dee026e9e607480fcb5e34488a712d55abc65c37177
+python -S -B bin_extrema_csv.py examples/bin-summary-csv/approved.json examples/bin-summary-csv/filtered_counts.csv --plan-sha256 fece141bb270b8adcaab1dee026e9e607480fcb5e34488a712d55abc65c37177
+```
+
+First exits 0; second exits 1 despite identical min/max columns (including
+the all-missing and empty bins). The approved source remains bounded
+integer coordinates and integer/null values. This is not a general floating
+point tolerance or CSV dialect inference tool.
