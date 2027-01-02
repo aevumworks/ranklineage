@@ -1,0 +1,742 @@
+{
+  "numpy": "2.3.5",
+  "observations": [
+    {
+      "case": 0,
+      "evaluations": 1024,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/5",
+          "total": "1/5"
+        },
+        {
+          "axis": "x1",
+          "first": "4/5",
+          "total": "4/5"
+        }
+      ],
+      "first": [
+        0.2,
+        0.8
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 256,
+      "seed": 27,
+      "total": [
+        0.2,
+        0.8
+      ]
+    },
+    {
+      "case": 0,
+      "evaluations": 1024,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/5",
+          "total": "1/5"
+        },
+        {
+          "axis": "x1",
+          "first": "4/5",
+          "total": "4/5"
+        }
+      ],
+      "first": [
+        0.2,
+        0.8
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 256,
+      "seed": 52,
+      "total": [
+        0.2,
+        0.8
+      ]
+    },
+    {
+      "case": 0,
+      "evaluations": 8192,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/5",
+          "total": "1/5"
+        },
+        {
+          "axis": "x1",
+          "first": "4/5",
+          "total": "4/5"
+        }
+      ],
+      "first": [
+        0.2,
+        0.8
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 2048,
+      "seed": 27,
+      "total": [
+        0.2,
+        0.8
+      ]
+    },
+    {
+      "case": 0,
+      "evaluations": 8192,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/5",
+          "total": "1/5"
+        },
+        {
+          "axis": "x1",
+          "first": "4/5",
+          "total": "4/5"
+        }
+      ],
+      "first": [
+        0.2,
+        0.8
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 2048,
+      "seed": 52,
+      "total": [
+        0.2,
+        0.8
+      ]
+    },
+    {
+      "case": 1,
+      "evaluations": 1024,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "0",
+          "total": "1"
+        },
+        {
+          "axis": "x1",
+          "first": "0",
+          "total": "1"
+        }
+      ],
+      "first": [
+        0.0,
+        0.0
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 256,
+      "seed": 27,
+      "total": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": 1,
+      "evaluations": 1024,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "0",
+          "total": "1"
+        },
+        {
+          "axis": "x1",
+          "first": "0",
+          "total": "1"
+        }
+      ],
+      "first": [
+        0.0,
+        0.0
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 256,
+      "seed": 52,
+      "total": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": 1,
+      "evaluations": 8192,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "0",
+          "total": "1"
+        },
+        {
+          "axis": "x1",
+          "first": "0",
+          "total": "1"
+        }
+      ],
+      "first": [
+        0.0,
+        0.0
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 2048,
+      "seed": 27,
+      "total": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": 1,
+      "evaluations": 8192,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "0",
+          "total": "1"
+        },
+        {
+          "axis": "x1",
+          "first": "0",
+          "total": "1"
+        }
+      ],
+      "first": [
+        0.0,
+        0.0
+      ],
+      "grid_rows": 4,
+      "levels": [
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 2048,
+      "seed": 52,
+      "total": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "case": 2,
+      "evaluations": 1024,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "10/39",
+          "total": "4/13"
+        },
+        {
+          "axis": "x1",
+          "first": "9/13",
+          "total": "29/39"
+        }
+      ],
+      "first": [
+        0.26110461,
+        0.68397866
+      ],
+      "grid_rows": 12,
+      "levels": [
+        3,
+        4
+      ],
+      "max_abs_error": 0.00832903,
+      "n": 256,
+      "seed": 27,
+      "total": [
+        0.30026273,
+        0.73746436
+      ]
+    },
+    {
+      "case": 2,
+      "evaluations": 1024,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "10/39",
+          "total": "4/13"
+        },
+        {
+          "axis": "x1",
+          "first": "9/13",
+          "total": "29/39"
+        }
+      ],
+      "first": [
+        0.25790927,
+        0.69742039
+      ],
+      "grid_rows": 12,
+      "levels": [
+        3,
+        4
+      ],
+      "max_abs_error": 0.01395835,
+      "n": 256,
+      "seed": 52,
+      "total": [
+        0.30958771,
+        0.75754809
+      ]
+    },
+    {
+      "case": 2,
+      "evaluations": 8192,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "10/39",
+          "total": "4/13"
+        },
+        {
+          "axis": "x1",
+          "first": "9/13",
+          "total": "29/39"
+        }
+      ],
+      "first": [
+        0.25805939,
+        0.69232283
+      ],
+      "grid_rows": 12,
+      "levels": [
+        3,
+        4
+      ],
+      "max_abs_error": 0.00202986,
+      "n": 2048,
+      "seed": 27,
+      "total": [
+        0.30972217,
+        0.7440459
+      ]
+    },
+    {
+      "case": 2,
+      "evaluations": 8192,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "10/39",
+          "total": "4/13"
+        },
+        {
+          "axis": "x1",
+          "first": "9/13",
+          "total": "29/39"
+        }
+      ],
+      "first": [
+        0.25556256,
+        0.69357751
+      ],
+      "grid_rows": 12,
+      "levels": [
+        3,
+        4
+      ],
+      "max_abs_error": 0.00126982,
+      "n": 2048,
+      "seed": 52,
+      "total": [
+        0.30833184,
+        0.74418188
+      ]
+    },
+    {
+      "case": 3,
+      "evaluations": 1280,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/130",
+          "total": "1/130"
+        },
+        {
+          "axis": "x1",
+          "first": "27/65",
+          "total": "42/65"
+        },
+        {
+          "axis": "x2",
+          "first": "9/26",
+          "total": "15/26"
+        }
+      ],
+      "first": [
+        0.00784363,
+        0.40222881,
+        0.33310901
+      ],
+      "grid_rows": 24,
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "max_abs_error": 0.01429026,
+      "n": 256,
+      "seed": 27,
+      "total": [
+        0.00784363,
+        0.63809126,
+        0.59121333
+      ]
+    },
+    {
+      "case": 3,
+      "evaluations": 1280,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/130",
+          "total": "1/130"
+        },
+        {
+          "axis": "x1",
+          "first": "27/65",
+          "total": "42/65"
+        },
+        {
+          "axis": "x2",
+          "first": "9/26",
+          "total": "15/26"
+        }
+      ],
+      "first": [
+        0.00862973,
+        0.43457734,
+        0.32880148
+      ],
+      "grid_rows": 24,
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "max_abs_error": 0.04286866,
+      "n": 256,
+      "seed": 52,
+      "total": [
+        0.00789004,
+        0.68902251,
+        0.58028788
+      ]
+    },
+    {
+      "case": 3,
+      "evaluations": 10240,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/130",
+          "total": "1/130"
+        },
+        {
+          "axis": "x1",
+          "first": "27/65",
+          "total": "42/65"
+        },
+        {
+          "axis": "x2",
+          "first": "9/26",
+          "total": "15/26"
+        }
+      ],
+      "first": [
+        0.00782699,
+        0.41774514,
+        0.34423748
+      ],
+      "grid_rows": 24,
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "max_abs_error": 0.00257033,
+      "n": 2048,
+      "seed": 27,
+      "total": [
+        0.00769179,
+        0.64872418,
+        0.57868685
+      ]
+    },
+    {
+      "case": 3,
+      "evaluations": 10240,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "1/130",
+          "total": "1/130"
+        },
+        {
+          "axis": "x1",
+          "first": "27/65",
+          "total": "42/65"
+        },
+        {
+          "axis": "x2",
+          "first": "9/26",
+          "total": "15/26"
+        }
+      ],
+      "first": [
+        0.00788166,
+        0.41717152,
+        0.34817759
+      ],
+      "grid_rows": 24,
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "max_abs_error": 0.00424088,
+      "n": 2048,
+      "seed": 52,
+      "total": [
+        0.00770116,
+        0.65039473,
+        0.57702311
+      ]
+    },
+    {
+      "case": 4,
+      "evaluations": 1536,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x1",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x2",
+          "first": "9/35",
+          "total": "18/35"
+        },
+        {
+          "axis": "x3",
+          "first": "9/35",
+          "total": "18/35"
+        }
+      ],
+      "first": [
+        0.11428571,
+        0.11428571,
+        0.25714286,
+        0.25714286
+      ],
+      "grid_rows": 16,
+      "levels": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 256,
+      "seed": 27,
+      "total": [
+        0.11428571,
+        0.11428571,
+        0.51428571,
+        0.51428571
+      ]
+    },
+    {
+      "case": 4,
+      "evaluations": 1536,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x1",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x2",
+          "first": "9/35",
+          "total": "18/35"
+        },
+        {
+          "axis": "x3",
+          "first": "9/35",
+          "total": "18/35"
+        }
+      ],
+      "first": [
+        0.11428571,
+        0.11428571,
+        0.25714286,
+        0.25714286
+      ],
+      "grid_rows": 16,
+      "levels": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 256,
+      "seed": 52,
+      "total": [
+        0.11428571,
+        0.11428571,
+        0.51428571,
+        0.51428571
+      ]
+    },
+    {
+      "case": 4,
+      "evaluations": 12288,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x1",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x2",
+          "first": "9/35",
+          "total": "18/35"
+        },
+        {
+          "axis": "x3",
+          "first": "9/35",
+          "total": "18/35"
+        }
+      ],
+      "first": [
+        0.11428571,
+        0.11428571,
+        0.25714286,
+        0.25714286
+      ],
+      "grid_rows": 16,
+      "levels": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 2048,
+      "seed": 27,
+      "total": [
+        0.11428571,
+        0.11428571,
+        0.51428571,
+        0.51428571
+      ]
+    },
+    {
+      "case": 4,
+      "evaluations": 12288,
+      "exact": [
+        {
+          "axis": "x0",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x1",
+          "first": "4/35",
+          "total": "4/35"
+        },
+        {
+          "axis": "x2",
+          "first": "9/35",
+          "total": "18/35"
+        },
+        {
+          "axis": "x3",
+          "first": "9/35",
+          "total": "18/35"
+        }
+      ],
+      "first": [
+        0.11428571,
+        0.11428571,
+        0.25714286,
+        0.25714286
+      ],
+      "grid_rows": 16,
+      "levels": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "n": 2048,
+      "seed": 52,
+      "total": [
+        0.11428571,
+        0.11428571,
+        0.51428571,
+        0.51428571
+      ]
+    }
+  ],
+  "scipy": "1.17.0"
+}
