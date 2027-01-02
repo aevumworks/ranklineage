@@ -107,3 +107,5 @@ an unverified producer output as ground truth.
 - [Progression overlap receipt](PROGRESSION-OVERLAP-RECEIPT.md): exact common cardinality and disjointness for finite integer partitions without enumerating rows.
 
 - [Exact one-sided binomial interval receipt](BINOMIAL-INTERVAL-RECEIPT.md): independently validate directional Clopper–Pearson bounds against an approved count and alternative.
+
+- [Explicit full/half Fourier energy receipt](SPECTRAL-ENERGY-RECEIPT.md): original shape and Nyquist-aware weighting checked against an independent integer raster.
