@@ -1,0 +1,42 @@
+name: Native mixed-dtype Spearman rank receipt
+on:
+  push:
+    paths: ['spearman_rank*.py','test_spearman_rank_receipt.py','spearman-rank-*-observed.json','.github/workflows/spearman-rank-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scipy: '1.17.0'
+            fixture: '117'
+          - scipy: '1.18.0'
+            fixture: '118'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_spearman_rank_receipt
+      - run: python -m pip install numpy==2.3.5 scipy==${{ matrix.scipy }}
+      - run: python -B spearman_rank_native.py > actual.json
+      - name: Compare decisions and exact rank terms, not platform float spellings
+        run: |
+          python - <<'PY'
+          import json
+          def project(path):
+              d=json.load(open(path))
+              return (d['scipy'],d['numpy'],[
+                  (r['base'],r['case'],r['kind'],[
+                     (f,m,tuple(r['result'][f][m][k] for k in ('accepted','cross','x_square','y_square')))
+                     for f in ('spearmanr','spearmanrho') for m in ('raw','typed_rank_control')
+                  ]) for r in d['cases']])
+          assert project('actual.json')==project('spearman-rank-${{ matrix.fixture }}-observed.json')
+          PY

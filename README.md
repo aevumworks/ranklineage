@@ -116,3 +116,5 @@ an unverified producer output as ground truth.
 [Exact duplicate-column power transformation](POWER-COLUMN-REUSE.md): compact exact byte-identical feature columns for fitting and restore the complete lambda/output roster.
 
 [Position-based causal labels](CAUSAL-LABEL-RECEIPT.md): explicit padded token supervision; native collator EOS/PAD alias controls.
+
+- [Mixed-dtype Spearman rank receipt](SPEARMAN-RANK-RECEIPT.md): preserve exact rank order before coefficient calculation.
