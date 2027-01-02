@@ -79,3 +79,5 @@ examples/forecast-roster-predictions.csv -text
 /spectral-identity-demo/plan.json -text
 
 /factorial-sensitivity-demo/*.json -text
+
+/factorial-weighted-demo/*.json -text

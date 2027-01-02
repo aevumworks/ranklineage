@@ -16,7 +16,7 @@ def unique(pairs):
     return out
 
 
-def calculate(plan):
+def validate(plan):
     if (type(plan) is not dict or set(plan)!={"axes","rows"} or
         type(plan["axes"]) is not list or not 1<=len(plan["axes"])<=12):
         raise ValueError("invalid factorial plan")
@@ -43,6 +43,12 @@ def calculate(plan):
         key=tuple(row["levels"])
         if key in values:raise ValueError("duplicate factorial row")
         values[key]=row["value"]
+    return names,levels,values
+
+
+def calculate(plan):
+    names,levels,values=validate(plan)
+    n=len(values)
     # Compact integer centered values cancel the common normalization.
     total=sum(values.values())
     centered={k:n*v-total for k,v in values.items()}

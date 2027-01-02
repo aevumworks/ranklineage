@@ -1,0 +1,17 @@
+{
+  "plan_sha256": "2ff19f28a61c02525245b1cf9da56c20e49c123d7a03e2571676dfc60e0dad09",
+  "distribution": "weighted-independent-discrete",
+  "rows": 12,
+  "indices": [
+    {
+      "axis": "x0",
+      "first": "75/509",
+      "total": "287/1527"
+    },
+    {
+      "axis": "x1",
+      "first": "1240/1527",
+      "total": "434/509"
+    }
+  ]
+}
