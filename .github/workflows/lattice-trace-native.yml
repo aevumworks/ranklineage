@@ -1,7 +1,7 @@
 name: Native ring lattice swap trace
 on:
   push:
-    paths: ['lattice_trace*.py','lattice_counterfactual_native.py','lattice-counterfactual-*.json','LATTICE-OMEGA-COUNTERFACTUAL.md','test_lattice_trace_receipt.py','lattice_guard_native.py','lattice_proposal_guard.py','test_lattice_guard.py','lattice-guard-*.json','lattice-trace-*.json','examples/lattice-trace-demo/**','LATTICE-TRACE-RECEIPT.md','.github/workflows/lattice-trace-native.yml']
+    paths: ['lattice_trace*.py','lattice_sampler*.py','test_lattice_sampler.py','lattice-sampler-*.json','LATTICE-SAMPLER.md','lattice_counterfactual_native.py','lattice-counterfactual-*.json','LATTICE-OMEGA-COUNTERFACTUAL.md','test_lattice_trace_receipt.py','lattice_guard_native.py','lattice_proposal_guard.py','test_lattice_guard.py','lattice-guard-*.json','lattice-trace-*.json','examples/lattice-trace-demo/**','LATTICE-TRACE-RECEIPT.md','.github/workflows/lattice-trace-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_lattice_trace_receipt test_lattice_guard
+      - run: python -S -B -m unittest test_lattice_trace_receipt test_lattice_guard test_lattice_sampler
       - run: python -m pip install numpy==2.3.5 networkx==${{ matrix.version }}
       - run: |
           python -B lattice_trace_native.py > actual.json
@@ -30,3 +30,5 @@ jobs:
           cmp guard.json lattice-guard-${{ matrix.tag }}-observed.json
           python -B lattice_counterfactual_native.py > counterfactual.json
           cmp counterfactual.json lattice-counterfactual-${{ matrix.tag }}-observed.json
+          python -B lattice_sampler_native.py > sampler.json
+          cmp sampler.json lattice-sampler-${{ matrix.tag }}-observed.json

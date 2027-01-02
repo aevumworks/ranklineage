@@ -1,5 +1,7 @@
 # Ring-lattice reference swap monotonicity
 
+[Current-state ring sampler](LATTICE-SAMPLER.md): generate new nonlengthening swaps with an optional disconnection rejection policy; no NetworkX needed.
+
 [Source-pinned one-predicate counterfactual and actual omega effects](LATTICE-OMEGA-COUNTERFACTUAL.md) extend this trace study without claiming a general upstream fix.
 
 Rewiring a simple graph can preserve every node degree while increasing
