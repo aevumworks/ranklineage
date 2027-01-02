@@ -1,5 +1,7 @@
 # RankLineage
 
+[Exact spectral cut receipt](SPECTRAL-CUT-RECEIPT.md): converged eigenpairs may still omit a requested largest value; independently count eigenvalues above a certified guard.
+
 **Did the model improve, or did the way you measured it change?**
 
 RankLineage is a collection of independently reproducible acceptance checks for
